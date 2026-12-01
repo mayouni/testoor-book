@@ -1,16 +1,15 @@
 # The book's title block and its covers. tools/make_cover.py reads this file; the builder will read it for the contents.
 #
 # What the author ruled, in the words quoted in RULINGS.md: the picture of the cover (TESTOOR-D02), the white front
-# (TESTOOR-D03), the identity that the title block must say (TESTOOR-D04), the subtitle (TESTOOR-D05), the strategy in
-# four statements (TESTOOR-D06).
+# (TESTOOR-D03), the strategy in four statements (TESTOOR-D06) and their weight (TESTOOR-D07), the subtitle (TESTOOR-D08).
 # What is a working proposal until he rules: the tagline, the series line, every line of the back cover, and the plan of
 # the parts and chapters, which is still in the Softanza library's repository
 # (libraries/stzlib/base/testoor/TESTOOR_BOOK_CONTENTS.md).
 
 title: Testoor
-subtitle: "A testing framework for agentic software: every program a graph, every test a tour"
+subtitle: "Testing for Refinement-Oriented Programming, Softanza's paradigm for the agentic era: every program a graph, every test a tour"
 # The subtitle's groups of sense: each stays whole on its line (the Zayn design system's rule B).
-subtitle_sense: ["A testing framework for agentic software:", "every program a graph, every test a tour"]
+subtitle_sense: ["Testing for Refinement-Oriented Programming,", "Softanza's paradigm for the agentic era:", "every program a graph, every test a tour"]
 tagline: Read the tests. Name the paths. Grade the evidence.
 author: Mansour Ayouni
 series: Fifth of the AYOUNI books
@@ -20,17 +19,17 @@ cover_ground: white
 
 # The back cover. The tagline opens it. The description is made of the sentences of the book's contents, never new prose.
 back_blurb:
-  - "**Testoor is a general-purpose testing framework, made by asking again, from the start, what a test is, what it shows, and what a person may believe when it passes.** It was born from a need: the library of Softanza had thousands of tests and no way to say what they proved."
+  - "**Testoor is the testing framework of Softanza, made for Refinement-Oriented Programming, which Softanza holds to be what the agentic era needs.** When AI agents write the code, every change must pass a gate before it is kept, and Testoor gives that gate its evidence."
   - "## Seven principles"
-  - "**Read the tests, do not rewrite them. Say exactly what happened. See the program as a graph. Write down what varies. Grade the evidence. Test the tests. Keep a person's verdict.** Each one questions a habit of testing, and each is a part of this book, with the part of Testoor that follows from it."
-  - "## Where it counts most"
-  - "When AI agents write code, no person reads every line. In refinement-oriented programming, a change must pass a gate before it is kept: Testoor gives that gate its evidence, asks for stronger evidence when an agent proposes the change, and names any claim that an agent removed."
+  - "**Read the tests, do not rewrite them. Say exactly what happened. See the program as a graph. Write down what varies. Grade the evidence. Test the tests. Keep a person's verdict.** Each one questions a habit of testing."
+  - "## The proof of the design"
+  - "Born in Softanza's own code, among thousands of tests, Testoor serves any software: it runs the tests of any program, beside the testing tools that a team keeps."
   - "## Who it is for"
   - "A person who writes programs, who checks them, or who decides about them, and the AI agent that reads the book as data."
 back_runs: "Every example in this book is a tour, run by Testoor when the book was made."
 # The author's note is the one of his fourth book, published; its last sentence names this book's subject.
 back_author_note: "He wrote his first program at ten, with pen and paper, in Regueb, a village in the centre of Tunisia that had no electricity. Programming then took him from Tunisia to Niger and to Canada, building software for law offices, banks and nuclear waste management, and leading teams of three cultures. He designed Softanza, and Testoor is its testing framework."
-back_category: "Software testing · Agentic software"
+back_category: "Software testing · Refinement-Oriented Programming"
 back_licence: "Proof copy · CC BY-NC-ND 4.0"
 back_free: "Free to read, in every form"
 # The address the press gives each book. It serves nothing until the press pins this book.
