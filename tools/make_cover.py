@@ -24,6 +24,8 @@ subtitle or a line of small capitals whose last line is one word alone.
 
     python tools/make_cover.py            the three fronts, three-fronts.png (the three side by side), the back, and
                                           cover.png and back.png in the ground the author chose (cover_ground)
+    python tools/make_cover.py --styles   the chosen front with the subtitle in each of its three settings, and
+                                          subtitle-styles.png, side by side: for the author to choose a setting from
     python tools/make_cover.py --try "first line|second line" "..."
                                           the chosen front with each subtitle given, a line break at each bar, and
                                           subtitle-candidates.png, side by side: for the author to choose a subtitle from
@@ -56,11 +58,21 @@ BODY = (58, 56, 52)
 RULE = (200, 198, 192)
 BLUE = (4, 86, 152)                     # the blue of the picture's awnings: the accent of the white ground
 # The inks of the fronts are taken from the picture: the blue of its awnings, the orange of its pomegranates.
+# `second` is the ink of the subtitle's secondary section: quieter than the accent of its main line.
 VARIATIONS = {
-    "white": {"band": None, "title": INK, "accent": BLUE, "logo": None},
-    "noir": {"band": (24, 26, 34), "title": (247, 241, 225), "accent": (247, 150, 72), "logo": (247, 241, 225)},
-    "colour": {"band": (6, 70, 132), "title": (250, 243, 226), "accent": (252, 186, 108), "logo": (250, 243, 226)},
+    "white": {"band": None, "title": INK, "accent": BLUE, "second": (92, 104, 118), "logo": None},
+    "noir": {"band": (24, 26, 34), "title": (247, 241, 225), "accent": (247, 150, 72), "second": (198, 194, 184),
+             "logo": (247, 241, 225)},
+    "colour": {"band": (6, 70, 132), "title": (250, 243, 226), "accent": (252, 186, 108), "second": (204, 218, 232),
+               "logo": (250, 243, 226)},
 }
+
+# The subtitle has two levels (the author, 2026-12-01: "Separate between the main line after the title and the
+# secondary section"): its main line, and under it a secondary section. Three settings were drawn for him to choose from.
+#   a   the main line larger, in the accent; the secondary section smaller, in a quieter ink
+#   b   the main line upright, in the title's ink, as a second line of the title; the secondary section in italic accent
+#   c   the main line larger, in the accent; the secondary section opens on a line of small capitals
+SUBTITLE_STYLES = ("a", "b", "c")
 
 LEFT = 84                               # logical px: the column of type
 BAND = 504                              # logical px: the height of the band of the noir and colour variations
@@ -154,9 +166,39 @@ def logo(width, colour):
     return mark
 
 
-def make_front(st, name, subtitle=None, out=None):
-    """One front. `subtitle` is its lines, each a group of sense kept whole (the title block's when None)."""
-    subtitle = subtitle or st["subtitle_sense"]
+def draw_subtitle(d, st, v, style):
+    """The subtitle in two levels: its main line, a space, its secondary section. Returns the boxes of its lines."""
+    main, second = st["subtitle_main"], st["subtitle_secondary"]
+    if len(second[-1].split()) < 2:
+        raise SystemExit("the cover: the subtitle's last line is one word alone")
+    boxes = []
+    if style == "b":
+        boxes.append(draw_text(d, LEFT - 1, 346, main, font("garamond", 38), v["title"]))
+        y = 346 + 62
+        for line in second:
+            boxes.append(draw_text(d, LEFT, y, line, font("garamond-i", 32), v["accent"]))
+            y += 41
+    elif style == "c":
+        boxes.append(draw_text(d, LEFT, 348, main, font("garamond-i", 39), v["accent"]))
+        y = 348 + 66
+        boxes.append(draw_text(d, LEFT + 1, y, second[0].rstrip(":").upper(), font("inter", 16), v["second"], tracking=0.2))
+        y += 34
+        for line in second[1:]:
+            boxes.append(draw_text(d, LEFT, y, line, font("garamond-i", 31), v["second"]))
+            y += 40
+    else:
+        boxes.append(draw_text(d, LEFT, 348, main, font("garamond-i", 39), v["accent"]))
+        y = 348 + 62
+        for line in second:
+            boxes.append(draw_text(d, LEFT, y, line, font("garamond-i", 31), v["second"]))
+            y += 40
+    return boxes
+
+
+def make_front(st, name, subtitle=None, out=None, style=None):
+    """One front. `subtitle`, when given, is drawn as plain lines, each a group of sense kept whole; else the title
+    block's subtitle is drawn in two levels, in the setting `style` (the title block's subtitle_style when None)."""
+    style = style or st.get("subtitle_style", "a")
     v = VARIATIONS[name]
     place = PLACE["field" if v["band"] else "page"]
     cover = Image.new("RGBA", (W, H), WHITE + (255,))
@@ -183,12 +225,15 @@ def make_front(st, name, subtitle=None, out=None):
 
     cover.alpha_composite(logo(150, v["logo"]), (LEFT * K, 86 * K))
     boxes = [draw_text(d, LEFT - 4, 196, st["title"], font("garamond", 118), v["title"])]
-    if len(subtitle[-1].split()) < 2:
-        raise SystemExit("the cover: the subtitle's last line is one word alone")
-    y = 352
-    for line in subtitle:
-        boxes.append(draw_text(d, LEFT, y, line, font("garamond-i", 37), v["accent"]))
-        y += 47
+    if subtitle:
+        if len(subtitle[-1].split()) < 2:
+            raise SystemExit("the cover: the subtitle's last line is one word alone")
+        y = 352
+        for line in subtitle:
+            boxes.append(draw_text(d, LEFT, y, line, font("garamond-i", 37), v["accent"]))
+            y += 47
+    else:
+        boxes += draw_subtitle(d, st, v, style)
     # under the band the author's name stands on the white field, in the page's dark ink
     boxes.append(draw_text(d, LEFT, 1302, st["author"].upper(), font("inter", 26), INK, tracking=0.26))
     boxes.append(draw_text(d, LEFT, 1352, PLACES, font("inter", 14), QUIET, tracking=0.22))
@@ -404,6 +449,14 @@ def main():
         raise SystemExit(f"src/structure.yaml: cover_ground is one of {', '.join(VARIATIONS)}")
     if " ".join(st["subtitle_sense"]) != st["subtitle"]:
         raise SystemExit("src/structure.yaml: subtitle_sense, joined, is not the subtitle")
+    if st["subtitle_main"] + ", " + " ".join(st["subtitle_secondary"]) != st["subtitle"]:
+        raise SystemExit("src/structure.yaml: subtitle_main and subtitle_secondary, joined by a comma, are not the subtitle")
+    if st.get("subtitle_style", "a") not in SUBTITLE_STYLES:
+        raise SystemExit(f"src/structure.yaml: subtitle_style is one of {', '.join(SUBTITLE_STYLES)}")
+    if "--styles" in sys.argv:
+        paths = [make_front(st, chosen, None, OUT / f"subtitle-style-{x}.png", x) for x in SUBTITLE_STYLES]
+        side_by_side(paths, "subtitle-styles.png")
+        return
     if "--try" in sys.argv:
         tries = sys.argv[sys.argv.index("--try") + 1:]
         if not tries:

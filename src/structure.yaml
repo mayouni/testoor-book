@@ -10,6 +10,11 @@ title: Testoor
 subtitle: "Testing for Refinement-Oriented Programming, Softanza's paradigm for the agentic era: every program a graph, every test a tour"
 # The subtitle's groups of sense: each stays whole on its line (the Zayn design system's rule B).
 subtitle_sense: ["Testing for Refinement-Oriented Programming,", "Softanza's paradigm for the agentic era:", "every program a graph, every test a tour"]
+# The subtitle's two levels on the cover: its main line, and its secondary section. Joined by a comma, they are the subtitle.
+subtitle_main: "Testing for Refinement-Oriented Programming"
+subtitle_secondary: ["Softanza's paradigm for the agentic era:", "every program a graph, every test a tour"]
+# The setting of the two levels, one of a, b, c (tools/make_cover.py); the author chooses among the three drawn.
+subtitle_style: a
 tagline: Read the tests. Name the paths. Grade the evidence.
 author: Mansour Ayouni
 series: Fifth of the AYOUNI books
