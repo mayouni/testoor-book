@@ -1,0 +1,2 @@
+{"run":{"by":"a person","root":".","topic":"prices"},
+ "tours":[{"file":"prices_test.py","cwd":".","argv":["python","prices_test.py"],"readable":1}]}
