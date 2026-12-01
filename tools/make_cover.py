@@ -24,6 +24,9 @@ subtitle or a line of small capitals whose last line is one word alone.
 
     python tools/make_cover.py            the three fronts, three-fronts.png (the three side by side), the back, and
                                           cover.png and back.png in the ground the author chose (cover_ground)
+    python tools/make_cover.py --heights 1040 960 900
+                                          the chosen front with the picture at each height given, and
+                                          picture-heights.png, side by side: for the author to choose a size from
     python tools/make_cover.py --styles   the chosen front with the subtitle in each of its three settings, and
                                           subtitle-styles.png, side by side: for the author to choose a setting from
     python tools/make_cover.py --try "first line|second line" "..."
@@ -79,8 +82,11 @@ BAND = 504                              # logical px: the height of the band of 
 # The picture, per layout: its logical height and where its top stands. Its left edge is not chosen: it is the leftmost
 # place at which no painted pixel comes within CLEAR of the author's name or of the line under it, and never so far left
 # that less than PAST of the picture runs past the right edge of the page.
+FOOT = 1370                             # logical px: the foot of the picture on the white front, on the type's foot
 PLACE = {
-    "page": {"height": 1040, "top": 330},           # white: its foot on the line of the type's foot, cut by the right edge
+    # white: its foot on the line of the type's foot, cut by the right edge. The author, 2026-12-01: "I feel the image
+    # should be a bit smaller" (RULINGS.md, TESTOOR-D10): 960 where it was 1040.
+    "page": {"height": 960, "top": FOOT - 960},
     "field": {"height": 935, "top": BAND - 89},     # under the band, which hides the corner of roof above the awning
 }
 CLEAR = 22                              # logical px between a line of type and the nearest painted pixel
@@ -195,12 +201,14 @@ def draw_subtitle(d, st, v, style):
     return boxes
 
 
-def make_front(st, name, subtitle=None, out=None, style=None):
+def make_front(st, name, subtitle=None, out=None, style=None, height=None):
     """One front. `subtitle`, when given, is drawn as plain lines, each a group of sense kept whole; else the title
     block's subtitle is drawn in two levels, in the setting `style` (the title block's subtitle_style when None)."""
     style = style or st.get("subtitle_style", "a")
     v = VARIATIONS[name]
     place = PLACE["field" if v["band"] else "page"]
+    if height and not v["band"]:                    # a trial of the picture's size, its foot kept where it is
+        place = {"height": height, "top": FOOT - height}
     cover = Image.new("RGBA", (W, H), WHITE + (255,))
     pic, mask = picture(place["height"])
     py = place["top"] * K
@@ -453,6 +461,11 @@ def main():
         raise SystemExit("src/structure.yaml: subtitle_main and subtitle_secondary, joined by a comma, are not the subtitle")
     if st.get("subtitle_style", "a") not in SUBTITLE_STYLES:
         raise SystemExit(f"src/structure.yaml: subtitle_style is one of {', '.join(SUBTITLE_STYLES)}")
+    if "--heights" in sys.argv:
+        hs = [int(x) for x in sys.argv[sys.argv.index("--heights") + 1:]]
+        paths = [make_front(st, chosen, None, OUT / f"picture-height-{h}.png", None, h) for h in hs]
+        side_by_side(paths, "picture-heights.png")
+        return
     if "--styles" in sys.argv:
         paths = [make_front(st, chosen, None, OUT / f"subtitle-style-{x}.png", x) for x in SUBTITLE_STYLES]
         side_by_side(paths, "subtitle-styles.png")
