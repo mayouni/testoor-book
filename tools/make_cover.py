@@ -85,8 +85,8 @@ BAND = 504                              # logical px: the height of the band of 
 FOOT = 1370                             # logical px: the foot of the picture on the white front, on the type's foot
 PLACE = {
     # white: its foot on the line of the type's foot, cut by the right edge. The author, 2026-12-01: "I feel the image
-    # should be a bit smaller" (RULINGS.md, TESTOOR-D10): 960 where it was 1040.
-    "page": {"height": 960, "top": FOOT - 960},
+    # should be a bit smaller", then, of three sizes shown, "Right" (RULINGS.md, TESTOOR-D10 and D11): 890, from 1040.
+    "page": {"height": 890, "top": FOOT - 890},
     "field": {"height": 935, "top": BAND - 89},     # under the band, which hides the corner of roof above the awning
 }
 CLEAR = 22                              # logical px between a line of type and the nearest painted pixel
