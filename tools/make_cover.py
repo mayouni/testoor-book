@@ -15,11 +15,16 @@ the paper begins. So the picture always stands on white.
 
 A line of type that would touch a painted pixel stops the build, and so does a subtitle whose last line is one word.
 
-    python tools/make_cover.py            the three fronts, and three-fronts.png, the three side by side
+    python tools/make_cover.py            the three fronts, three-fronts.png (the three side by side), and cover.png in
+                                          the ground the author chose (COVER_GROUND)
+    python tools/make_cover.py --try "first line|second line" "..."
+                                          the chosen front with each subtitle given, a line break at each bar, and
+                                          subtitle-candidates.png, side by side: for the author to choose a subtitle from
     python tools/make_cover.py --pin      print the SHA-256 of the picture, to set PICTURE_SHA256 when the author changes it
 """
 import hashlib
 import io
+import shutil
 import sys
 from pathlib import Path
 
@@ -50,6 +55,8 @@ VARIATIONS = {
     "noir": {"band": (24, 26, 34), "title": (247, 241, 225), "accent": (247, 150, 72), "logo": (247, 241, 225)},
     "colour": {"band": (6, 70, 132), "title": (250, 243, 226), "accent": (252, 186, 108), "logo": (250, 243, 226)},
 }
+
+COVER_GROUND = "white"                  # the author's choice, 2026-12-01: "Cover white." (RULINGS.md, TESTOOR-D03)
 
 LEFT = 84                               # logical px: the column of type
 BAND = 504                              # logical px: the height of the band of the noir and colour variations
@@ -137,7 +144,9 @@ def logo(width, colour):
     return mark
 
 
-def make_front(name):
+def make_front(name, subtitle=None, out=None):
+    """One front. `subtitle` is its lines, each a group of sense kept whole (the title block's when None)."""
+    subtitle = subtitle or SUBTITLE_SENSE
     v = VARIATIONS[name]
     place = PLACE["field" if v["band"] else "page"]
     cover = Image.new("RGBA", (W, H), WHITE + (255,))
@@ -164,10 +173,10 @@ def make_front(name):
 
     cover.alpha_composite(logo(150, v["logo"]), (LEFT * K, 86 * K))
     boxes = [draw_text(d, LEFT - 4, 196, TITLE, font("garamond", 118), v["title"])]
-    if len(SUBTITLE_SENSE[-1].split()) < 2:
+    if len(subtitle[-1].split()) < 2:
         raise SystemExit("the cover: the subtitle's last line is one word alone")
     y = 352
-    for line in SUBTITLE_SENSE:
+    for line in subtitle:
         boxes.append(draw_text(d, LEFT, y, line, font("garamond-i", 37), v["accent"]))
         y += 47
     # under the band the author's name stands on the white field, in the page's dark ink
@@ -185,20 +194,20 @@ def make_front(name):
         if region.getbbox():
             raise SystemExit(f"the cover {name}: a line of type at {tuple(round(c / K) for c in b)} px touches the picture")
 
-    out = OUT / f"cover-{name}.png"
+    out = out or OUT / f"cover-{name}.png"
     cover.convert("RGB").save(out, optimize=True)
     print("wrote", out.name, cover.size, f"the picture {pic.width} x {pic.height} at ({px}, {py});",
           f"{len(boxes)} lines of type, none on the picture")
     return out
 
 
-def three(paths):
-    """The three fronts side by side on a grey table, at a third of their size, for a first look."""
+def side_by_side(paths, name):
+    """Fronts side by side on a grey table, at a third of their size, for a first look."""
     w, h, gap = W // 3, H // 3, 36
-    sheet = Image.new("RGB", (3 * w + 4 * gap, h + 2 * gap), (150, 150, 150))
+    sheet = Image.new("RGB", (len(paths) * (w + gap) + gap, h + 2 * gap), (150, 150, 150))
     for i, p in enumerate(paths):
         sheet.paste(Image.open(p).resize((w, h), Image.LANCZOS), (gap + i * (w + gap), gap))
-    out = OUT / "three-fronts.png"
+    out = OUT / name
     sheet.save(out, optimize=True)
     print("wrote", out.name, sheet.size)
 
@@ -207,7 +216,17 @@ def main():
     if "--pin" in sys.argv:
         print(hashlib.sha256((SRC / "testour.webp").read_bytes()).hexdigest())
         return
-    three([make_front(n) for n in ("white", "noir", "colour")])
+    if "--try" in sys.argv:
+        tries = sys.argv[sys.argv.index("--try") + 1:]
+        if not tries:
+            raise SystemExit('--try wants one subtitle or more, each as "first line|second line"')
+        paths = [make_front(COVER_GROUND, [g.strip() for g in t.split("|")], OUT / f"subtitle-{chr(97 + i)}.png")
+                 for i, t in enumerate(tries)]
+        side_by_side(paths, "subtitle-candidates.png")
+        return
+    side_by_side([make_front(n) for n in ("white", "noir", "colour")], "three-fronts.png")
+    shutil.copyfile(OUT / f"cover-{COVER_GROUND}.png", OUT / "cover.png")
+    print("wrote cover.png, the", COVER_GROUND, "front")
 
 
 if __name__ == "__main__":
