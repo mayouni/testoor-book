@@ -1,0 +1,35 @@
+# The book's title block and its covers. tools/make_cover.py reads this file; the builder will read it for the contents.
+#
+# What the author ruled, in the words quoted in RULINGS.md: the picture of the cover (TESTOOR-D02), the white front
+# (TESTOOR-D03), the identity that the title block must say (TESTOOR-D04), the subtitle (TESTOOR-D05).
+# What is a working proposal until he rules: the tagline, the series line, every line of the back cover, and the plan of
+# the parts and chapters, which is still in the Softanza library's repository
+# (libraries/stzlib/base/testoor/TESTOOR_BOOK_CONTENTS.md).
+
+title: Testoor
+subtitle: "A testing framework for agentic software: every program a graph, every test a tour"
+# The subtitle's groups of sense: each stays whole on its line (the Zayn design system's rule B).
+subtitle_sense: ["A testing framework for agentic software:", "every program a graph, every test a tour"]
+tagline: An agent writes the code. A tour tests it. A person reads the record.
+author: Mansour Ayouni
+series: Fifth of the AYOUNI books
+
+# The front: the author chose the white one of three (RULINGS.md, TESTOOR-D03).
+cover_ground: white
+
+# The back cover. The tagline opens it. The description is made of the sentences of the book's contents, never new prose.
+back_blurb:
+  - "More and more code is written by AI agents, which are programs that write code when a person asks them to. No person has read every line of such software: what a person can know about it comes from its tests."
+  - "**Testoor is a testing framework for agentic software: it draws every program as a graph, runs every test as a tour through that graph, and writes down what each tour showed.** A tour takes a program through a few steps and says, at each step, the result that the program must give."
+  - "## What Testoor gives"
+  - "**Evidence graded from zero to five, from a function that a tour ran to a claim that is proved for all cases.** The same run happens again whenever it is asked for, a claim that only a person can check waits for that person, and an agent's change is accepted only when the tours that concern it still pass."
+  - "## Who it is for"
+  - "A person who writes programs, who checks them, or who decides about them, and the AI agent that reads the book as data."
+back_runs: "Every example in this book is a tour, run by Testoor when the book was made."
+# The author's note is the one of his fourth book, published; its last sentence names this book's subject.
+back_author_note: "He wrote his first program at ten, with pen and paper, in Regueb, a village in the centre of Tunisia that had no electricity. Programming then took him from Tunisia to Niger and to Canada, building software for law offices, banks and nuclear waste management, and leading teams of three cultures. He designed Softanza, and Testoor is its testing framework."
+back_category: "Software testing · Agentic software"
+back_licence: "Proof copy · CC BY-NC-ND 4.0"
+back_free: "Free to read, in every form"
+# The address the press gives each book. It serves nothing until the press pins this book.
+back_url: "https://mayouni.github.io/ayouni/books/testoor/en/"
