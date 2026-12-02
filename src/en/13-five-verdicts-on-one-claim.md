@@ -7,7 +7,7 @@ subject: a verdict
 says: "Testoor gives each claim one of five verdicts: the claim was true, the result was different, the run did not reach the claim, the claim could not be judged, or a person has not yet judged it; each verdict is counted separately, and this chapter says what to do for each."
 stage:
   built: "Testoor gives each claim of a run one of five verdicts, and counts each verdict separately, for each test and for the whole run; every run of this chapter; in Softanza's library, a gate whose stage of evidence refuses a change when a claim had a different result or a test did not run to its end, and, for a change proposed below the highest level of trust on a value marked as risky, when a claim was not reached or could not be judged"
-  designed: "in Haro, the gate that asks for Testoor's record as one of its stages: the stage of evidence moved to Haro's own points (Testoor on Haro, rung 6; Haro's tenth principle)"
+  designed: "in Haro, one gate over every change of a program (Haro's tenth principle)"
   next: "naming, for a claim that could not be judged, the line of the test that kept it from being checked"
 status: draft
 ---

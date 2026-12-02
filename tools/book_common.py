@@ -104,6 +104,8 @@ def blocks(body):
                     program prints on its error stream as well.
     ```save PATH    a file the reader saves in the working folder, whole; it is written there before the next run.
     ```file PATH [A-B]  a file of the working folder, shown as it is, lines A to B; the build reads it, never the page.
+    ```graph PATH [RUN]  a graph record of the working folder, drawn as dots and lines (tools/book_graph.py); RUN, a walk's
+                    record judged against it, fills each dot that a tour ran. Read, like a file, after the chapter's runs.
     """
     out = []
     for m in FENCE.finditer(body):
@@ -135,6 +137,10 @@ def blocks(body):
                 first, last = (int(x) for x in info[2].split("-"))
             out.append({**base, "kind": "file", "path": info[1], "first": first, "last": last,
                         "hash": block_hash(f"file\n{info[1]}\n{first}-{last}")})
+        elif kind == "graph" and len(info) >= 2:
+            run = info[2] if len(info) >= 3 else None
+            out.append({**base, "kind": "graph", "path": info[1], "run": run,
+                        "hash": block_hash(f"graph\n{info[1]}\n{run or ''}")})
     return out
 
 

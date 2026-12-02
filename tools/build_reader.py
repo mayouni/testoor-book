@@ -9,6 +9,7 @@ A `file` block is read from the copy that the chapter's runs left (.cache/run/<c
 shown as that run wrote it. Nothing is typed: a block that the record does not hold stops the build.
 """
 import html
+import json
 import pathlib
 import re
 import sys
@@ -16,12 +17,14 @@ import sys
 import markdown
 
 from book_common import CACHE, FENCE, ROOT, blocks, file_lines, load_json, sources, structure
+from book_graph import draw, words
 
 OUT = ROOT / "build" / "en"
 
 
-def filled(stem, body, record):
-    """The page's Markdown with every block replaced by what a reader sees."""
+def filled(stem, body, record, as_html=False):
+    """The page's Markdown with every block replaced by what a reader sees. A graph block is a drawing in the HTML page,
+    and its words in both."""
     copy = CACHE / "run" / stem
     recs = (record.get("chapters", {}).get(f"en/{stem}") or {}).get("blocks", [])
     bl = blocks(body)
@@ -58,11 +61,36 @@ def filled(stem, body, record):
             width = len(str(last))
             numbered = [f"{str(first + k).rjust(width)}  {ln}" for k, ln in enumerate(lines)]
             out.append(f"*{label}:*\n\n```text\n" + "\n".join(numbered) + "\n```")
+        elif b["kind"] == "graph":
+            got = file_lines(copy, b["path"])
+            if not got:
+                raise SystemExit(f"{stem}: {b['path']} is not in the chapter's working copy")
+            graph = json.loads("\n".join(got[2]))
+            run = None
+            if b["run"]:
+                got_run = file_lines(copy, b["run"])
+                if not got_run:
+                    raise SystemExit(f"{stem}: {b['run']} is not in the chapter's working copy")
+                run = json.loads("\n".join(got_run[2]))
+            source = f"`{b['path']}`" + (f" and `{b['run']}`" if b["run"] else "")
+            said = f"*Drawn by this book from {source}.* " + words(graph, run)
+            if as_html:
+                uid = "g" + str(len(out))
+                out.append(f'<figure class="graph">{draw(graph, run, uid)}<figcaption>{conv_inline(said)}</figcaption></figure>')
+            else:
+                out.append(said)
     out.append(body[at:])
     text = "".join(out)
     # a plate: ::: plate TITLE ... ::: becomes a titled block with its words
     text = re.sub(r"(?ms)^::: plate (.+?)\n(.*?)^:::[ \t]*$", lambda m: f"**{m.group(1).strip()}**\n\n{m.group(2).strip()}", text)
     return text
+
+
+def conv_inline(text):
+    """A caption's Markdown as HTML: its `code` and *emphasis*, nothing else."""
+    t = html.escape(text, quote=False)
+    t = re.sub(r"`([^`]+)`", r"<code>\1</code>", t)
+    return re.sub(r"\*([^*]+)\*", r"<em>\1</em>", t)
 
 
 def main():
@@ -75,7 +103,7 @@ def main():
         md = filled(path.stem, body, record)
         head = f"# {meta['title']}\n\n"
         (OUT / f"{path.stem}.md").write_text(head + md, encoding="utf-8", newline="\n")
-        pages.append((path.stem, meta, md))
+        pages.append((path.stem, meta, filled(path.stem, body, record, as_html=True)))
     st = structure()
     nav = ['<nav><h2>Contents</h2><ul class="toc">']
     for stem, meta, _ in pages:
@@ -113,6 +141,8 @@ h1{{font-size:34px;line-height:1.2;margin:8px 0 10px;text-wrap:balance}}h2{{font
 pre{{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px;overflow-x:auto;font:14px/1.45 Consolas,monospace}}
 code{{font-family:Consolas,monospace;font-size:.88em}}
 table{{border-collapse:collapse;width:100%;font-size:16px;margin:12px 0}}td,th{{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}}
+figure.graph{{margin:18px 0;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:6px;text-align:center}}
+figure.graph figcaption{{font:15px/1.5 system-ui,sans-serif;color:var(--soft);text-align:left;margin-top:8px}}
 .toc{{list-style:none;padding-left:0}}.toc li{{margin:4px 0}}.toc a{{color:var(--accent);text-decoration:none}}p,li{{text-wrap:pretty}}
 </style></head><body><main>
 <p class="banner">Draft · {title}: {subtitle}<br>Every command on these pages was run on {when}, in Haro's spike folder at commit {pin}: {kept} of {runs} answered as printed.</p>

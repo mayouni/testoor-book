@@ -7,7 +7,7 @@ subject: the record of a run
 says: "Each run writes one record in two forms, a text for a person and a file for a program or an AI agent; it gives two numbers, how many tours a team of programmers has and how many ran, lists each tour that did not run with the reason, and, because Testoor is often started by another program, such as one that checks every change, it ends by giving that program one number: zero when no claim was false and every tour ran to its end, one otherwise, and two when Testoor itself could not run."
 stage:
   built: "Testoor writes the record of each run as text or as JSON, as asked, counts the tests in its scope and the tests it ran, names each test that did not run to its end or did not run at all, stops a test at its deadline, and ends on 0, 1 or 2; every run of this chapter; in Softanza's library, a gate whose stage of evidence runs a program's tests on each change and reads their record"
-  designed: "in Haro, the gate that asks for Testoor's record as one of its stages: the stage of evidence moved to Haro's own points (Testoor on Haro, rung 6; Haro's tenth principle)"
+  designed: "in Haro, one gate over every change of a program (Haro's tenth principle)"
   next: "a reason written beside each test that a team leaves out, in the list of tests that Testoor reads"
 status: draft
 ---

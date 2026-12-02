@@ -19,3 +19,11 @@ it belongs. Three per chapter at most.
 | Id | For | The question | What the pages do until he answers |
 |---|---|---|---|
 | Q-PYTHON17 | chapter 17 | The brief keeps examples in other languages to Part XI (TESTOOR-D13, D14). Chapter 17's principle says the verdicts are "the same whatever language the tested program is written in", and the chapter shows it by running the introduction's program written in Python beside the Haro one, from `examples/prices-python`, the example that Part XI uses again. Keep Python in chapter 17, or show it there in Haro only and leave the second language to Part XI? | the chapter runs the Python test beside the Haro one; a reader needs Python 3 on the computer for that one run |
+
+## Part IV (asked 2026-12-02)
+
+| Id | For | The question | What the pages do until he answers |
+|---|---|---|---|
+| Q-SAYS4 | chapters 18, 19, 20 | Three chapter sentences now say what Testoor does at its true size (DECISIONS.md, SAYS-01): Testoor "writes down" the graph, which the book draws; it lists the functions that the tours ran, not each path in the order of its calls; and it names the function that a hidden call reached, not the call. Keep these sentences, or have Testoor do what the contents' version 13 says (draw the graph itself, write each path in order, name each call)? | the pages use the sentences at true size; each chapter names the larger thing as what is designed or next |
+| Q-OBSERVED | chapters 19 and 20, and Testoor | Testoor's account of a run prints `observed` for two things on two lines one under the other: on the line `graph`, the functions that the probes saw run (`3 observed`); on the line `ladder`, the grade of a function that only tours which did not keep their claims ran (`0 observed`). Every newcomer of both rounds stopped there. It is the collision that TESTOOR-NAMED-01 settled for `named` (a mention became `mentioned`). Rename one of the two in Testoor, as for `named`, and if so, which word? | the pages say, on the line `ladder`, that `observed` names a grade and not the count of the line above |
+

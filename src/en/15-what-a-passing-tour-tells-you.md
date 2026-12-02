@@ -7,7 +7,7 @@ subject: a test whose claims were all true
 says: "A tour passes when every one of its claims was true on the day it ran; it tells you nothing about the parts of the program that it did not run, or about the values, called inputs, that it did not give to the program."
 stage:
   built: "Testoor writes KEPT for a test that ran to its end with each of its claims true, and a test that judged no claim is never KEPT; every run of this chapter; in Softanza's library, a gate that refuses a change proposed below the highest level of trust, on a value marked as risky, when no test runs that value"
-  designed: "in Haro, the gate that asks for Testoor's record as one of its stages: the stage of evidence moved to Haro's own points (Testoor on Haro, rung 6; Haro's tenth principle)"
+  designed: "in Haro, one gate over every change of a program (Haro's tenth principle)"
   next: "a line under each Haro test that passed, naming the functions of the program that it did not run, without a graph given to the run"
 status: draft
 ---

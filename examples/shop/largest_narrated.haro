@@ -1,0 +1,5 @@
+load "prices.haro"
+load "../first-test/narrated.haro"
+
+Scenario("The largest of three prices")
+Then("the largest of 4, 10 and 6 is 10", Largest([4, 10, 6]), 10)

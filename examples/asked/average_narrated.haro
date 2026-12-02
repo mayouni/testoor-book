@@ -1,0 +1,5 @@
+load "prices.haro"
+load "../first-test/narrated.haro"
+
+Scenario("The average of three prices")
+Then("the average of 4, 10 and 7 is 7", Average([4, 10, 7]), 7)

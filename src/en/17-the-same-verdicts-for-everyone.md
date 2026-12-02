@@ -7,7 +7,7 @@ subject: one record for every reader
 says: "The verdicts are given by one small program, the same whatever language the tested program is written in; a person at a keyboard, another program and an AI agent all start it in the same way and read the same record, so each can trust what the others were told."
 stage:
   built: "Testoor is one program, which judges a test written in Haro and a test in any language that prints its claims in Testoor's form, and writes the same record whoever starts it; every run of this chapter; in Softanza's library, a gate that reads the same record for a change proposed by a person or by an AI agent, and asks more of a change proposed below the highest level of trust"
-  designed: "in Haro, the gate that asks for Testoor's record as one of its stages: the stage of evidence moved to Haro's own points (Testoor on Haro, rung 6; Haro's tenth principle)"
+  designed: "in Haro, one gate over every change of a program (Haro's tenth principle)"
   next: "a way for testoor walk to name who started the run, as a manifest names it"
 status: draft
 ---

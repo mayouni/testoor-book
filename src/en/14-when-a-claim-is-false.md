@@ -7,7 +7,7 @@ subject: a claim whose result was different
 says: "When the program gives another result than the one that a claim expects, Testoor shows the two results side by side, and you decide which of the two is wrong, the program or the test."
 stage:
   built: "Testoor shows, under a claim whose result was different, the result expected and the result that the program gave, as the test printed them, when the run asks for them with --values; every run of this chapter; in Softanza's library, a gate whose stage of evidence refuses a change while a claim has a different result"
-  designed: "in Haro, the gate that asks for Testoor's record as one of its stages: the stage of evidence moved to Haro's own points (Testoor on Haro, rung 6; Haro's tenth principle)"
+  designed: "in Haro, one gate over every change of a program (Haro's tenth principle)"
   next: "the two results of an expected result written in the code, shown in the same way"
 status: draft
 ---

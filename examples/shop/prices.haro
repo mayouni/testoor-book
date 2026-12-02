@@ -1,0 +1,29 @@
+# Four functions on a list of prices: the two of the introduction, and two that call them.
+
+func Total(vPrices)
+    nT = 0
+    nLen = Len(vPrices)
+    for nI = 1 to nLen
+        nT = nT + vPrices[nI]
+    end
+    return nT
+end
+
+func Largest(vPrices)
+    nMax = vPrices[1]
+    nLen = Len(vPrices)
+    for nI = 2 to nLen
+        if vPrices[nI] > nMax
+            nMax = vPrices[nI]
+        end
+    end
+    return nMax
+end
+
+func Average(vPrices)
+    return Total(vPrices) / Len(vPrices)
+end
+
+func Receipt(vPrices)
+    return "total " + String(Total(vPrices)) + ", largest " + String(Largest(vPrices))
+end

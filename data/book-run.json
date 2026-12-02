@@ -1,13 +1,13 @@
 {
   "run": {
     "date": "2 December 2026",
-    "stamp": "2026-12-02 14:45 UTC+01:00",
+    "stamp": "2026-12-02 20:20 UTC+01:00",
     "pin": "854f02b25790fce771cbc65bf1da2a80b91c16c3",
     "programs": {
       "haro": "7705d92f04d8a149",
-      "testoor": "8853974ab0a023bb"
+      "testoor": "178e48addd432414"
     },
-    "examples": "5dddf6b14e92"
+    "examples": "1f99c34cf20e"
   },
   "chapters": {
     "en/00-introduction": {
@@ -42,7 +42,7 @@
       "runs": 2,
       "kept": 2,
       "ran": "2 December 2026",
-      "stamp": "2026-12-02 14:17 UTC+01:00"
+      "stamp": "2026-12-02 20:10 UTC+01:00"
     },
     "en/01-why-the-agentic-era-needs-another-way": {
       "blocks": [
@@ -63,7 +63,7 @@
       "runs": 1,
       "kept": 1,
       "ran": "2 December 2026",
-      "stamp": "2026-12-02 14:17 UTC+01:00"
+      "stamp": "2026-12-02 20:10 UTC+01:00"
     },
     "en/02-a-refinement-and-its-gate": {
       "blocks": [
@@ -116,7 +116,7 @@
       "runs": 3,
       "kept": 3,
       "ran": "2 December 2026",
-      "stamp": "2026-12-02 14:17 UTC+01:00"
+      "stamp": "2026-12-02 20:10 UTC+01:00"
     },
     "en/03-haro-every-change-a-refinement": {
       "blocks": [
@@ -163,7 +163,7 @@
       "runs": 3,
       "kept": 3,
       "ran": "2 December 2026",
-      "stamp": "2026-12-02 14:17 UTC+01:00"
+      "stamp": "2026-12-02 20:10 UTC+01:00"
     },
     "en/04-haro-a-language-of-languages": {
       "blocks": [
@@ -231,7 +231,7 @@
       "runs": 6,
       "kept": 6,
       "ran": "2 December 2026",
-      "stamp": "2026-12-02 14:17 UTC+01:00"
+      "stamp": "2026-12-02 20:10 UTC+01:00"
     },
     "en/05-why-a-gate-needs-tests": {
       "blocks": [
@@ -285,7 +285,7 @@
       "runs": 4,
       "kept": 4,
       "ran": "2 December 2026",
-      "stamp": "2026-12-02 14:17 UTC+01:00"
+      "stamp": "2026-12-02 20:10 UTC+01:00"
     },
     "en/06-softanza-needed-it-first": {
       "blocks": [
@@ -300,7 +300,7 @@
       "runs": 1,
       "kept": 1,
       "ran": "2 December 2026",
-      "stamp": "2026-12-02 14:17 UTC+01:00"
+      "stamp": "2026-12-02 20:10 UTC+01:00"
     },
     "en/07-six-habits-testoor-does-not-follow": {
       "blocks": [
@@ -315,7 +315,7 @@
       "runs": 1,
       "kept": 1,
       "ran": "2 December 2026",
-      "stamp": "2026-12-02 14:17 UTC+01:00"
+      "stamp": "2026-12-02 20:10 UTC+01:00"
     },
     "en/08-a-test-read-as-a-tour": {
       "blocks": [
@@ -349,7 +349,7 @@
       "runs": 2,
       "kept": 2,
       "ran": "2 December 2026",
-      "stamp": "2026-12-02 14:17 UTC+01:00"
+      "stamp": "2026-12-02 20:10 UTC+01:00"
     },
     "en/09-your-first-test": {
       "blocks": [
@@ -408,7 +408,7 @@
       "runs": 3,
       "kept": 3,
       "ran": "2 December 2026",
-      "stamp": "2026-12-02 14:17 UTC+01:00"
+      "stamp": "2026-12-02 20:10 UTC+01:00"
     },
     "en/10-three-ways-of-writing-a-test": {
       "blocks": [
@@ -441,7 +441,7 @@
       "runs": 1,
       "kept": 1,
       "ran": "2 December 2026",
-      "stamp": "2026-12-02 14:17 UTC+01:00"
+      "stamp": "2026-12-02 20:10 UTC+01:00"
     },
     "en/11-expected-results-in-the-code": {
       "blocks": [
@@ -475,7 +475,7 @@
       "runs": 2,
       "kept": 2,
       "ran": "2 December 2026",
-      "stamp": "2026-12-02 14:17 UTC+01:00"
+      "stamp": "2026-12-02 20:10 UTC+01:00"
     },
     "en/12-the-librarys-tests-on-a-version": {
       "blocks": [
@@ -535,7 +535,7 @@
       "runs": 4,
       "kept": 4,
       "ran": "2 December 2026",
-      "stamp": "2026-12-02 14:17 UTC+01:00"
+      "stamp": "2026-12-02 20:10 UTC+01:00"
     },
     "en/13-five-verdicts-on-one-claim": {
       "blocks": [
@@ -575,7 +575,7 @@
       "runs": 2,
       "kept": 2,
       "ran": "2 December 2026",
-      "stamp": "2026-12-02 14:24 UTC+01:00"
+      "stamp": "2026-12-02 20:10 UTC+01:00"
     },
     "en/14-when-a-claim-is-false": {
       "blocks": [
@@ -628,7 +628,7 @@
       "runs": 3,
       "kept": 3,
       "ran": "2 December 2026",
-      "stamp": "2026-12-02 14:24 UTC+01:00"
+      "stamp": "2026-12-02 20:10 UTC+01:00"
     },
     "en/15-what-a-passing-tour-tells-you": {
       "blocks": [
@@ -686,7 +686,7 @@
       "runs": 2,
       "kept": 2,
       "ran": "2 December 2026",
-      "stamp": "2026-12-02 14:24 UTC+01:00"
+      "stamp": "2026-12-02 20:10 UTC+01:00"
     },
     "en/16-a-record-of-every-run": {
       "blocks": [
@@ -747,7 +747,7 @@
       "runs": 5,
       "kept": 5,
       "ran": "2 December 2026",
-      "stamp": "2026-12-02 14:17 UTC+01:00"
+      "stamp": "2026-12-02 20:10 UTC+01:00"
     },
     "en/17-the-same-verdicts-for-everyone": {
       "blocks": [
@@ -819,7 +819,231 @@
       "runs": 4,
       "kept": 4,
       "ran": "2 December 2026",
-      "stamp": "2026-12-02 14:45 UTC+01:00"
+      "stamp": "2026-12-02 20:10 UTC+01:00"
+    },
+    "en/18-functions-as-dots-calls-as-lines": {
+      "blocks": [
+        {
+          "hash": "2191ae8cf3ab",
+          "kind": "file",
+          "what": "shop/prices.haro",
+          "verdict": "kept"
+        },
+        {
+          "hash": "e04e4e4f498b",
+          "kind": "run",
+          "what": "haro graph shop/prices.haro",
+          "verdict": "kept",
+          "exit": 0
+        },
+        {
+          "hash": "4c7de5f4aa13",
+          "kind": "run",
+          "what": "testoor graph shop/prices.haro --out shop.graph.json",
+          "verdict": "kept",
+          "exit": 0
+        },
+        {
+          "hash": "908e374ae907",
+          "kind": "graph",
+          "what": "shop.graph.json",
+          "verdict": "kept"
+        }
+      ],
+      "runs": 2,
+      "kept": 2,
+      "ran": "2 December 2026",
+      "stamp": "2026-12-02 20:10 UTC+01:00"
+    },
+    "en/19-the-paths-that-a-tour-takes": {
+      "blocks": [
+        {
+          "hash": "8171c01f2b34",
+          "kind": "file",
+          "what": "shop/average_narrated.haro",
+          "verdict": "kept"
+        },
+        {
+          "hash": "d502057dc925",
+          "kind": "file",
+          "what": "shop/largest_narrated.haro",
+          "verdict": "kept"
+        },
+        {
+          "hash": "a52833c498a5",
+          "kind": "run",
+          "what": "testoor walk shop --prose",
+          "verdict": "kept",
+          "exit": 0
+        },
+        {
+          "hash": "77ff0073ebfe",
+          "kind": "run",
+          "what": "testoor probe shop --into shop-probed --out shop-probed.graph.json",
+          "verdict": "kept",
+          "exit": 0
+        },
+        {
+          "hash": "dbde3d9f0d8a",
+          "kind": "file",
+          "what": "shop-probed/prices.haro",
+          "verdict": "kept"
+        },
+        {
+          "hash": "42b2685c9c26",
+          "kind": "run",
+          "what": "testoor walk shop-probed --graph shop-probed.graph.json --ladder --prose",
+          "verdict": "kept",
+          "exit": 0
+        },
+        {
+          "hash": "09ca8dee76dc",
+          "kind": "run",
+          "what": "testoor walk shop-probed --graph shop-probed.graph.json --ladder --json > shop-probed.run.json",
+          "verdict": "kept",
+          "exit": 0
+        },
+        {
+          "hash": "c2396f82de3f",
+          "kind": "graph",
+          "what": "shop-probed.graph.json",
+          "verdict": "kept"
+        },
+        {
+          "hash": "274ebaf00b88",
+          "kind": "run",
+          "what": "testoor report shop-probed.run.json --graph shop-probed.graph.json",
+          "verdict": "kept",
+          "exit": 0
+        }
+      ],
+      "runs": 5,
+      "kept": 5,
+      "ran": "2 December 2026",
+      "stamp": "2026-12-02 20:10 UTC+01:00"
+    },
+    "en/20-checking-the-graph-against-a-run": {
+      "blocks": [
+        {
+          "hash": "b2eb1ab9f717",
+          "kind": "file",
+          "what": "asked/prices.haro",
+          "verdict": "kept"
+        },
+        {
+          "hash": "b1bccca8bded",
+          "kind": "run",
+          "what": "haro graph asked/prices.haro",
+          "verdict": "kept",
+          "exit": 0
+        },
+        {
+          "hash": "75805117f5d7",
+          "kind": "run",
+          "what": "testoor graph asked/prices.haro --out asked.graph.json",
+          "verdict": "kept",
+          "exit": 0
+        },
+        {
+          "hash": "8a42a0c9c25d",
+          "kind": "graph",
+          "what": "asked.graph.json",
+          "verdict": "kept"
+        },
+        {
+          "hash": "24fd6cc36910",
+          "kind": "file",
+          "what": "asked/ask_narrated.haro",
+          "verdict": "kept"
+        },
+        {
+          "hash": "1717f372d852",
+          "kind": "run",
+          "what": "testoor probe asked --into asked-probed --out asked-probed.graph.json",
+          "verdict": "kept",
+          "exit": 0
+        },
+        {
+          "hash": "1bcb06e93588",
+          "kind": "run",
+          "what": "testoor walk asked-probed --graph asked-probed.graph.json --ladder --prose",
+          "verdict": "kept",
+          "exit": 0
+        },
+        {
+          "hash": "bbef0c862ca6",
+          "kind": "run",
+          "what": "testoor walk asked-probed --graph asked-probed.graph.json --ladder --json > asked-probed.run.json",
+          "verdict": "kept",
+          "exit": 0
+        },
+        {
+          "hash": "e8416e3295b9",
+          "kind": "run",
+          "what": "testoor recall asked-probed.run.json --graph asked-probed.graph.json",
+          "verdict": "kept",
+          "exit": 0
+        }
+      ],
+      "runs": 6,
+      "kept": 6,
+      "ran": "2 December 2026",
+      "stamp": "2026-12-02 20:10 UTC+01:00"
+    },
+    "en/21-which-tours-to-run-after-a-change": {
+      "blocks": [
+        {
+          "hash": "0cbdfba3496a",
+          "kind": "save",
+          "what": "shop/receipt_narrated.haro",
+          "verdict": "kept"
+        },
+        {
+          "hash": "4c7de5f4aa13",
+          "kind": "run",
+          "what": "testoor graph shop/prices.haro --out shop.graph.json",
+          "verdict": "kept",
+          "exit": 0
+        },
+        {
+          "hash": "908e374ae907",
+          "kind": "graph",
+          "what": "shop.graph.json",
+          "verdict": "kept"
+        },
+        {
+          "hash": "0eac758459f6",
+          "kind": "run",
+          "what": "testoor impact shop.graph.json --changed Largest --tours shop",
+          "verdict": "kept",
+          "exit": 0
+        },
+        {
+          "hash": "5990f057a76b",
+          "kind": "run",
+          "what": "testoor impact shop.graph.json --changed Total --tours shop",
+          "verdict": "kept",
+          "exit": 0
+        },
+        {
+          "hash": "75805117f5d7",
+          "kind": "run",
+          "what": "testoor graph asked/prices.haro --out asked.graph.json",
+          "verdict": "kept",
+          "exit": 0
+        },
+        {
+          "hash": "54b93a3769c0",
+          "kind": "run",
+          "what": "testoor impact asked.graph.json --changed Largest --tours asked",
+          "verdict": "kept",
+          "exit": 0
+        }
+      ],
+      "runs": 5,
+      "kept": 5,
+      "ran": "2 December 2026",
+      "stamp": "2026-12-02 20:10 UTC+01:00"
     }
   }
 }

@@ -1,0 +1,5 @@
+load "prices.haro"
+load "../first-test/narrated.haro"
+
+Scenario("A function asked for by its name")
+Then("asked for Largest, it gives the largest of 4, 10 and 6, which is 10", Ask("Largest", [4, 10, 6]), 10)

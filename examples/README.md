@@ -16,3 +16,8 @@ in that one folder, where Haro keeps its languages, their courts and their cases
 - `shelf/`: a small library of two functions on a list of prices, with its own test; `my-shelf/prices.haro`: a team's
   copy of that library, which gives -1 as the largest price of an empty list. Chapter 12 runs the library's test on the
   copy.
+- `shop/`: the introduction's two functions with two more that call them, `Average()` and `Receipt()`, and tests of
+  `Average()` and `Largest()`. Chapters 18, 19 and 21 draw its graph, probe a copy of it and choose its tests after a
+  change.
+- `asked/`: the same program with a fifth function, `Ask()`, which calls another by a name known only while the program
+  runs, a test of it and a copy of the test of `Average()`. Chapters 20 and 21 run it.

@@ -15,6 +15,7 @@ pinned runtime, as a reader's machine gives them, and nothing else of the machin
 Writes data/book-run.json. Exit status: 0 when every promise is kept, 1 when one is broken.
 """
 import hashlib
+import json
 import os
 import re
 import shlex
@@ -94,6 +95,20 @@ def act(block, copy, exe):
     if block["kind"] == "file":
         got = file_lines(copy, block["path"], block["first"], block["last"])
         return {"verdict": "kept"} if got else {"verdict": "differs", "why": f"{block['path']} {block['first']}-{block['last']} is not in the working folder"}
+    if block["kind"] == "graph":
+        for rel, key in ((block["path"], "nodes"), (block["run"], "ladder")):
+            if rel is None:
+                continue
+            got = file_lines(copy, rel)
+            if not got:
+                return {"verdict": "differs", "why": f"{rel} is not in the working folder"}
+            try:
+                data = json.loads("\n".join(got[2]))
+            except ValueError:
+                return {"verdict": "differs", "why": f"{rel} is not JSON"}
+            if key not in data:
+                return {"verdict": "differs", "why": f"{rel} holds no {key}"}
+        return {"verdict": "kept"}
     return {"verdict": "differs", "why": f"unknown block {block['kind']}"}
 
 
