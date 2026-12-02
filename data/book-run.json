@@ -1,7 +1,7 @@
 {
   "run": {
     "date": "2 December 2026",
-    "stamp": "2026-12-02 11:13 UTC+01:00",
+    "stamp": "2026-12-02 11:16 UTC+01:00",
     "pin": "854f02b25790fce771cbc65bf1da2a80b91c16c3",
     "programs": {
       "haro": "7705d92f04d8a149",
@@ -43,6 +43,80 @@
       "kept": 2,
       "ran": "2 December 2026",
       "stamp": "2026-12-02 11:13 UTC+01:00"
+    },
+    "en/01-why-the-agentic-era-needs-another-way": {
+      "blocks": [
+        {
+          "hash": "afcf4275741a",
+          "kind": "save",
+          "what": "first-test/prices.haro",
+          "verdict": "kept"
+        },
+        {
+          "hash": "36660a057381",
+          "kind": "run",
+          "what": "testoor walk first-test --prose",
+          "verdict": "kept",
+          "exit": 0
+        }
+      ],
+      "runs": 1,
+      "kept": 1,
+      "ran": "2 December 2026",
+      "stamp": "2026-12-02 11:16 UTC+01:00"
+    },
+    "en/02-a-refinement-and-its-gate": {
+      "blocks": [
+        {
+          "hash": "c9e594dfa2ee",
+          "kind": "file",
+          "what": "ledger/bank.ledger",
+          "verdict": "kept"
+        },
+        {
+          "hash": "acf0c0686523",
+          "kind": "file",
+          "what": "ledger_v23.haro",
+          "verdict": "kept"
+        },
+        {
+          "hash": "508bde683b59",
+          "kind": "file",
+          "what": "ledger/ceiling_external.rfn",
+          "verdict": "kept"
+        },
+        {
+          "hash": "0506849e88ea",
+          "kind": "run",
+          "what": "haro ledger_court.haro refine ledger/bank.ledger ledger/ceiling_external.rfn",
+          "verdict": "kept",
+          "exit": 0
+        },
+        {
+          "hash": "8a1326966e7c",
+          "kind": "file",
+          "what": "ledger/bank.ledger.revert.rfn",
+          "verdict": "kept"
+        },
+        {
+          "hash": "5df69cc973f7",
+          "kind": "run",
+          "what": "haro ledger_court.haro refine ledger/bank.ledger.refined ledger/bank.ledger.revert.rfn",
+          "verdict": "kept",
+          "exit": 0
+        },
+        {
+          "hash": "c1b1ca41f7ed",
+          "kind": "run",
+          "what": "haro ledger_court.haro check ledger/bank.ledger.refined.refined",
+          "verdict": "kept",
+          "exit": 0
+        }
+      ],
+      "runs": 3,
+      "kept": 3,
+      "ran": "2 December 2026",
+      "stamp": "2026-12-02 11:16 UTC+01:00"
     }
   }
 }

@@ -56,8 +56,9 @@ The Aicha book's ten elements (its SHAPE-02 and SHAPE-03):
 9. `## Try it yourself`: an exercise on something real and unfinished, named as such.
 10. A closing bridge to the next chapter, never a summary.
 
-Front matter: `id`, `part`, `number`, `title` (six words at most), `subject`, `says` (the principle, as the contents
-print it), `stage` (`built`, `designed`, `next`), `status: draft`.
+Front matter: `id`, `part`, `number`, `title` (as the contents print it: a chapter's title is the author's call, and he
+read the contents' version 13), `subject`, `says` (the principle, as the contents print it), `stage` (`built`,
+`designed`, `next`), `status: draft`. A free section's title is six words at most.
 
 ## The voice
 
