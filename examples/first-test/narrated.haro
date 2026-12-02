@@ -1,5 +1,6 @@
-# The four functions with which Softanza's library writes a test. Scenario names a situation, Given says what is given,
-# When says what is done, and Then says what must follow: the result the program gave, beside the result expected.
+# The functions with which Softanza's library writes a test. Scenario names a situation, Given says what is given,
+# When says what is done, and Then says what must follow: the result the program gave, beside the result expected;
+# when the two differ, Then prints both. ThenPerceived makes a claim that a person judges, and gives it a name.
 
 func Scenario(tTitle)
     print "SCENARIO: " + tTitle
@@ -18,5 +19,11 @@ func Then(tText, xGot, xWanted)
         print "  THEN  " + tText + "  [PASS]"
     else
         print "  THEN  " + tText + "  [FAIL]"
+        print "    expected: " + String(xWanted)
+        print "    got:      " + String(xGot)
     end
+end
+
+func ThenPerceived(tText, tName)
+    print "  THEN  " + tText + "  [testoor perceive " + tName + "]"
 end

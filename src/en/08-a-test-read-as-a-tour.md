@@ -105,7 +105,7 @@ I refused to guess a claim's text. When a test builds the text of a claim while 
 
 ## The tests behind this chapter
 
-Testoor's reading of a Haro test is tested by its own tests of its core, the main part of its program. Among them: a test that a claim's text is read only when it is written directly between quotation marks, never when the test builds it while it runs; a test that a helper, a function that prints the verdicts of claims, holds no claim of its own; and a test that an expected result written in the code, which chapter 11 shows, is a claim. Testoor also keeps stored verdicts: the records of runs whose right verdicts a person decided once, which each new build of Testoor must write again, byte for byte. On 2 December 2026, at commit 0c169ad59 of Softanza's library, all 186 tests of the core passed.
+Testoor's reading of a Haro test is tested by its own tests of its core, the main part of its program. Among them: a test that a claim's text is read only when it is written directly between quotation marks, never when the test builds it while it runs; a test that a helper, a function that prints the verdicts of claims, holds no claim of its own; and a test that an expected result written in the code, which chapter 11 shows, is a claim. Testoor also keeps stored verdicts: the records of runs whose right verdicts a person decided once, which each new build of Testoor must write again, byte for byte. On 2 December 2026, at commit 336b660ce of Softanza's library, all 187 tests of the core passed.
 
 ## Where the usual way is better
 

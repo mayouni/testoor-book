@@ -26,7 +26,7 @@ A team that adopts a tool therefore writes its new tests in the tool's way, and 
 
 ## First way: a scenario
 
-The way of chapter 9: `Scenario` opens a step of the test and `Then` makes a claim, with the result the program gave and the result expected. The first two lines bring in the program of the introduction and the file of the four functions that write a test, from the folder `first-test`; `..` means the folder above. Save this test in a folder `three-ways`.
+The way of chapter 9: `Scenario` opens a step of the test and `Then` makes a claim, with the result the program gave and the result expected. The first two lines bring in the program of the introduction and the file of the functions that write a test, from the folder `first-test`; `..` means the folder above. Save this test in a folder `three-ways`.
 
 ```save three-ways/scenario_narrated.haro
 load "../first-test/prices.haro"
@@ -113,7 +113,7 @@ I refused to make the three ways one. Each way has a reason: a scenario reads as
 
 ## The tests behind this chapter
 
-Testoor's reading of the three ways is held by the tests of its core, the main part of its program: "a helper is named so, or prints a verdict; its body holds no claim", for the second way, and "an expected result written in the code is a claim: `#-->` under its code, or beside it", for the third. All 186 tests of the core passed on 2 December 2026, at commit 0c169ad59 of Softanza's library.
+Testoor's reading of the three ways is held by the tests of its core, the main part of its program: "a helper is named so, or prints a verdict; its body holds no claim", for the second way, and "an expected result written in the code is a claim: `#-->` under its code, or beside it", for the third. All 187 tests of the core passed on 2 December 2026, at commit 336b660ce of Softanza's library.
 
 ## Where the usual way is better
 

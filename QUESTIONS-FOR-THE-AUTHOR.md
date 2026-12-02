@@ -13,3 +13,9 @@ it belongs. Three per chapter at most.
 | Q-TOOLS | chapters 0, 4, 6 and 7 | The pages name other projects' tools to say what is usually done: pytest, JUnit, JSON Schema, and GitHub. The design's section 4.4 leaves naming them to you. Keep the names? | the names stand: newcomer readers could not identify "the usual testing tools" until one was named |
 
 **Answered 2026-12-02, TESTOOR-D17: "Yes to all six".** The rows above stay as the record of what was asked; RULINGS.md says how each answer is read.
+
+## Part III (asked 2026-12-02)
+
+| Id | For | The question | What the pages do until he answers |
+|---|---|---|---|
+| Q-PYTHON17 | chapter 17 | The brief keeps examples in other languages to Part XI (TESTOOR-D13, D14). Chapter 17's principle says the verdicts are "the same whatever language the tested program is written in", and the chapter shows it by running the introduction's program written in Python beside the Haro one, from `examples/prices-python`, the example that Part XI uses again. Keep Python in chapter 17, or show it there in Haro only and leave the second language to Part XI? | the chapter runs the Python test beside the Haro one; a reader needs Python 3 on the computer for that one run |

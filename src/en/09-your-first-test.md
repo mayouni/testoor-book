@@ -48,11 +48,11 @@ The second command takes the version of Haro's files that this book was run with
 
 **3. Get Zig.** Testoor is built with Zig, the programming language in which Softanza's engine, the fast part of its programs, is written. From `https://ziglang.org/download/`, download Zig in its version 0.15.2, unpack it, and add its folder to your path, as step 5 explains, so that typing `zig` starts it.
 
-**4. Get Softanza's library, and build Testoor.** In the folder where you keep your work, copy the library's repository and take the version of it that this book was run with, the commit 0c169ad59. Then move into its folder `libraries/stzlib/engine` with `cd`, the command that changes the folder a command window is in, and build Testoor:
+**4. Get Softanza's library, and build Testoor.** In the folder where you keep your work, copy the library's repository and take the version of it that this book was run with, the commit 336b660ce. Then move into its folder `libraries/stzlib/engine` with `cd`, the command that changes the folder a command window is in, and build Testoor:
 
 ```text
 > git clone https://github.com/mayouni/stzlib
-> git -C stzlib checkout 0c169ad59
+> git -C stzlib checkout 336b660ce
 > cd stzlib/libraries/stzlib/engine
 > zig build testoor-exe
 ```
@@ -85,14 +85,14 @@ A test written in the way of this chapter uses six things of Haro.
 | `[5, 10]` | a list of two values, 5 and 10 |
 | `"their total is 15"` | a text, written between quotation marks |
 | `15` | a number |
-| `Scenario(...)`, `Then(...)` | two of the four functions that write a test |
+| `Scenario(...)`, `Then(...)` | two of the functions that write a test |
 
-`Scenario` opens a step of the test and gives it a title. `Then` makes a claim: its text, then the result that the program gave, then the result expected. The four functions, `Scenario`, `Given`, `When` and `Then`, are in the file `narrated.haro` of the folder `first-test`. They follow the library's own, shortened: the library's `Then` also prints the two values when they differ, and keeps counts. Here is this book's file, whole.
+`Scenario` opens a step of the test and gives it a title. `Then` makes a claim: its text, then the result that the program gave, then the result expected. The four functions, `Scenario`, `Given`, `When` and `Then`, are in the file `narrated.haro` of the folder `first-test`, with a fifth, `ThenPerceived`, for a claim that a person judges, which chapter 13 shows. They follow the library's own, shortened: the library's `Then` also keeps counts. Here is this book's file, whole.
 
 ```file first-test/narrated.haro
 ```
 
-It uses more of Haro than a test does, and you may copy it without reading every line: `func` begins a function and `end` closes it, `print` prints a line, and `if`, `else` and `end` choose between two lines. Read only `Then()`: when the result that the program gave equals the result expected, it prints the claim's text followed by `[PASS]`, and otherwise by `[FAIL]`. Testoor reads the claims in the text of the test before the run, as chapter 8 shows, and reads those printed lines during the run to judge each claim.
+It uses more of Haro than a test does, and you may copy it without reading every line: `func` begins a function and `end` closes it, `print` prints a line, and `if`, `else` and `end` choose between two groups of lines. Read only `Then()`: when the result that the program gave equals the result expected, it prints the claim's text followed by `[PASS]`; otherwise it prints the text followed by `[FAIL]`, then the result expected and the result got, each on a line of its own, which chapter 14 uses. `String()` writes a number as a text, so that `+` can join it to another text. Testoor reads the claims in the text of the test before the run, as chapter 8 shows, and reads those printed lines during the run to judge each claim.
 
 ## A test of four lines
 
@@ -105,7 +105,7 @@ Scenario("Two prices")
 Then("their total is 15", Total([5, 10]), 15)
 ```
 
-Four lines. The first two bring in the program of the introduction and the four functions, from the folder beside: `..` means the folder above this one. The third opens a step titled "Two prices". The fourth claims that the total of 5 and 10 is 15.
+Four lines. The first two bring in the program of the introduction and the functions that write a test, from the folder beside: `..` means the folder above this one. The third opens a step titled "Two prices". The fourth claims that the total of 5 and 10 is 15.
 
 ## Testoor runs it, and you read
 
@@ -163,13 +163,13 @@ Save the test with 15 again before you go on.
 
 ## What I chose not to do
 
-I refused to give Testoor a way of writing tests of its own. The four functions of this chapter follow the library's own, and Testoor reads the lines that they print.
+I refused to give Testoor a way of writing tests of its own. The functions of this chapter follow the library's own, and Testoor reads the lines that they print.
 
 I refused to start with a test that is only seen passing. A first test should also be seen with a claim that differs, named, so that its reader knows from the first day what a different result looks like.
 
 ## The tests behind this chapter
 
-Testoor's judgement of a test written with `Scenario` and `Then`, the `[PASS]` and `[FAIL]` lines read under their step, is held by the tests of its core, the main part of its program, and by its stored verdicts: the records of runs whose right verdicts a person decided once, which each new build of Testoor must write again, byte for byte. On 2 December 2026, at commit 0c169ad59 of Softanza's library, all 186 tests of the core passed.
+Testoor's judgement of a test written with `Scenario` and `Then`, the `[PASS]` and `[FAIL]` lines read under their step, is held by the tests of its core, the main part of its program, and by its stored verdicts: the records of runs whose right verdicts a person decided once, which each new build of Testoor must write again, byte for byte. On 2 December 2026, at commit 336b660ce of Softanza's library, all 187 tests of the core passed.
 
 ## Where the usual way is better
 

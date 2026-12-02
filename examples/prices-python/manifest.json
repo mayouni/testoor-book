@@ -1,2 +1,2 @@
-{"run":{"by":"a person","root":".","topic":"prices"},
- "tours":[{"file":"prices_test.py","cwd":".","argv":["python","prices_test.py"],"readable":1}]}
+{"run":{"by":"a person","root":"prices-python","topic":"prices"},
+ "tours":[{"file":"prices-python/prices_test.py","cwd":"prices-python","argv":["python","prices_test.py"],"readable":1}]}

@@ -101,7 +101,7 @@ I refused to ask the library to rewrite its notes as tests of another kind. A no
 
 ## The tests behind this chapter
 
-Testoor's reading of a promise in a Haro test is held by a test of its core, "an expected result written in the code is a claim: `#-->` under its code, or beside it"; its comparison of a promise with what a test printed is held by its stored verdicts. These are records of runs whose right verdicts a person decided once; each new build of Testoor must write them again exactly. Among them are three cases, on promises written in different forms, on a promise with a wrong expected result, and on a promise of an error. All 186 tests of the core passed on 2 December 2026, at commit 0c169ad59 of Softanza's library.
+Testoor's reading of a promise in a Haro test is held by a test of its core, "an expected result written in the code is a claim: `#-->` under its code, or beside it"; its comparison of a promise with what a test printed is held by its stored verdicts. These are records of runs whose right verdicts a person decided once; each new build of Testoor must write them again exactly. Among them are three cases, on promises written in different forms, on a promise with a wrong expected result, and on a promise of an error. All 187 tests of the core passed on 2 December 2026, at commit 336b660ce of Softanza's library.
 
 ## Where the usual way is better
 
