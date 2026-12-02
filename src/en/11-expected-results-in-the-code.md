@@ -52,7 +52,7 @@ KEPT        promised/prices_narrated.haro  1 stops: 3 kept  (… s)
 exit 0
 ```
 
-`KEPT`, with `3 kept`: the test ran to its end, and its three promises were kept, which is Testoor's word for a claim that was true. Testoor puts the promises of a file in one step of its own, which it calls `(the file)`: `1 stops` counts that step, stop being the record's word for a step. The last line, `exit 0`, is the number Testoor gives at the end: 0 when no claim had a different result and every test ran to its end.
+Read the record, the result that Testoor prints about the run. `KEPT`, with `3 kept`: the test ran to its end, and its three promises were kept, which is Testoor's word for a claim that was true. A test's claims are grouped in steps; Testoor puts the promises of a file in one step of its own, which it calls `(the file)`: `1 stops` counts that step, stop being the record's word for a step. The last line, `exit 0`, is the number Testoor gives at the end: 0 when no claim had a different result and every test ran to its end.
 
 ## A promise that is not kept
 
@@ -81,7 +81,7 @@ exit 1
 In words: two promises were kept, and one was not. Testoor names it by its code, `Total([4, 10, 6])`, and ends with the number 1, its exit.
 :::
 
-`DIVERGED`: the test ran to its end, and one of its claims had a result different from the one expected. The seed after the counts is a starting number for random choices, which chapter 24 explains. A promise has no title of its own, so Testoor names it by the code it is about: `Total([4, 10, 6])`. The program printed 20, and the note said 21.
+`DIVERGED`: the test ran to its end, and one of its claims had a result different from the one expected. The seed after the counts is a starting number for random choices, which chapter 24 explains; this test makes none. A promise has no title of its own, so Testoor names it by the code it is about: `Total([4, 10, 6])`. The program printed 20, and the note said 21.
 
 ## How a note is compared
 
@@ -101,7 +101,7 @@ I refused to ask the library to rewrite its notes as tests of another kind. A no
 
 ## The tests behind this chapter
 
-Testoor's reading of a promise in a Haro test is held by a test of its core, "an expected result written in the code is a claim: `#-->` under its code, or beside it"; its comparison of a promise with what a test printed is held by its stored verdicts, the records of runs whose right verdicts a person decided once, which each new build of Testoor must write again byte for byte: among them three cases, on promises written in different forms, on a promise with a wrong expected result, and on a promise of an error. All 186 tests of the core passed on 2 December 2026, at commit 0c169ad59 of Softanza's library.
+Testoor's reading of a promise in a Haro test is held by a test of its core, "an expected result written in the code is a claim: `#-->` under its code, or beside it"; its comparison of a promise with what a test printed is held by its stored verdicts. These are records of runs whose right verdicts a person decided once; each new build of Testoor must write them again exactly. Among them are three cases, on promises written in different forms, on a promise with a wrong expected result, and on a promise of an error. All 186 tests of the core passed on 2 December 2026, at commit 0c169ad59 of Softanza's library.
 
 ## Where the usual way is better
 
@@ -109,13 +109,13 @@ A test written with `Then` gives each claim a sentence: "their total is 20". A p
 
 A promise is compared with printed text, so a result that prints in two ways, such as a number with or without its decimals, needs care in how the note is written. A claim written with `Then` compares two values directly.
 
-And when the program stops with an error part of the way through, Testoor counts a promise that it did not find as not reached, even one above the error: the error may have cut what the program printed, so Testoor does not call the promise different. The older program of the library did the same. A test written with `Then` shows exactly where the program stopped.
+And when the program stops with an error part of the way through, Testoor counts a promise that it did not find as not reached, even one above the error: when a program stops with an error, what it printed is incomplete and the order of its lines can no longer be relied on, so Testoor does not call the promise different. The older program of the library did the same. A test written with `Then` shows exactly where the program stopped.
 
 ## What is built, what is designed
 
 Testoor reads, in a Haro test, an expected result written under a line of code, or beside it, after the sign `#-->`, and judges it in order against what the test printed. The runs of this chapter show it.
 
-Today the promises of a file are one step, `(the file)`. Placing each promise in the step where it is written, in a file that mixes promises with a scenario, is the next step.
+Today the promises of a file are one step, `(the file)`. Placing each promise in the step where it is written, in a file that mixes promises with a scenario, is the next thing to build.
 
 ## Try it yourself
 

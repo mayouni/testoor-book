@@ -31,7 +31,7 @@ Two things here have two names, one in plain words and one in Testoor's record. 
 | what a person writes to check a program | a test | a tour, the test as Testoor runs it |
 | one step of a test, such as one scenario | a step | a stop |
 
-So in this book a step is a step, and the word "stop", when it appears in a record, means a step and never a program stopping.
+This book says step; the record says stop. When the word "stop" appears in a record, it means a step, and never a program stopping.
 
 ## The text of a test
 
@@ -44,13 +44,13 @@ Testoor reads this text, line by line, before it runs it. It looks for two thing
 
 A line that begins with `Scenario(` opens a step, and the text between the quotation marks is its title. This test has two steps, on lines 4 and 10.
 
-A line that begins with `Then(` is a claim of the step in progress: the text between the quotation marks is the claim, the value after it is the result that the program gave, and the last value is the result expected. This test has four claims, on lines 7, 8, 12 and 13.
+A line that begins with `Then(` is a claim of the step in progress: the text between the quotation marks is the claim, the code after it computes the result that the program gives, and the last value is the result expected. This test has four claims, on lines 7, 8, 12 and 13.
 
 The lines that begin with `Given` and `When` say what is given and what is done. They are for the person who reads the test; Testoor does not record them.
 
 ## What Testoor read and judged
 
-Now run the test, and ask for the record as data with `--json`: JSON is a way of writing data as text that programs read easily, and the record holds, for each step and each claim, what Testoor read and what it judged.
+Now run the test, and ask for the record as data with `--json`: JSON is a way of writing data as text that programs read easily, and the record holds, for each step and each claim, what Testoor read and what it judged. In JSON, braces `{ }` hold one record, brackets `[ ]` hold a list of records, and each pair `"name":value` is one part of a record. The page prints the line's parts that matter here, and `…` stands for the parts left out.
 
 ::: plate The steps and the claims of a test, as Testoor reads and judges them
 ```run
@@ -105,7 +105,7 @@ I refused to guess a claim's text. When a test builds the text of a claim while 
 
 ## The tests behind this chapter
 
-Testoor's reading of a Haro test is tested by its own tests of its core, the main part of its program. Among them: "a literal is one quoted text followed by a comma or a parenthesis; anything built is not", the rule by which a claim's text is never guessed; "a helper is named so, or prints a verdict; its body holds no claim"; and "an expected result written in the code is a claim: `#-->` under its code, or beside it". Testoor also keeps stored verdicts: the records of runs whose right verdicts a person decided once, which each new build of Testoor must write again, byte for byte. On 2 December 2026, at commit 0c169ad59 of Softanza's library, all 186 tests of the core passed.
+Testoor's reading of a Haro test is tested by its own tests of its core, the main part of its program. Among them: a test that a claim's text is read only when it is written directly between quotation marks, never when the test builds it while it runs; a test that a helper, a function that prints the verdicts of claims, holds no claim of its own; and a test that an expected result written in the code, which chapter 11 shows, is a claim. Testoor also keeps stored verdicts: the records of runs whose right verdicts a person decided once, which each new build of Testoor must write again, byte for byte. On 2 December 2026, at commit 0c169ad59 of Softanza's library, all 186 tests of the core passed.
 
 ## Where the usual way is better
 
@@ -117,7 +117,7 @@ And a test that stops at its first wrong result gives a short report, with one l
 
 Testoor reads the steps and the claims of a Haro test written with `Scenario` and `Then` from its text, before it runs it, and judges each claim with the line where it is written. Every run of this chapter shows it.
 
-The library has written tests in other ways over the years. Reading each of them in the same way, before the run, as it moves to Haro, is the next step; chapter 10 shows the three ways that Testoor reads today.
+The library has written tests in other ways over the years. Reading each of them in the same way, before the run, as it moves to Haro, is the next thing to build; chapter 10 shows the three ways that Testoor reads today.
 
 ## Try it yourself
 

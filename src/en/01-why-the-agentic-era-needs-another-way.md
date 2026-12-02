@@ -131,7 +131,7 @@ And a team whose tests claim little gains little from running them a thousand ti
 
 Testoor runs the tests of a folder and writes one record, as text for a person and as data for a program. The run of this chapter takes less than a second, which the program that makes this book checks.
 
-In Haro, every change to a program is to be made as a refinement, checked by one gate: that is the tenth of Haro's founding principles, the rules that its design follows. Chapters 2 and 3 show how far it is built: today Haro checks refinements of one kind of value, the values that a small language made with Haro, such as the language of a bank's ledger, lists as open to change. Feeding that gate with Testoor's record is the next step, and Part X shows where it stands.
+In Haro, every change to a program is to be made as a refinement, checked by one gate: that is the tenth of Haro's founding principles, the rules that its design follows. Chapters 2 and 3 show how far it is built: today Haro checks refinements of one kind of value, the values that a small language made with Haro, such as the language of a bank's ledger, lists as open to change. Giving Testoor's record to that gate is the next thing to build, and Part X shows how much of it is done.
 
 ## Try it yourself
 

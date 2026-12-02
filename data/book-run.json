@@ -1,7 +1,7 @@
 {
   "run": {
     "date": "2 December 2026",
-    "stamp": "2026-12-02 13:08 UTC+01:00",
+    "stamp": "2026-12-02 13:14 UTC+01:00",
     "pin": "854f02b25790fce771cbc65bf1da2a80b91c16c3",
     "programs": {
       "haro": "7705d92f04d8a149",
@@ -361,6 +361,18 @@
           "exit": 0
         },
         {
+          "hash": "2b208216a470",
+          "kind": "file",
+          "what": "first-test/prices.haro",
+          "verdict": "kept"
+        },
+        {
+          "hash": "bbae8f74de9d",
+          "kind": "file",
+          "what": "first-test/prices_narrated.haro",
+          "verdict": "kept"
+        },
+        {
           "hash": "a56fca0c4781",
           "kind": "file",
           "what": "first-test/narrated.haro",
@@ -396,7 +408,7 @@
       "runs": 3,
       "kept": 3,
       "ran": "2 December 2026",
-      "stamp": "2026-12-02 13:08 UTC+01:00"
+      "stamp": "2026-12-02 13:14 UTC+01:00"
     },
     "en/10-three-ways-of-writing-a-test": {
       "blocks": [

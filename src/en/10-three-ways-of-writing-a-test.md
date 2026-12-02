@@ -59,7 +59,7 @@ chk("the largest of 4, 10 and 6 is 10", Largest([4, 10, 6]) = 10)
 chk("the total of no price is 0", Total([]) = 0)
 ```
 
-`?` prints a line. `+` joins two texts. `=`, inside `chk(...)`, asks whether two values are equal. Each `chk` line is one claim. The function `chk` itself is a helper: a function that prints the verdict of each claim it is given, `[OK]` when it is true and `[FAIL]` when it is not. Testoor recognises a helper by its name, such as `chk`, or because it prints such lines, and it does not look for claims inside the helper; it judges each claim from the line that the helper prints when the test runs.
+`?` prints a line. `+` joins two texts. `=`, inside `chk(...)`, asks whether two values are equal. Each `chk` line is one claim. The function `chk` itself is a helper: a function that prints the verdict of each claim it is given, `[OK]` when it is true and `[FAIL]` when it is not. Testoor recognises a helper by its name, one of `Chk`, `ChkEq`, `Sec`, `Then`, `Scenario` or `Summary`, in capitals or not, or, whatever its name, because its lines print `[OK]`, `[PASS]` or `[FAIL]`; it does not look for claims inside the helper, and it reads `[OK]` and `[PASS]` alike; it judges each claim from the line that the helper prints when the test runs.
 
 ## Third way: results in the code
 
@@ -99,11 +99,11 @@ Read the record. Each line names a test, `KEPT` for a test that ran to its end w
 
 Three tests, written in three ways, and one record. Not one line of the three was written for Testoor: the first uses the library's functions `Scenario` and `Then`, in this book's shorter copy, the second its own helper, the third the notes written in the code. Testoor read each as it was written.
 
-The two tests in the second and third ways have no scenario. Testoor gave each one step of its own: `(the tour)` for the list, as chapter 8 said, and `(the file)` for the expected results, as chapter 11 shows.
+The two tests in the second and third ways have no scenario. Testoor gave each one step of its own, which the record names when it is written as data: `(the tour)` for the list, the name Testoor gives a step that it opens for claims made before any scenario, and `(the file)` for the expected results.
 
 ## A test written for another tool
 
-A test written for another testing tool, such as pytest, is written in that tool's way, and keeps running in that tool: Testoor does not ask a team to rewrite it. A test in another language can also print its claims in lines that Testoor reads, and Part XI shows a test written in Python, run by Testoor in that way.
+A test written for another testing tool, such as pytest, is written in that tool's way, and keeps running in that tool: Testoor does not ask a team to rewrite it. A test in another language can also print its claims in lines of Testoor's own form; Part XI shows a test written in Python that prints its claims that way, run by Testoor.
 
 ## What I chose not to do
 
@@ -119,18 +119,18 @@ Testoor's reading of the three ways is held by the tests of its core, the main p
 
 One way of writing tests is easier to learn and to teach: a newcomer to a team that uses pytest learns one way, and reads every test of the team.
 
-And in the second way, Testoor knows a claim only when the run prints it. If the program stops before a `chk` line, Testoor never learns of that claim. A claim written with `Then` is known from the text before the run, and is counted as not reached.
+And in the second way, Testoor knows a claim only when the run prints it. If the program ends with an error before a `chk` line, Testoor never learns of that claim. A claim written with `Then` is known from the text before the run, and is counted as not reached.
 
 ## What is built, what is designed
 
 Testoor reads, in Haro, a test written with `Scenario` and `Then`, a list of claims printed one to a line, and expected results written in the code, and it judges each claim. The run of this chapter shows the three.
 
-Reading, before the run, the claims of a list written with a helper of its own, so that a claim that the run never reached is known in that way too, is the next step.
+Reading, before the run, the claims of a list written with a helper of its own, so that a claim that the run never reached is known in that way too, is the next thing to build.
 
 ## Try it yourself
 
 Rewrite the test of chapter 9, the total of 5 and 10, in the second way and in the third. Put the two files in `three-ways`, and run the folder.
 
-Then make the program stop in the middle of the list: add, before the last `chk` line, a `chk` on the largest of an empty list. Run again, and compare what Testoor says of the list with what chapter 8 showed of a scenario that stops. This is the gap that the next step of Testoor closes: decide which way you would choose today for a test that may stop early, and why. Answer that question yourself.
+Then make the program end with an error in the middle of the list: add, before the last `chk` line, a `chk` on the largest of an empty list, which stops the program, since an empty list has no first price. Run again, and compare what Testoor says of the list with what chapter 8 showed of a scenario that stops. This is what Testoor's next thing to build answers: decide which way you would choose today for a test that may stop early, and why. Answer that question yourself.
 
 The next chapter looks at the third way closely: an expected result written in the code, and how Testoor judges it.

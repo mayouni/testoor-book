@@ -12,7 +12,7 @@ stage:
 status: draft
 ---
 
-This chapter is about a question that teams which build on a library meet: when a team changes its own copy of a library, which claims of the library's tests does the copy still keep? A library is a collection of ready-made code that programs are built with, such as Softanza's library; a test is a small program that runs another one and checks its results, and each result it expects is a claim. I show a small library with its own test, a copy of it that a team changed, and Testoor, the testing framework of this book, running the library's own test on the copy, then comparing the two results claim by claim.
+This chapter is about a question that teams which build on a library meet: when a team changes its own copy of a library, which claims of the library's tests does the copy still keep? A library is a collection of ready-made code that programs are built with, such as Softanza's library; a test is a small program that runs another one and checks its results, and each result it expects is a claim. I show a small library with its own test, a copy of it that a team changed, and Testoor, the testing framework of this book, running the library's own test on the copy, then comparing the two results claim by claim. Three words first: a version made from a library is a copy of it, older or changed; a release is a version of a program given to the people who use it; and a tour is Testoor's word for a test as it runs it.
 
 ## What is usually done
 
@@ -26,7 +26,7 @@ The library's own tests, written by the people who made it, stay in the library'
 
 **A version made from Softanza's library, such as an older release of it or a copy that a team has changed, should keep every claim that the library's own tests make; Testoor copies those tests, changes in each copy only the lines that load the library, so that they load the version instead, runs the copies as tours, and lists each claim that was true for the library and is different for the version, so nothing is tested against a false copy of the library.**
 
-A release is a version of a program given to the people who use it. A tour is Testoor's word for a test as it runs it. The three steps below show the rest of the sentence at work.
+In short: Testoor copies the library's tests, changes the lines that load the library, runs the copies, and compares the claims one by one. The three steps below show each action.
 
 ## A library and its test
 
@@ -35,7 +35,7 @@ Here is a small library, in a folder `shelf` of this book's examples: the two fu
 ```file shelf/prices.haro
 ```
 
-You need not read every line: `Total()` adds the prices of a list, and `Largest()` finds the largest. And here is the library's own test, beside it in the same folder. It brings in the library and the file of the four functions that write a test, `narrated.haro`, which is in the folder too. Each `Then` makes a claim: its text, the result that the library gives, and the result expected. The last claim is on the library's decision.
+You need not read every line: `Total()` adds the prices of a list, and `Largest()` finds the largest. And here is the library's own test, beside it in the same folder. It brings in the library and the file of the four functions that write a test, `Scenario`, `Given`, `When` and `Then`, in `narrated.haro`, which is in the folder too; this test uses `Scenario` and `Then`. Each `Then` makes a claim: its text, the result that the library gives, and the result expected. The last claim is on the library's decision.
 
 ```file shelf/prices_narrated.haro
 ```
@@ -86,7 +86,7 @@ Every other line is the library's own: the claims, their texts, their expected r
 
 ## Third, the two records compared
 
-Now compare the two records, claim by claim.
+Now compare the two records, claim by claim. Testoor answers in two parts: one long line of data for a program, then one line for a person. Read the last line first.
 
 ::: plate The library's claims, compared on the library and on the team's copy
 ```run err
@@ -101,7 +101,7 @@ Read the last line first. `3 held`: three claims are true on the library and on 
 
 The line above it is the record of the comparison, for a program to read. It names the broken claim: in the test `prices_narrated.haro`, in the step "No price at all" (`stop` is the record's word for a step), the claim "its largest is 0", on line 10. On the library it was `kept`, true; on the copy, `diverged`, its result different from the one expected.
 
-The record has other counts, for other cases. `gained`: a claim that was not true on the library and is true on the copy. `same`: a claim true on neither, in the same state on both. `moved`: a claim true on neither, in another state, such as different on one and not reached on the other. `missing`: a claim of the library that the copy's record does not hold at all.
+The record has other counts, for other cases. `gained`: a claim that was not true on the library and is true on the copy. `same`: a claim true on neither, in the same state on both. `moved`: a claim true on neither, in another state, a claim's state being its verdict, such as different on one and not reached on the other. `missing`: a claim of the library that the copy's record does not hold at all.
 
 That is the decision that the team changed. Testoor was not told of it: the comparison found it, by running the library's own claims on the copy.
 
@@ -121,7 +121,7 @@ I refused to call a broken claim a mistake. The record says that a claim of the 
 
 ## The tests behind this chapter
 
-Testoor's copying and its comparison are held by the tests of its core, the main part of its program, and by its stored verdicts, among them a case of a library's tests inherited by a version pinned to an older state of the library, with a test rewritten and three tests compared.
+Testoor's copying and its comparison are held by the tests of its core, the main part of its program, and by its stored verdicts, among them a case in which a library's tests are run on an older version of the library: the line that loads the library is changed in one test, and three tests are compared.
 
 On Softanza's own library, the comparison was measured on 29 November 2026. The seven tests of its folder of strings written in Haro make 231 claims, all kept by the library of that day. Run on the library as it stood at an older commit, 2de2bf0e4 (a commit being one saved state of the library's files), 90 of them were held and 141 broken, and each broken claim was a change made since then: a correction, or a function added.
 
@@ -135,7 +135,7 @@ And the library's tests check the library's claims, not the team's own program. 
 
 Testoor copies a library's tests, makes each copy load a version of the library in place of the library, runs them, and compares their record with the library's, claim by claim. The runs of this chapter show it.
 
-Making the same comparison at the gate, the check that every change to a program must pass before it is kept (chapter 2), so that a refinement of a library, a change written down with its author, is refused when a claim of the library's tests is no longer kept, is the next step; Part X shows the gate.
+The gate is the check that every change to a program must pass before it is kept (chapter 2), and a refinement is such a change, written down with its author. Making the same comparison at the gate, so that a refinement of a library is refused when a claim of the library's tests is no longer kept, is the next thing to build. Part X shows the gate.
 
 ## Try it yourself
 

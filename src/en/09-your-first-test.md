@@ -30,7 +30,7 @@ A tour is Testoor's word for a test as Testoor reads it and runs it.
 
 Each step gives the command to type in a command window: the window in which a program is started by typing its name, called PowerShell on Windows and Terminal on Linux. The sign `>` is not typed.
 
-**1. Get Haro.** From Haro's page of releases, `https://github.com/mayouni/haro/releases`, download the archive for your system and unpack it in a folder of your choice. Each archive is published with its SHA-256: a long number computed from the bytes of the file. Compute it on your computer and compare it with the published one, to know that the file you received is the file that was published:
+**1. Get Haro.** From Haro's page of releases, `https://github.com/mayouni/haro/releases`, download the archive for your system and unpack it in a folder of your choice. Each archive is published with its SHA-256: a long number computed from the bytes of the file. The published SHA-256 is shown beside each archive on the page of releases. Compute it on your computer and compare the two, to know that the file you received is the file that was published; if they differ, do not use the file:
 
 ```text
 > Get-FileHash <the archive>          (Windows)
@@ -41,28 +41,38 @@ Each step gives the command to type in a command window: the window in which a p
 
 ```text
 > git clone https://github.com/mayouni/haro
+> git -C haro checkout 854f02b
 ```
 
-**3. Get Zig.** Testoor is built with Zig, the programming language in which Softanza's engine, the fast part of its programs, is written. From `https://ziglang.org/download/`, download Zig in its version 0.15.2, and unpack it.
+The second command takes the version of Haro's files that this book was run with, the commit 854f02b, a commit being one saved state of a repository, named by a code of letters and digits. Git is one download, from `https://git-scm.com`.
 
-**4. Get Softanza's library, and build Testoor.** Copy the library's repository, take the version of it that this book was run with, the commit 0c169ad59 (a commit being one saved state of a repository, named by a code of letters and digits), and build Testoor in its folder `libraries/stzlib/engine`:
+**3. Get Zig.** Testoor is built with Zig, the programming language in which Softanza's engine, the fast part of its programs, is written. From `https://ziglang.org/download/`, download Zig in its version 0.15.2, unpack it, and add its folder to your path, as step 5 explains, so that typing `zig` starts it.
+
+**4. Get Softanza's library, and build Testoor.** In the folder where you keep your work, copy the library's repository and take the version of it that this book was run with, the commit 0c169ad59. Then move into its folder `libraries/stzlib/engine` with `cd`, the command that changes the folder a command window is in, and build Testoor:
 
 ```text
 > git clone https://github.com/mayouni/stzlib
 > git -C stzlib checkout 0c169ad59
+> cd stzlib/libraries/stzlib/engine
 > zig build testoor-exe
 ```
 
-The last command, typed in the folder `stzlib/libraries/stzlib/engine`, makes the program `testoor` in its folder `zig-out/bin`.
+The last command makes the program `testoor` in the folder `zig-out/bin`.
 
-**5. Put the two programs on your path.** The path is the list of folders in which your command window looks for a program. On Windows, add the folders of `haro` and of `testoor` in the window "Edit the system environment variables"; on Linux, add them to the line `PATH=` of your shell's start file. Then open a new command window in Haro's folder `spike`, and check that it finds Testoor:
+**5. Put the three programs on your path.** The path is the list of folders in which your command window looks for a program. On Windows, type "environment variables" in the search of the Start menu, open "Edit the system environment variables", and in it add the folders of `haro`, `zig` and `testoor` to the variable `Path`. On Linux, add a line `export PATH=$PATH:` followed by those folders, separated by `:`, to the file `.bashrc` in your home folder, which your command window reads when it opens. Then open a new command window in Haro's folder `spike`, and check that it finds Testoor:
 
 ```run
 > testoor version
 testoor 3.5 (protocol 2; the Zig core)
 ```
 
-**6. Make the folder of the first example.** In the folder `spike`, make a folder `first-test`, and save in it three files that this book prints whole: `prices.haro` and `prices_narrated.haro`, in the introduction, and `narrated.haro`, below.
+**6. Make the folder of the first example.** In the folder `spike`, make a folder `first-test`, and save in it three files that this book prints whole: the program, `prices.haro`, and its test, `prices_narrated.haro`, here; and `narrated.haro`, in the next section. The program holds two functions: `Total()` adds a list of prices, and `Largest()` finds the largest of them.
+
+```file first-test/prices.haro
+```
+
+```file first-test/prices_narrated.haro
+```
 
 ## Haro's words for a test
 
@@ -82,7 +92,7 @@ A test written in the way of this chapter uses six things of Haro.
 ```file first-test/narrated.haro
 ```
 
-It uses more of Haro than a test does, and you may copy it without reading every line: `func` begins a function and `end` closes it, `print` prints a line, and `if`, `else` and `end` choose between two lines. Read only `Then()`: when the result that the program gave equals the result expected, it prints the claim's text followed by `[PASS]`, and otherwise by `[FAIL]`. Testoor reads the claims in the test before the run, and reads those printed lines during the run to judge each claim.
+It uses more of Haro than a test does, and you may copy it without reading every line: `func` begins a function and `end` closes it, `print` prints a line, and `if`, `else` and `end` choose between two lines. Read only `Then()`: when the result that the program gave equals the result expected, it prints the claim's text followed by `[PASS]`, and otherwise by `[FAIL]`. Testoor reads the claims in the text of the test before the run, as chapter 8 shows, and reads those printed lines during the run to judge each claim.
 
 ## A test of four lines
 
@@ -97,7 +107,7 @@ Then("their total is 15", Total([5, 10]), 15)
 
 Four lines. The first two bring in the program of the introduction and the four functions, from the folder beside: `..` means the folder above this one. The third opens a step titled "Two prices". The fourth claims that the total of 5 and 10 is 15.
 
-## Testoor runs it
+## Testoor runs it, and you read
 
 What will Testoor say of a test whose one claim is true? Run it.
 
@@ -175,7 +185,7 @@ One download of Testoor, with its SHA-256, on the page of the Testoor site where
 
 ## Try it yourself
 
-Add a second step to your test: a scenario titled "One price", with a claim that the largest of a list of one price, 7, is 7. Run the folder, and read the counts.
+Add a second step to your test: a scenario titled "One price", with a claim that `Largest([7])`, the largest of a list of one price, is 7. Run the folder, and read the counts.
 
 Then write a claim that you are not sure of: the total of a list of three prices, two of them negative. Decide what the total should be before you run it, then run it. If Testoor says that the result is different, decide which is wrong, your claim or the program; this book leaves that question open until chapter 14, so answer it yourself first.
 

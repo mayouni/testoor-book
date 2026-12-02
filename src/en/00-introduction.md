@@ -8,7 +8,7 @@ says: "This book is about testing programs at a time when AI agents write much o
 status: draft
 ---
 
-Testoor is named after Testour, an Andalusian village in the region of Béja, in the north of Tunisia; the picture on the cover of this book is Testour. The clock of its Great Mosque turns the other way round, against the usual direction of a clock's hands, and it tells the right time. A test, in this book, works a little like that clock: when a run goes wrong, Testoor can run it again in exactly the same way, provided the test writes down what can change from one run to the next, and say what happened, as Part V shows.
+Testoor is named after Testour, a village in the region of Béja, in the north of Tunisia, built by families who came from Andalusia, in the south of Spain; the picture on the cover of this book is Testour. The clock of its Great Mosque turns the other way round, against the usual direction of a clock's hands, and it tells the right time.
 
 Testing programs at a time when AI agents write much of them: that is what this book teaches. Four terms of that sentence need explaining, and I begin with them.
 
@@ -59,7 +59,7 @@ Read it line by line.
 
 The command first. `testoor` is the name of the program. `walk` asks it to run every test in a folder, here the folder `first-test`. `--prose` asks for the result as text for a person.
 
-The first line of the answer says how the run of the test ended: `BROKE`, which means that the test stopped before its end. It names the file, then counts: 2 stops, which is Testoor's word for the steps of a test, and not a word for stopping, here its two scenarios, which hold the four claims between them; 3 claims `kept`, which is Testoor's word for a claim that was true; and 1 claim `unreached`, a claim that the run never reached.
+The first line of the answer says how the run of the test ended: `BROKE`, which means that the test broke off before its end. It names the file, then counts: 2 stops, which is Testoor's word for the steps of a test, and not a word for stopping, here its two scenarios, which hold the four claims between them; 3 claims `kept`, which is Testoor's word for a claim that was true; and 1 claim `unreached`, a claim that the run never reached.
 
 After the counts come the seed, a number that chapter 24 explains, and the time of the run, in seconds: the page prints both as `…`, because they change from one run to the next, and a line that is only `…` stands for lines left out. Under the run, the page says when it was run, and with which commit of Haro's files: a commit is one saved state of a program's files, named by a code of letters and digits, such as 854f02b.
 
@@ -88,13 +88,13 @@ The book serves a way of programming, which is also called a paradigm. It is Sof
 
 **Softanza** is a platform: software that other programs are built with. It holds a programming language, a large library of ready-made code, and the tools around them. A programming language is the words and rules in which a program is written.
 
-**Refinement-Oriented Programming** answers the difficulty of the agentic era. Every change to a program is made as a refinement: a change written down with the value that it changes, such as the highest amount that a bank account may hold, the new value, and who proposes it, a person or an AI agent. And a refinement is kept only if it passes a gate: a check that a program makes before the change is kept. The gate can also undo the change later. Part I says why the agentic era needs this, and how a gate works.
+**Refinement-Oriented Programming** answers the difficulty of the agentic era. Every change to a program is made as a refinement: a change written down with three things, the value that it changes, the new value, and who proposes it, a person or an AI agent. For example, a refinement may raise the highest amount that a bank account may hold from 5,000,000 to 9,000,000, proposed by the bank's own system; chapter 2 shows it, with the answer that it gets. And a refinement is kept only if it passes a gate: a check that a program makes before the change is kept. The gate can also undo the change later. Part I says why the agentic era needs this, and how a gate works.
 
 A gate needs evidence that the program still works after the change. That evidence comes from tests, and this book is about those tests.
 
 ## Haro
 
-**Haro** is Softanza's programming language: Softanza's programs run on it, and are being written in it, file by file. Haro's design makes every change a refinement: a short text that Haro checks before the change is kept. Today Haro does this for one kind of value: the values that a small language made with Haro, such as a language for a bank's accounts, lists as open to change. Chapters 2 and 3 show it.
+**Haro** is Softanza's programming language: Softanza's programs run on it, and are being written in it, file by file. Haro's design makes every change a refinement: a short text that Haro checks before the change is kept. Today Haro does this for one kind of value: the values that a small language made with Haro, such as a language for a bank's accounts, marks as values that may change. Chapters 2 and 3 show it.
 
 Haro does one more thing. It lets a person make a new language for one subject, such as the accounts of a bank, and it checks every text written in that new language. For that reason Haro is called a language of languages. Chapters 3 and 4 show both.
 
@@ -113,6 +113,8 @@ It was born from Softanza's need to test its own large library, and it serves th
 | Grade the evidence. | VI |
 | Test the tests. | VII |
 | Keep a person's verdict. | VIII |
+
+Testoor's name says one more thing. The clock of Testour turns the other way and still tells the right time; and when a run of a test goes wrong, Testoor can run it again in exactly the same way, provided the test writes down what can change from one run to the next, and say what happened. Part V shows how.
 
 Two more words of the book come from Testoor. A **tour** is a test as Testoor reads it and runs it: a list of steps through the program, with claims at its steps. And a **graph** is a drawing of dots joined by lines: Testoor sees a program as a graph, each function a dot, and each line a function asking another to do part of its work.
 
