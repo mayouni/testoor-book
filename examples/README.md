@@ -21,3 +21,9 @@ in that one folder, where Haro keeps its languages, their courts and their cases
   change.
 - `asked/`: the same program with a fifth function, `Ask()`, which calls another by a name known only while the program
   runs, a test of it and a copy of the test of `Average()`. Chapters 20 and 21 run it.
+- `testoor/testoor_clock.haro`: Testoor's clock face in Haro, byte for byte the file of Softanza's library at stzlib
+  cf49a1eca (`base/testoor/testoor_clock.haro`): `Seed()`, `ClockTo()`, `ClockNow()`, `ClockTick()`, `Weather()`.
+- `dice/`: two dice thrown at random and a throw stamped with the time read from `ClockNow()`. Chapters 22 to 26 run it.
+- `worker/collect.haro`: a program that collects a price at each step from a worker, a function standing for a second
+  program, and starts it again when the clock face says it stopped. Chapter 25 runs it.
+

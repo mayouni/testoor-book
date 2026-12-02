@@ -1,0 +1,23 @@
+# A program that collects one price at each step from a second program, its worker, and starts the worker again when
+# it stops. Here a function stands for the worker. At each step the program asks Testoor's clock for one tick, and the
+# clock gives back the interruptions that fall due at that tick, which a test wrote before the run.
+
+load "../testoor/testoor_clock.haro"
+
+func Worker(nStep)
+    return nStep * 2
+end
+
+func Collect(nSteps)
+    vPrices = []
+    nRestarts = 0
+    for nI = 1 to nSteps
+        vFired = ClockTick()
+        if Len(vFired) > 0
+            nRestarts = nRestarts + 1
+        else
+            vPrices + Worker(nI)
+        end
+    end
+    return [ Len(vPrices), nRestarts ]
+end

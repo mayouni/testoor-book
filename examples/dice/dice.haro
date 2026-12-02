@@ -1,0 +1,20 @@
+# Two dice thrown at random, and the time of the throw: a program whose runs can differ. It reads the time from
+# ClockNow(), the clock of Testoor's clock file, which a test can set.
+
+load "../testoor/testoor_clock.haro"
+
+func Die
+    return 1 + Random(5)
+end
+
+func Throw
+    return Die() + Die()
+end
+
+func Stamp(nThrow)
+    return "throw " + String(nThrow) + " at " + String(ClockNow()) + " ms"
+end
+
+func Turn
+    return Stamp(Throw())
+end

@@ -42,6 +42,8 @@ def filled(stem, body, record, as_html=False):
                 said = verdict
             elif " > " in cmd and not b["expected"]:
                 said = "nothing on the screen; what it printed went to the file named after the sign `>`"
+            elif b["expected"] and all(l.strip() == "…" for l in b["expected"]):
+                said = "what it printed changes from one run to the next, and the page leaves it out"
             else:
                 said = "printed as shown"
             out.append("```text\n" + b["text"] + "\n```\n\n*Run on " + run_day + ", with Haro's files at commit " + record["run"]["pin"][:7]

@@ -1,13 +1,13 @@
 {
   "run": {
     "date": "2 December 2026",
-    "stamp": "2026-12-02 20:56 UTC+01:00",
+    "stamp": "2026-12-02 22:33 UTC+01:00",
     "pin": "854f02b25790fce771cbc65bf1da2a80b91c16c3",
     "programs": {
       "haro": "72c788e093517d4c",
       "testoor": "4383b8c85b8427c0"
     },
-    "examples": "1f99c34cf20e"
+    "examples": "c1bf7df45f41"
   },
   "chapters": {
     "en/00-introduction": {
@@ -42,7 +42,7 @@
       "runs": 2,
       "kept": 2,
       "ran": "2 December 2026",
-      "stamp": "2026-12-02 20:56 UTC+01:00"
+      "stamp": "2026-12-02 22:33 UTC+01:00"
     },
     "en/01-why-the-agentic-era-needs-another-way": {
       "blocks": [
@@ -63,7 +63,7 @@
       "runs": 1,
       "kept": 1,
       "ran": "2 December 2026",
-      "stamp": "2026-12-02 20:56 UTC+01:00"
+      "stamp": "2026-12-02 22:33 UTC+01:00"
     },
     "en/02-a-refinement-and-its-gate": {
       "blocks": [
@@ -116,7 +116,7 @@
       "runs": 3,
       "kept": 3,
       "ran": "2 December 2026",
-      "stamp": "2026-12-02 20:56 UTC+01:00"
+      "stamp": "2026-12-02 22:33 UTC+01:00"
     },
     "en/03-haro-every-change-a-refinement": {
       "blocks": [
@@ -163,7 +163,7 @@
       "runs": 3,
       "kept": 3,
       "ran": "2 December 2026",
-      "stamp": "2026-12-02 20:56 UTC+01:00"
+      "stamp": "2026-12-02 22:33 UTC+01:00"
     },
     "en/04-haro-a-language-of-languages": {
       "blocks": [
@@ -231,7 +231,7 @@
       "runs": 6,
       "kept": 6,
       "ran": "2 December 2026",
-      "stamp": "2026-12-02 20:56 UTC+01:00"
+      "stamp": "2026-12-02 22:33 UTC+01:00"
     },
     "en/05-why-a-gate-needs-tests": {
       "blocks": [
@@ -285,7 +285,7 @@
       "runs": 4,
       "kept": 4,
       "ran": "2 December 2026",
-      "stamp": "2026-12-02 20:56 UTC+01:00"
+      "stamp": "2026-12-02 22:33 UTC+01:00"
     },
     "en/06-softanza-needed-it-first": {
       "blocks": [
@@ -300,7 +300,7 @@
       "runs": 1,
       "kept": 1,
       "ran": "2 December 2026",
-      "stamp": "2026-12-02 20:56 UTC+01:00"
+      "stamp": "2026-12-02 22:33 UTC+01:00"
     },
     "en/07-six-habits-testoor-does-not-follow": {
       "blocks": [
@@ -315,7 +315,7 @@
       "runs": 1,
       "kept": 1,
       "ran": "2 December 2026",
-      "stamp": "2026-12-02 20:56 UTC+01:00"
+      "stamp": "2026-12-02 22:33 UTC+01:00"
     },
     "en/08-a-test-read-as-a-tour": {
       "blocks": [
@@ -349,7 +349,7 @@
       "runs": 2,
       "kept": 2,
       "ran": "2 December 2026",
-      "stamp": "2026-12-02 20:56 UTC+01:00"
+      "stamp": "2026-12-02 22:33 UTC+01:00"
     },
     "en/09-your-first-test": {
       "blocks": [
@@ -408,7 +408,7 @@
       "runs": 3,
       "kept": 3,
       "ran": "2 December 2026",
-      "stamp": "2026-12-02 20:56 UTC+01:00"
+      "stamp": "2026-12-02 22:33 UTC+01:00"
     },
     "en/10-three-ways-of-writing-a-test": {
       "blocks": [
@@ -441,7 +441,7 @@
       "runs": 1,
       "kept": 1,
       "ran": "2 December 2026",
-      "stamp": "2026-12-02 20:56 UTC+01:00"
+      "stamp": "2026-12-02 22:33 UTC+01:00"
     },
     "en/11-expected-results-in-the-code": {
       "blocks": [
@@ -475,7 +475,7 @@
       "runs": 2,
       "kept": 2,
       "ran": "2 December 2026",
-      "stamp": "2026-12-02 20:56 UTC+01:00"
+      "stamp": "2026-12-02 22:33 UTC+01:00"
     },
     "en/12-the-librarys-tests-on-a-version": {
       "blocks": [
@@ -535,7 +535,7 @@
       "runs": 4,
       "kept": 4,
       "ran": "2 December 2026",
-      "stamp": "2026-12-02 20:56 UTC+01:00"
+      "stamp": "2026-12-02 22:33 UTC+01:00"
     },
     "en/13-five-verdicts-on-one-claim": {
       "blocks": [
@@ -575,7 +575,7 @@
       "runs": 2,
       "kept": 2,
       "ran": "2 December 2026",
-      "stamp": "2026-12-02 20:56 UTC+01:00"
+      "stamp": "2026-12-02 22:33 UTC+01:00"
     },
     "en/14-when-a-claim-is-false": {
       "blocks": [
@@ -628,7 +628,7 @@
       "runs": 3,
       "kept": 3,
       "ran": "2 December 2026",
-      "stamp": "2026-12-02 20:56 UTC+01:00"
+      "stamp": "2026-12-02 22:33 UTC+01:00"
     },
     "en/15-what-a-passing-tour-tells-you": {
       "blocks": [
@@ -686,7 +686,7 @@
       "runs": 2,
       "kept": 2,
       "ran": "2 December 2026",
-      "stamp": "2026-12-02 20:56 UTC+01:00"
+      "stamp": "2026-12-02 22:33 UTC+01:00"
     },
     "en/16-a-record-of-every-run": {
       "blocks": [
@@ -747,7 +747,7 @@
       "runs": 5,
       "kept": 5,
       "ran": "2 December 2026",
-      "stamp": "2026-12-02 20:56 UTC+01:00"
+      "stamp": "2026-12-02 22:33 UTC+01:00"
     },
     "en/17-the-same-verdicts-for-everyone": {
       "blocks": [
@@ -819,7 +819,7 @@
       "runs": 4,
       "kept": 4,
       "ran": "2 December 2026",
-      "stamp": "2026-12-02 20:56 UTC+01:00"
+      "stamp": "2026-12-02 22:33 UTC+01:00"
     },
     "en/18-functions-as-dots-calls-as-lines": {
       "blocks": [
@@ -853,7 +853,7 @@
       "runs": 2,
       "kept": 2,
       "ran": "2 December 2026",
-      "stamp": "2026-12-02 20:56 UTC+01:00"
+      "stamp": "2026-12-02 22:33 UTC+01:00"
     },
     "en/19-the-paths-that-a-tour-takes": {
       "blocks": [
@@ -920,7 +920,7 @@
       "runs": 5,
       "kept": 5,
       "ran": "2 December 2026",
-      "stamp": "2026-12-02 20:56 UTC+01:00"
+      "stamp": "2026-12-02 22:33 UTC+01:00"
     },
     "en/20-checking-the-graph-against-a-run": {
       "blocks": [
@@ -988,7 +988,7 @@
       "runs": 6,
       "kept": 6,
       "ran": "2 December 2026",
-      "stamp": "2026-12-02 20:56 UTC+01:00"
+      "stamp": "2026-12-02 22:33 UTC+01:00"
     },
     "en/21-which-tours-to-run-after-a-change": {
       "blocks": [
@@ -1043,7 +1043,250 @@
       "runs": 5,
       "kept": 5,
       "ran": "2 December 2026",
-      "stamp": "2026-12-02 20:56 UTC+01:00"
+      "stamp": "2026-12-02 22:33 UTC+01:00"
+    },
+    "en/22-what-can-make-two-runs-differ": {
+      "blocks": [
+        {
+          "hash": "c53d72eb4124",
+          "kind": "file",
+          "what": "dice/dice.haro",
+          "verdict": "kept"
+        },
+        {
+          "hash": "cd2abfa55807",
+          "kind": "run",
+          "what": "haro check --facts dice/dice.haro",
+          "verdict": "kept",
+          "exit": 0
+        },
+        {
+          "hash": "c50b39b8c8c2",
+          "kind": "run",
+          "what": "testoor varies dice/dice.haro",
+          "verdict": "kept",
+          "exit": 0
+        }
+      ],
+      "runs": 2,
+      "kept": 2,
+      "ran": "2 December 2026",
+      "stamp": "2026-12-02 22:33 UTC+01:00"
+    },
+    "en/23-a-clock-that-the-test-sets": {
+      "blocks": [
+        {
+          "hash": "898ffe22f829",
+          "kind": "file",
+          "what": "testoor/testoor_clock.haro",
+          "verdict": "kept"
+        },
+        {
+          "hash": "479f0af56023",
+          "kind": "save",
+          "what": "clock/stamp_narrated.haro",
+          "verdict": "kept"
+        },
+        {
+          "hash": "4f6a5eca7c32",
+          "kind": "run",
+          "what": "testoor walk clock --prose --values",
+          "verdict": "kept",
+          "exit": 1
+        },
+        {
+          "hash": "e918a0caec8a",
+          "kind": "save",
+          "what": "clock/stamp_narrated.haro",
+          "verdict": "kept"
+        },
+        {
+          "hash": "45b44d5973bb",
+          "kind": "run",
+          "what": "testoor walk clock --prose",
+          "verdict": "kept",
+          "exit": 0
+        },
+        {
+          "hash": "ae6bfdf01ca3",
+          "kind": "save",
+          "what": "clock/steps_narrated.haro",
+          "verdict": "kept"
+        },
+        {
+          "hash": "9c54d59ffb5d",
+          "kind": "run",
+          "what": "testoor walk clock --prose",
+          "verdict": "kept",
+          "exit": 0
+        },
+        {
+          "hash": "ae5b01ccd1e0",
+          "kind": "run",
+          "what": "haro clock/steps_narrated.haro",
+          "verdict": "kept",
+          "exit": 0
+        }
+      ],
+      "runs": 4,
+      "kept": 4,
+      "ran": "2 December 2026",
+      "stamp": "2026-12-02 22:33 UTC+01:00"
+    },
+    "en/24-a-seed-for-every-random-choice": {
+      "blocks": [
+        {
+          "hash": "54b1eefef8f3",
+          "kind": "save",
+          "what": "chance/seeds.haro",
+          "verdict": "kept"
+        },
+        {
+          "hash": "2a724f430f96",
+          "kind": "run",
+          "what": "haro chance/seeds.haro",
+          "verdict": "kept",
+          "exit": 0
+        },
+        {
+          "hash": "45f00a5d2a0f",
+          "kind": "save",
+          "what": "chance/throws_narrated.haro",
+          "verdict": "kept"
+        },
+        {
+          "hash": "369a9a2123e6",
+          "kind": "run",
+          "what": "testoor walk chance --prose",
+          "verdict": "kept",
+          "exit": 0
+        },
+        {
+          "hash": "d24fb8c00a52",
+          "kind": "run",
+          "what": "testoor walk chance --json",
+          "verdict": "kept",
+          "exit": 0
+        },
+        {
+          "hash": "1ffe49f3a3e1",
+          "kind": "save",
+          "what": "chance/no_seed.haro",
+          "verdict": "kept"
+        },
+        {
+          "hash": "cab3ef56e395",
+          "kind": "run",
+          "what": "haro chance/no_seed.haro",
+          "verdict": "kept",
+          "exit": 0
+        }
+      ],
+      "runs": 4,
+      "kept": 4,
+      "ran": "2 December 2026",
+      "stamp": "2026-12-02 22:33 UTC+01:00"
+    },
+    "en/25-interruptions-of-a-run": {
+      "blocks": [
+        {
+          "hash": "cd839a9040b5",
+          "kind": "file",
+          "what": "worker/collect.haro",
+          "verdict": "kept"
+        },
+        {
+          "hash": "f84490f23901",
+          "kind": "save",
+          "what": "worker/collect_narrated.haro",
+          "verdict": "kept"
+        },
+        {
+          "hash": "d0126cff9488",
+          "kind": "run",
+          "what": "haro worker/collect_narrated.haro",
+          "verdict": "kept",
+          "exit": 0
+        },
+        {
+          "hash": "73c4f6ebc1ff",
+          "kind": "run",
+          "what": "testoor walk worker --json",
+          "verdict": "kept",
+          "exit": 0
+        },
+        {
+          "hash": "ae626da02a4a",
+          "kind": "save",
+          "what": "worker/skew_narrated.haro",
+          "verdict": "kept"
+        },
+        {
+          "hash": "1b0c4e6cfe87",
+          "kind": "run",
+          "what": "testoor walk worker --prose",
+          "verdict": "kept",
+          "exit": 0
+        }
+      ],
+      "runs": 3,
+      "kept": 3,
+      "ran": "2 December 2026",
+      "stamp": "2026-12-02 22:33 UTC+01:00"
+    },
+    "en/26-a-tour-that-does-not-set-what-it-depends-on": {
+      "blocks": [
+        {
+          "hash": "8aa8082ec014",
+          "kind": "file",
+          "what": "dice/dice.haro",
+          "verdict": "kept"
+        },
+        {
+          "hash": "e541725f3d65",
+          "kind": "save",
+          "what": "dice/turn_narrated.haro",
+          "verdict": "kept"
+        },
+        {
+          "hash": "0bf629ccaa78",
+          "kind": "save",
+          "what": "dice/turn_set_narrated.haro",
+          "verdict": "kept"
+        },
+        {
+          "hash": "d5a38b7ae0f0",
+          "kind": "run",
+          "what": "testoor walk dice --prose",
+          "verdict": "kept",
+          "exit": 0
+        },
+        {
+          "hash": "3546cddf7b7f",
+          "kind": "run",
+          "what": "testoor probe dice --into dice-probed --out dice-probed.graph.json",
+          "verdict": "kept",
+          "exit": 0
+        },
+        {
+          "hash": "23c35b431d5c",
+          "kind": "run",
+          "what": "testoor walk dice-probed --graph dice-probed.graph.json --ladder --json > dice-probed.run.json",
+          "verdict": "kept",
+          "exit": 0
+        },
+        {
+          "hash": "7198ef91867e",
+          "kind": "run",
+          "what": "testoor varies dice/dice.haro --logbook dice-probed.run.json --out dice.varies.json",
+          "verdict": "kept",
+          "exit": 0
+        }
+      ],
+      "runs": 4,
+      "kept": 4,
+      "ran": "2 December 2026",
+      "stamp": "2026-12-02 22:33 UTC+01:00"
     }
   }
 }
