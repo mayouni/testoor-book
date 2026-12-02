@@ -1,7 +1,7 @@
 {
   "run": {
     "date": "2 December 2026",
-    "stamp": "2026-12-02 11:16 UTC+01:00",
+    "stamp": "2026-12-02 11:19 UTC+01:00",
     "pin": "854f02b25790fce771cbc65bf1da2a80b91c16c3",
     "programs": {
       "haro": "7705d92f04d8a149",
@@ -117,6 +117,115 @@
       "kept": 3,
       "ran": "2 December 2026",
       "stamp": "2026-12-02 11:16 UTC+01:00"
+    },
+    "en/03-haro-every-change-a-refinement": {
+      "blocks": [
+        {
+          "hash": "6a0527b70de8",
+          "kind": "file",
+          "what": "ledger/ceiling_llm.rfn",
+          "verdict": "kept"
+        },
+        {
+          "hash": "62ce9ccfb552",
+          "kind": "run",
+          "what": "haro ledger_court.haro refine ledger/bank.ledger ledger/ceiling_llm.rfn",
+          "verdict": "kept",
+          "exit": 0
+        },
+        {
+          "hash": "4593bf581266",
+          "kind": "file",
+          "what": "ledger/message_llm.rfn",
+          "verdict": "kept"
+        },
+        {
+          "hash": "3a5fe35c132e",
+          "kind": "run",
+          "what": "haro ledger_court.haro refine ledger/bank.ledger ledger/message_llm.rfn",
+          "verdict": "kept",
+          "exit": 0
+        },
+        {
+          "hash": "5909d859ceeb",
+          "kind": "save",
+          "what": "ledger/no_reason.rfn",
+          "verdict": "kept"
+        },
+        {
+          "hash": "f1ab931c23c5",
+          "kind": "run",
+          "what": "haro ledger_court.haro refine ledger/bank.ledger ledger/no_reason.rfn",
+          "verdict": "kept",
+          "exit": 0
+        }
+      ],
+      "runs": 3,
+      "kept": 3,
+      "ran": "2 December 2026",
+      "stamp": "2026-12-02 11:19 UTC+01:00"
+    },
+    "en/04-haro-a-language-of-languages": {
+      "blocks": [
+        {
+          "hash": "3f0ebe9b525d",
+          "kind": "file",
+          "what": "ledger_v23.haro",
+          "verdict": "kept"
+        },
+        {
+          "hash": "987e01683b87",
+          "kind": "run",
+          "what": "haro haro.haro ledger_v23.haro",
+          "verdict": "kept",
+          "exit": 0
+        },
+        {
+          "hash": "296fddbd90b1",
+          "kind": "run",
+          "what": "haro forge.haro ledger_v23.haro .",
+          "verdict": "kept",
+          "exit": 0
+        },
+        {
+          "hash": "776f915a6b87",
+          "kind": "run",
+          "what": "haro ledger_court.haro check ledger/bank.ledger",
+          "verdict": "kept",
+          "exit": 0
+        },
+        {
+          "hash": "5034e5a30269",
+          "kind": "file",
+          "what": "ledger/bank_two_limits.ledger",
+          "verdict": "kept"
+        },
+        {
+          "hash": "0a7b9ed2cae3",
+          "kind": "run",
+          "what": "haro ledger_court.haro check ledger/bank_two_limits.ledger",
+          "verdict": "kept",
+          "exit": 0
+        },
+        {
+          "hash": "9cb6a80d8ac1",
+          "kind": "run",
+          "what": "haro ledger_court.haro diagnose ledger/bank_two_limits.ledger",
+          "verdict": "kept",
+          "exit": 0
+        },
+        {
+          "hash": "99340d359fce",
+          "kind": "run",
+          "what": "haro ledger_court.haro narrate ledger/bank.ledger",
+          "verdict": "kept",
+          "exit": 0
+        }
+      ],
+      "runs": 6,
+      "kept": 6,
+      "ran": "2 December 2026",
+      "stamp": "2026-12-02 11:19 UTC+01:00"
     }
   }
 }
