@@ -105,7 +105,7 @@ I refused to let a call by a name that the program builds while it runs pass wit
 
 ## The tests behind this chapter
 
-What this chapter says of Testoor is checked by Testoor's own tests. Testoor keeps earlier runs with the output that a person once checked as right, and each time its program is built again from its code, it must print that output again exactly. Among them are three graphs made from what Haro listed: one of functions and methods with their calls, and two in which a function calls another by a name built while the program runs. Such a function is left open: the graph cannot follow its calls (chapter 20). A test of Testoor's core, the main part of its program, checks that a record with an open function is not complete and names the cause. All 188 tests of the core passed on 2 December 2026, at commit c099870b9 of Softanza's library, the collection of ready-made code that holds Testoor's own code.
+What this chapter says of Testoor is checked by Testoor's own tests. Testoor keeps earlier runs with the output that a person once checked as right, and each time its program is built again from its code, it must print that output again exactly. Among them are three graphs made from what Haro listed: one of functions and methods with their calls, and two in which a function calls another by a name built while the program runs. Such a function is left open: the graph cannot follow its calls (chapter 20). A test of Testoor's core, the main part of its program, checks that a record with an open function is not complete and names the cause. All 188 tests of the core passed on 2 December 2026, at commit b707d1d8e of Softanza's library, the collection of ready-made code that holds Testoor's own code.
 
 ## Where the usual way is better
 

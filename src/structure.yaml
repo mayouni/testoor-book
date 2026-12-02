@@ -24,7 +24,7 @@ cover_ground: white
 
 # The back cover. The tagline opens it. The description is made of the sentences of the book's contents, never new prose.
 back_blurb:
-  - "**Testoor is the testing framework of Softanza, made for Refinement-Oriented Programming, which Softanza holds to be what the agentic era needs.** When AI agents write the code, every change must pass a gate before it is kept, and Testoor gives that gate its evidence."
+  - "**Testoor is the testing framework of Softanza, made for Refinement-Oriented Programming, which Softanza holds to be what the agentic era needs, and which Haro, Softanza's programming language, makes a rule of the language.** When AI agents write the code, every change must pass a gate before it is kept, and Testoor gives that gate its evidence."
   - "## Seven principles"
   - "**Read the tests, do not rewrite them. Say exactly what happened. See the program as a graph. Write down what varies. Grade the evidence. Test the tests. Keep a person's verdict.** Each one questions a habit of testing."
   - "## The proof of the design"

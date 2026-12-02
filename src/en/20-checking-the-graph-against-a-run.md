@@ -105,13 +105,13 @@ KEPT        asked-probed/ask_narrated.haro  1 stops: 1 kept  (… s)
 KEPT        asked-probed/average_narrated.haro  1 stops: 1 kept  (… s)
 owned 2 tours, run 2 (two figures, never summed)
   claims: 2 kept, 0 diverged, 0 unreached, 0 unjudged
-  graph: 5 owned, 0 mentioned, 4 observed (three figures, never summed)
+  graph: 5 owned, 0 mentioned, 4 reached (three figures, never summed)
   graph incomplete: 1 node(s) dispatching by a name built at run time; the first: Ask (prices.haro); a selection from it takes every tour
   ladder: 4 exemplified, 0 observed, 1 named, of 5 owned
 …
 ```
 
-Both tours, Testoor's name for a test while it runs it, are `KEPT`: each ran to its end with its claim true. Read the two lines that begin with `graph`. The probes saw four of the five functions run: `owned` counts the functions of the graph, `observed` those that the probes saw run, and `mentioned` those that a tour's code names and no tour runs. `graph incomplete` repeats what the record of the graph says, and what follows from it: a choice of tours made from this graph takes every tour (chapter 21). The other lines, which chapter 19 reads one by one, count the tests and their claims, and give each function a grade; on the line `ladder`, `observed` names a grade, and not the count of the line `graph`.
+Both tours, Testoor's name for a test while it runs it, are `KEPT`: each ran to its end with its claim true. Read the two lines that begin with `graph`. The probes saw four of the five functions run: `owned` counts the functions of the graph, `reached` those that the probes saw run, and `mentioned` those that a tour's code names and no tour runs. `graph incomplete` repeats what the record of the graph says, and what follows from it: a choice of tours made from this graph takes every tour (chapter 21). The other lines, which chapter 19 reads one by one, count the tests and their claims, and give each function a grade.
 
 ## The graph, checked against the run
 
@@ -153,7 +153,7 @@ I refused to take the run as the graph. A run shows the calls that one run made,
 
 ## The tests behind this chapter
 
-What this chapter says of Testoor is checked by Testoor's own tests. Testoor keeps earlier runs with the output that a person once checked as right, and each time its program is built again from its code, it must print that output again exactly. Among them are two graphs in which a function calls by a name built while the program runs and is left open, and a comparison of a run with its graph in which a tour ran beyond what its names reach. A test of Testoor's core, the main part of its program, checks the comparison: "A TOUR RUNS WHAT ITS NAMES REACH, AND WHAT IT RAN BEYOND THAT IS MISSED: the entry is the one no ran caller calls". All 188 tests of the core passed on 2 December 2026, at commit c099870b9 of Softanza's library, the collection of ready-made code that holds Testoor's own code.
+What this chapter says of Testoor is checked by Testoor's own tests. Testoor keeps earlier runs with the output that a person once checked as right, and each time its program is built again from its code, it must print that output again exactly. Among them are two graphs in which a function calls by a name built while the program runs and is left open, and a comparison of a run with its graph in which a tour ran beyond what its names reach. A test of Testoor's core, the main part of its program, checks the comparison: "A TOUR RUNS WHAT ITS NAMES REACH, AND WHAT IT RAN BEYOND THAT IS MISSED: the entry is the one no ran caller calls". All 188 tests of the core passed on 2 December 2026, at commit b707d1d8e of Softanza's library, the collection of ready-made code that holds Testoor's own code.
 
 The comparison was also run on Softanza's library itself, on 27 November 2026, with 47 of its tests (Testoor's protocol, the document that describes its records, version 3, section 6.10). Of the pairs of a tour and a function that it ran, 839 went through a call that the library's graph does not hold: in each, a function was called by a name built while the library ran, or by the name of a method that the graph cannot follow. So the library's graph says that it is not complete.
 

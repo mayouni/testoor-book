@@ -81,7 +81,7 @@ KEPT        shop-probed/average_narrated.haro  1 stops: 1 kept  (… s)
 KEPT        shop-probed/largest_narrated.haro  1 stops: 1 kept  (… s)
 owned 2 tours, run 2 (two figures, never summed)
   claims: 2 kept, 0 diverged, 0 unreached, 0 unjudged
-  graph: 4 owned, 0 mentioned, 3 observed (three figures, never summed)
+  graph: 4 owned, 0 mentioned, 3 reached (three figures, never summed)
   ladder: 3 exemplified, 0 observed, 1 named, of 4 owned
 …
 ```
@@ -92,9 +92,9 @@ The same two lines, `KEPT` for each tour: the probes changed no result. And two 
 |---|---|
 | `graph: 4 owned` | the graph holds four functions |
 | `0 mentioned` | a function is mentioned when a tour's code names it and no tour runs it; there is none here |
-| `3 observed` | the probes saw three functions run |
+| `3 reached` | the probes saw three functions run: the tours reached them |
 | `(three figures, never summed)` | three counts of different things, so they are not added together |
-| `ladder: 3 exemplified, 0 observed, 1 named, of 4 owned` | a grade for each of the four functions, the subject of Part VI. On this line, `observed` is a grade, and not the count of the line above: a function that some tour ran, when no tour that ran it reached its end with all its claims true. `exemplified`: such a tour ran it, three functions; `named`: no tour ran it, and the graph only names it, one function |
+| `ladder: 3 exemplified, 0 observed, 1 named, of 4 owned` | a grade for each of the four functions, the subject of Part VI. `exemplified`: a tour that ran to its end with all its claims true ran it, three functions; `observed`: only tours whose claims were not all true ran it, none; `named`: no tour ran it, and the graph only names it, one function |
 
 Three of the four. Which three, and which tour ran each? The account that Testoor writes for a program, in JSON, says which. Write it into a file: `--json` asks for the record in JSON, a format of text for data (chapter 16), and `>` at the end of the command sends what Testoor prints into the file named after it, so the screen shows nothing.
 
@@ -154,7 +154,7 @@ I refused to place the probes in a folder that Git keeps, where a team's own fil
 
 ## The tests behind this chapter
 
-What this chapter says of Testoor is checked by Testoor's own tests. Testoor keeps earlier runs with the output that a person once checked as right, and each time its program is built again from its code, it must print that output again exactly. Among them are a program with a probe placed in each function and no line moved, and two reports: one of a small program, and one with a function that no tour ran and others whose calls the graph cannot follow. A test of Testoor's core, the main part of its program, checks the copy that `--into` makes: every file but the history of a repository, never inside the folder that it copies, never over a folder that holds files. All 188 tests of the core passed on 2 December 2026, at commit c099870b9 of Softanza's library, the collection of ready-made code that holds Testoor's own code.
+What this chapter says of Testoor is checked by Testoor's own tests. Testoor keeps earlier runs with the output that a person once checked as right, and each time its program is built again from its code, it must print that output again exactly. Among them are a program with a probe placed in each function and no line moved, and two reports: one of a small program, and one with a function that no tour ran and others whose calls the graph cannot follow. A test of Testoor's core, the main part of its program, checks the copy that `--into` makes: every file but the history of a repository, never inside the folder that it copies, never over a folder that holds files. All 188 tests of the core passed on 2 December 2026, at commit b707d1d8e of Softanza's library, the collection of ready-made code that holds Testoor's own code.
 
 ## Where the usual way is better
 
