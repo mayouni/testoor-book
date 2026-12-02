@@ -1,0 +1,118 @@
+---
+id: softanza-needed-it-first
+part: 1
+number: 6
+title: Softanza needed it first for its own code
+subject: Softanza's library
+says: "On 5 October 2026, the library of Softanza, a large collection of ready-made code, held 5,267 test files in 153 folders and five programs to run them; its programmers needed four things that no testing tool gave them together: tests read as they are, one program to run them whose results a person and an AI agent can both trust, the list of the code that no test ran, and a failing test that fails again in the same way; these are also the four things that a gate needs."
+stage:
+  built: "Testoor reads the library's tests as they are written and runs them with one program, which writes one record for a person and for a program; a run is repeated with the same seed and gives the same verdicts; every run of this chapter"
+  designed: "the library's tests moved to Haro file by file, and read by Testoor in Haro"
+  next: "the library's whole tree of tests run by Testoor at every change, with its record kept"
+status: draft
+---
+
+This chapter tells where Testoor comes from. It was not made for a book, nor for a customer. It was made because the library of Softanza had thousands of tests, and its programmers needed four things from a testing tool that no tool gave them together. I give the figures of that library on the day Testoor began, the four needs, and why the same four are what a gate needs.
+
+## What is usually done
+
+A large program gathers its tests over years. Different programmers write them in different ways, and small programs are written to run each part of them. Each of these programs prints its own summary, in its own words.
+
+When a team decides to adopt a testing tool, such as JUnit for programs written in Java or pytest for programs written in Python, Java and Python being two programming languages, it usually rewrites its tests in the way that the tool expects. The rewriting takes months on a large program, and while it lasts, the old tests and the new ones run side by side.
+
+And to say how much of the program its tests run, most teams use a coverage tool, which gives one percentage: the share of the lines of code that ran during the tests.
+
+## The principle of this chapter
+
+**On 5 October 2026, the library of Softanza, a large collection of ready-made code, held 5,267 test files in 153 folders and five programs to run them; its programmers needed four things that no testing tool gave them together: tests read as they are, one program to run them whose results a person and an AI agent can both trust, the list of the code that no test ran, and a failing test that fails again in the same way; these are also the four things that a gate needs.**
+
+## The library, on 5 October 2026
+
+Softanza's library is the large collection of ready-made code that Softanza's programs are built with. Here is what its tests were, on the day Testoor began, as Testoor's founding plan records them, at the library's commit 044b9dcd2:
+
+| What | How many |
+|---|---|
+| test files | 5,267 |
+| folders of tests, one for each subject of the library | 153 |
+| files with expected results written in the code | 2,874 |
+| programs that ran the tests | 5 |
+| of those programs, the ones that wrote a result another program could read | 0 |
+| of those programs, the ones that gave a number at the end, for another program to act on | 1 |
+| tools that measured which code the tests ran | 0 |
+
+Read the last three lines again. No program wrote a result that another program, or an AI agent, could read. One program gave a number at the end, so only one could be started by another program and judged by it. And nothing said which code of the library no test ran.
+
+## Four needs
+
+From those figures came four needs, and each one became a part of this book.
+
+| The need | What it asks | Where this book answers |
+|---|---|---|
+| Tests read as they are | the 5,267 files run without one line rewritten | Part II |
+| One program whose results a person and an AI agent can trust | five programs become one, with one record for both | Part III |
+| The list of the code that no test ran | named functions, not one percentage | Part IV |
+| A failing test that fails again in the same way | whatever can change between two runs, written in the test | Part V |
+
+You have already met the first two in the introduction: Testoor read a test written in the library's way, and wrote one record, as text for you and as data for a program. Here is the fourth, on the same test. The test stops on an empty list. Run it three times, with the same seed, the starting number of every random choice that chapter 24 explains:
+
+::: plate The same test, three times, with one seed
+```run
+> testoor walk first-test --seed 7 --repeat 3
+{"testoor":"logbook",…"seed":7,"repeat":3,"flaky":0,…
+```
+In words: Testoor runs the test three times with the seed 7, and records that its verdicts did not change from one run to the next.
+:::
+
+The record says `"repeat":3`: three runs. And it says `"flaky":0`: no test gave a different verdict from one run to another. Programmers call a test flaky when it passes once and fails the next time, with nothing changed. A flaky test teaches nothing, and Part V is about making sure that a test is not one.
+
+## The same four, at a gate
+
+Now go back to the gate of chapter 2, which keeps or refuses every change, and to chapter 5, where the gate needed tests. In the agentic era, changes come faster than any person reads them, and the gate must decide on the evidence of tests. What does it need from those tests?
+
+It needs the tests that exist, now. A gate cannot wait months for a team to rewrite its tests in a new tool's way. That is the first need.
+
+It needs a result that a program can read, and that a person can read too, so that the person can see why the gate decided. That is the second.
+
+It needs to know which tests concern a change, and which code no test covers. A change to code that no test runs has no evidence at all. That is the third, and Part IV turns it into the list of the tests to run after a change.
+
+And it needs a run that gives the same verdict when it is run again. A gate that kept a change on a test that passed once, by chance, kept it on nothing. That is the fourth.
+
+So the four needs of Softanza's programmers, in October 2026, were already the four needs of a gate. Testoor was made for the first, and it serves the second.
+
+## What I chose not to do
+
+I refused to rewrite the library's tests. A file that Testoor cannot read is named in its record, by name, and stays as it is.
+
+I refused to add a sixth program with a summary of its own. Testoor replaces the five with one, and its record has one form for a person and one for a program, with the same content.
+
+I refused to give one percentage in place of the list of what ran. A percentage says how much; a list says what, and a gate needs to know what.
+
+## The tests behind this chapter
+
+The figures of the library on 5 October 2026 are read from Testoor's founding plan, at the library's commit 044b9dcd2, which counts them.
+
+The run of this chapter is made each time the book is made, in Haro's own folder of examples at the commit that the book names, in a fresh copy.
+
+## Where the usual way is better
+
+Rewriting every test in one tool's way gives a project one way of writing tests. A newcomer learns one way, and the tool's reports, its plugins and the tools that programmers use to edit code all understand it.
+
+The tools that programmers use every day, such as JUnit and pytest, have been used by thousands of teams for years. Their mistakes have been found and corrected, and their documentation answers most questions.
+
+And one percentage is a number that a manager understands at once, and that a team can watch rise from week to week. Part IV gives the list; it is longer to read.
+
+## What is built, what is designed
+
+Testoor reads the library's tests as they are written, and runs them with one program, which writes one record, for a person and for a program. A run is repeated with the same seed and gives the same verdicts. The run of this chapter shows it.
+
+The library's tests are moving to Haro, file by file, and Testoor reads the tests written in Haro. Running the library's whole tree of tests with Testoor at every change, with its record kept, is the next stage.
+
+## Try it yourself
+
+Take a program that you know, with its tests: yours, or an open project of your choice. Count the ways in which its tests are written, and the programs that run them. Then ask the four questions of this chapter.
+
+Can its tests be run without one line rewritten? Does one program give a result that another program can read? Can it name the code that no test runs? And does a test that fails, fail again in the same way when it is run again?
+
+Write down the answers. They are the starting point of the next chapter.
+
+The next chapter names six habits of testing that Testoor does not follow, and sends each one to the part that gives the reason.
