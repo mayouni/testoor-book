@@ -91,7 +91,7 @@ Then run the tests of the copy, and write Testoor's record of the run into a fil
 > testoor varies dice/dice.haro --logbook dice-probed.run.json --out dice.varies.json
 testoor varies: dice-probed/turn_narrated.haro reached chance: 3 function(s); the clock: 2 function(s); NOT CONTROLLED: chance (it set no seed); the clock (it set no clock)
 testoor varies: dice-probed/turn_set_narrated.haro reached chance: 3 function(s); the clock: 2 function(s)
-testoor varies: 6 of 16 functions can make two runs differ (4 by chance, 3 by the clock); …
+testoor varies: 5 of 17 functions can make two runs differ (3 by chance, 3 by the clock); …
 ```
 
 Read it line by line.
@@ -101,7 +101,7 @@ Read it line by line.
 | `turn_narrated.haro reached chance: 3 function(s); the clock: 2 function(s)` | among the program's own functions, the first tour ran three that can vary by chance, `Die`, which chooses at random, and `Throw` and `Turn`, which call it, directly or through `Throw`, and two that can vary by the clock, `Stamp` and `Turn`; it also ran the clock file's `ClockNow()`, which `Stamp` calls and which was not probed |
 | `NOT CONTROLLED: chance (it set no seed); the clock (it set no clock)` | and it set neither: it is listed twice, and the record that `varies` wrote holds two entries for it, one for chance and one for the clock |
 | `turn_set_narrated.haro reached chance: 3 …; the clock: 2 …` | the second tour reached the same functions, and the line ends there: it set the seed and the clock, so it is not listed |
-| `6 of 16 functions can make two runs differ …` | the count of chapter 22, for the program and the clock file that it loads, twelve of the sixteen functions being the clock file's; `Turn` varies both by chance and by the clock, so the counts by kind add up to more than 6 |
+| `5 of 17 functions can make two runs differ …` | the count of chapter 22, for the program and the clock file that it loads, thirteen of the seventeen functions being the clock file's; `Turn` varies both by chance and by the clock, so the counts by kind add up to more than 5 |
 
 Both tests passed. The first passed with a claim that holds whatever the dice and the time; any claim that it makes on the throw or the time, now or later, depends on what it did not set. Testoor lists it before it fails. An AI agent asked to write tests for a program can write many such tests in an hour, each one passing; the list names every one that rests on what it did not set.
 

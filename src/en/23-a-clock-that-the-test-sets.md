@@ -30,7 +30,7 @@ Work in the folder that chapter 9 prepares, Haro's folder `spike` with this book
 
 The program of the folder `dice` throws two dice, and `Stamp()` writes a throw as a line of text with the time: `Stamp(7)` gives `throw 7 at` a number of milliseconds, thousandths of a second. It reads that number from `ClockNow()`, a function of Testoor's clock file, which is this.
 
-```file testoor/testoor_clock.haro 96-101
+```file testoor/testoor_clock.haro 129-134
 ```
 
 `func` begins the function and `end` closes it. `$tTestoorClockMode` is a value that the whole program shares, a global, written with `$`: the clock's mode, which a test sets. `if` asks whether the mode is `"live"`, the mode in which no test has set the clock: then `ClockNow()` gives Haro's `Clock()`, which counts the time since the program started, in units of its own; `ClocksPerSecond()` says how many of them make a second, so `Clock() * 1000 / ClocksPerSecond()` is that time in milliseconds. Otherwise `ClockNow()` gives the time that the test set, `$nTestoorClockMs`.

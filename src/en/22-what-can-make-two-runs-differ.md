@@ -53,7 +53,7 @@ Haro's checker reads a program without running it. `haro check --facts` asks it 
   {"file": 0, "name": "Stamp", …"calls_static": ["ClockNow"], …},
   {"file": 0, "name": "Turn", …"calls_static": ["Stamp", "Throw"], …},
 …
-  {"file": 1, "name": "ClockNow", …"impure": {"why": "calls Clock()", "line": 98}, "calls_static": [], …},
+  {"file": 1, "name": "ClockNow", …"impure": {"why": "calls Clock()", "line": 131}, "calls_static": [], …},
 …
 ```
 
@@ -68,7 +68,7 @@ Read it line by line.
 | `"name": "Turn", …` | nor is `Turn()` |
 | `"file": 1, "name": "ClockNow", … "calls Clock()"` | in the second file, the clock file, `ClockNow()` calls Haro's `Clock()`, which counts the time since the program started, and is marked |
 
-The checker marks one of the four functions of the program, `Die()`, and, in the clock file, `ClockNow()` and six others. Yet `Throw()` gives another sum when `Die()` does, and `Turn()` another line. The checker looks at each function alone; the calls are the graph's (chapter 18).
+The checker marks one of the four functions of the program, `Die()`, and, in the clock file, `ClockNow()` and seven others. Yet `Throw()` gives another sum when `Die()` does, and `Turn()` another line. The checker looks at each function alone; the calls are the graph's (chapter 18).
 
 ## What Testoor follows
 
@@ -76,8 +76,8 @@ The checker marks one of the four functions of the program, `Die()`, and, in the
 
 ```run err
 > testoor varies dice/dice.haro
-{"testoor":"varies",…"functions":16,"vary":6,…"by_kind":{"chance":4,"the clock":3},"listed":[{"id":"Die","ways":[{"kind":"chance",…"why":"calls Random()",…"chain":["Die"]}],…},{"id":"Throw","ways":[{"kind":"chance",…"chain":["Throw","Die"]}],…},{"id":"Stamp","ways":[{"kind":"the clock",…"why":"calls Clock()",…"chain":["Stamp","ClockNow"]}],…},{"id":"Turn","ways":[{"kind":"chance",…"chain":["Turn","Throw","Die"]},{"kind":"the clock",…"chain":["Turn","Stamp","ClockNow"]}],…
-testoor varies: 6 of 16 functions can make two runs differ (4 by chance, 3 by the clock); 5 may, the facts giving one reason; …
+{"testoor":"varies",…"functions":17,"vary":5,…"by_kind":{"chance":3,"the clock":3},"listed":[{"id":"Die","ways":[{"kind":"chance",…"why":"calls Random()",…"chain":["Die"]}],…},{"id":"Throw","ways":[{"kind":"chance",…"chain":["Throw","Die"]}],…},{"id":"Stamp","ways":[{"kind":"the clock",…"why":"calls Clock()",…"chain":["Stamp","ClockNow"]}],…},{"id":"Turn","ways":[{"kind":"chance",…"chain":["Turn","Throw","Die"]},{"kind":"the clock",…"chain":["Turn","Stamp","ClockNow"]}],…
+testoor varies: 5 of 17 functions can make two runs differ (3 by chance, 3 by the clock); 7 may, the facts giving one reason; …
 ```
 
 Read the record of `Turn()`, the last of the program's four functions in it.
@@ -87,7 +87,7 @@ Read the record of `Turn()`, the last of the program's four functions in it.
 | `"kind":"chance"`, `"chain":["Turn","Throw","Die"]` | `Turn()` can vary by chance: it calls `Throw()`, which calls `Die()`, which calls `Random()` |
 | `"kind":"the clock"`, `"chain":["Turn","Stamp","ClockNow"]` | and by the clock: it calls `Stamp()`, which calls `ClockNow()`, which reads Haro's clock |
 
-The chain is the path of calls from the function to the line that the checker marked, the shortest one. The line for a person counts the whole: 16 functions, the program's four and the clock file's twelve, since the program loads the clock file; 6 can make two runs differ, 4 by chance and 3 by the clock. `Turn` counts in both, and two of the six are the clock file's: `ClockNow`, by the clock, and `Weather`, a function that chapter 25 uses, by chance. `5 may` counts five functions of the clock file whose first fact is that they write a global, a value that the whole program shares: another function reads it at its next call, so writing it can change a later result. The checker gives one fact for each function, the first that it meets, so such a function may also read the time or a file: Testoor counts it apart, as one that may vary, and claims no more.
+The chain is the path of calls from the function to the line that the checker marked, the shortest one. The line for a person counts the whole: 17 functions, the program's four and the clock file's thirteen, since the program loads the clock file; 5 can make two runs differ, 3 by chance and 3 by the clock. `Turn` counts in both, and one of the five is the clock file's: `ClockNow`, by the clock. `7 may` counts seven functions of the clock file whose first fact is that they write a global, a value that the whole program shares: another function reads it at its next call, so writing it can change a later result. The checker gives one fact for each function, the first that it meets, so such a function may also read the time or a file: Testoor counts it apart, as one that may vary, and claims no more.
 
 ## In a program of 189 functions
 
