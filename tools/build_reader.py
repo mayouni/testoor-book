@@ -1,0 +1,109 @@
+#!/usr/bin/env python3
+"""Build the pages as a reader reads them, from the sources and the record of the last run.
+
+    python tools/build_reader.py        # after tools/book_run.py
+
+Writes build/en/<chapter>.md (each page as text, every file shown filled from the chapter's working copy, every run with
+its verdict; what a fresh reader is given) and build/en/index.html (the pages as one document, with the contents).
+A `file` block is read from the copy that the chapter's runs left (.cache/run/<chapter>), so a file written by a run is
+shown as that run wrote it. Nothing is typed: a block that the record does not hold stops the build.
+"""
+import html
+import pathlib
+import re
+import sys
+
+import markdown
+
+from book_common import CACHE, FENCE, ROOT, blocks, file_lines, load_json, sources, structure
+
+OUT = ROOT / "build" / "en"
+
+
+def filled(stem, body, record):
+    """The page's Markdown with every block replaced by what a reader sees."""
+    copy = CACHE / "run" / stem
+    recs = (record.get("chapters", {}).get(f"en/{stem}") or {}).get("blocks", [])
+    bl = blocks(body)
+    if len(recs) != len(bl) or any(r["hash"] != b["hash"] for r, b in zip(recs, bl)):
+        raise SystemExit(f"{stem}: the record of the last run does not match the page; run tools/book_run.py first")
+    run_day = record["run"]["date"]
+    out, at = [], 0
+    for b, r in zip(bl, recs):
+        out.append(body[at:b["start"]])
+        at = b["end"]
+        if b["kind"] == "run":
+            verdict = "answered as printed" if r["verdict"] == "kept" else "DID NOT answer as printed"
+            out.append("```text\n" + b["text"] + "\n```\n\n*Run when the book was made, " + run_day + ": " + verdict + ".*")
+        elif b["kind"] == "save":
+            out.append(f"*Save this as* `{b['path']}`*:*\n\n```text\n" + b["text"] + "\n```")
+        elif b["kind"] == "file":
+            got = file_lines(copy, b["path"], b["first"], b["last"])
+            if not got:
+                raise SystemExit(f"{stem}: {b['path']} is not in the chapter's working copy")
+            first, last, lines = got
+            label = f"`{b['path']}`" + (f", lines {first} to {last}" if b["first"] else "")
+            out.append(f"*{label}:*\n\n```text\n" + "\n".join(lines) + "\n```")
+    out.append(body[at:])
+    text = "".join(out)
+    # a plate: ::: plate TITLE ... ::: becomes a titled block with its words
+    text = re.sub(r"(?ms)^::: plate (.+?)\n(.*?)^:::[ \t]*$", lambda m: f"**{m.group(1).strip()}**\n\n{m.group(2).strip()}", text)
+    return text
+
+
+def main():
+    record = load_json("book-run.json", {})
+    if not record:
+        raise SystemExit("no record of a run: run tools/book_run.py first")
+    OUT.mkdir(parents=True, exist_ok=True)
+    pages = []
+    for path, meta, body in sources("en"):
+        md = filled(path.stem, body, record)
+        head = f"# {meta['title']}\n\n" + (f"> {meta['says']}\n\n" if meta.get("says") and meta["number"] else "")
+        (OUT / f"{path.stem}.md").write_text(head + md, encoding="utf-8", newline="\n")
+        pages.append((path.stem, meta, md))
+    st = structure()
+    nav = ['<nav><h2>Contents</h2><ol class="toc">']
+    for stem, meta, _ in pages:
+        n = meta["number"]
+        nav.append(f'<li><a href="#{meta["id"]}">{"Introduction" if n == 0 else n}. {html.escape(meta["title"])}</a></li>')
+    nav.append("</ol></nav>")
+    conv = markdown.Markdown(extensions=["tables", "fenced_code"])
+    parts = []
+    for stem, meta, md in pages:
+        conv.reset()
+        label = "Introduction" if meta["number"] == 0 else f"Chapter {meta['number']}"
+        says = f'<p class="says">{html.escape(meta["says"])}</p>' if meta.get("says") and meta["number"] else ""
+        parts.append(f'<article id="{meta["id"]}"><p class="kicker">{label}</p><h1>{html.escape(meta["title"])}</h1>{says}'
+                     + conv.convert(md) + "</article>")
+    page = PAGE.format(title=html.escape(st["title"]), subtitle=html.escape(st["subtitle"]), nav="".join(nav),
+                       body="".join(parts), when=html.escape(record["run"]["date"]),
+                       runs=sum(c["runs"] for c in record["chapters"].values()),
+                       kept=sum(c["kept"] for c in record["chapters"].values()), pin=record["run"]["pin"][:7])
+    (OUT / "index.html").write_text(page, encoding="utf-8", newline="\n")
+    print(f"built {len(pages)} pages into {OUT.relative_to(ROOT)}")
+
+
+PAGE = """<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title} · draft</title>
+<style>
+:root{{--bg:#fbfaf7;--ink:#1d1b18;--soft:#6b655c;--line:#e4dfd6;--accent:#1f5fa8;--card:#f3f0ea}}
+@media (prefers-color-scheme:dark){{:root:not([data-theme="light"]){{--bg:#16150f;--ink:#ece6da;--soft:#a99f90;--line:#38332b;--accent:#7fb2ec;--card:#211f19}}}}
+:root[data-theme="dark"]{{--bg:#16150f;--ink:#ece6da;--soft:#a99f90;--line:#38332b;--accent:#7fb2ec;--card:#211f19}}
+body{{background:var(--bg);color:var(--ink);font:18px/1.6 Georgia,"Times New Roman",serif;margin:0}}
+main{{max-width:760px;margin:0 auto;padding:24px 16px 80px}}
+h1{{font-size:34px;line-height:1.2;margin:8px 0 10px;text-wrap:balance}}h2{{font:600 21px/1.3 system-ui,sans-serif;margin:34px 0 8px;text-wrap:balance}}
+.kicker{{font:600 13px system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin:56px 0 0}}
+.says{{border-left:3px solid var(--accent);padding:4px 0 4px 14px;color:var(--soft);font-style:italic}}
+.banner{{font:14px system-ui,sans-serif;color:var(--soft);border-bottom:1px solid var(--line);padding-bottom:10px}}
+pre{{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px;overflow-x:auto;font:14px/1.45 Consolas,monospace}}
+code{{font-family:Consolas,monospace;font-size:.88em}}
+table{{border-collapse:collapse;width:100%;font-size:16px;margin:12px 0}}td,th{{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}}
+.toc a{{color:var(--accent);text-decoration:none}}p,li{{text-wrap:pretty}}
+</style></head><body><main>
+<p class="banner">Draft · {title}: {subtitle}<br>Every command on these pages was run on {when}, in Haro's spike folder at commit {pin}: {kept} of {runs} answered as printed.</p>
+{nav}{body}</main></body></html>
+"""
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,12 @@
+# Questions for the author
+
+Holes that only the author can fill (the framework's C4), and choices that are his. No page holds them; each says where
+it belongs. Three per chapter at most.
+
+| Id | For | The question | What the pages do until he answers |
+|---|---|---|---|
+| Q-NAME | the introduction | May the introduction open on the name's story? Testoor's founding plan records it: "The name is the author's: Testour, the Andalusian village in Béja whose Great Mosque clock runs counter-clockwise and tells the right time." (TESTOOR-BOOKPLAN-01 (d)) | the introduction does not tell the name's story |
+| Q-EXPERIENCE | the introduction | The introduction says, in your voice, that each "What is usually done" is described from your own experience, with no book or article cited, as the Aicha book says. Is that yours to say for this book too? | the sentence stands, as in the Aicha book |
+| Q-THOUSAND | chapter 1 | Chapter 1's principle keeps "a thousand changes in an hour", quoted from the Softanza site's page on the paradigm as an order of size, not a measurement. Keep it? | the sentence and its source stand |
+| Q-DOWNLOAD | the introduction, chapter 9 | Where does a reader get Testoor? The introduction says that chapter 9 shows how; Haro has its page of releases, and Testoor has none of its own (the design's section 4.4: a download with its SHA-256 once the site's Start page exists) | the introduction points to chapter 9 |
+| Q-WORKFOLDER | every chapter | The reader works in Haro's own folder of examples, `spike`, with the book's examples copied into it (DECISIONS.md, RUN-01). Is that the place you want a reader to work in? | the pages say so in the introduction's "How to read it" |

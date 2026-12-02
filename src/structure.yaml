@@ -39,3 +39,105 @@ back_licence: "Proof copy · CC BY-NC-ND 4.0"
 back_free: "Free to read, in every form"
 # The address the press gives each book. It serves nothing until the press pins this book.
 back_url: "https://mayouni.github.io/ayouni/books/testoor/en/"
+
+# The plan: the contents' version 13 (stzlib 147a0f23e), which the author read (RULINGS.md, TESTOOR-D16). A part's `says`
+# is the one sentence that says what the part says; a chapter's sentence is its principle, read from its page. A chapter
+# with a source file in src/en/ is drafted; the others are listed as in writing.
+introduction: [0, Testing in the agentic era]
+
+parts:
+  - number: 1
+    title: "Refinement-Oriented Programming, Haro, and the evidence a gate needs"
+    says: "Softanza's answer to the agentic era is a way of programming in which no change enters a program without passing a gate, and Haro, Softanza's programming language, makes this a rule of the language; this part says why the era needs it, what a refinement and its gate are, what Haro is, why the gate needs tests, how Softanza came to need Testoor for its own code first, and which habits of testing Testoor does not follow."
+    chapters:
+      - [1, "Why the agentic era needs another way of programming"]
+      - [2, "A refinement, and the gate it must pass"]
+      - [3, "Haro, the language in which every change is a refinement"]
+      - [4, "Haro, a language of languages"]
+      - [5, "Why a gate needs tests"]
+      - [6, "Softanza needed it first for its own code"]
+      - [7, "Six habits that Testoor does not follow"]
+  - number: 2
+    title: "Read the tests, do not rewrite them"
+    says: "The first principle: a test is a text to be read before it is code to be run, so a testing framework fits the tests that exist; Testoor reads as a tour each test written in a way that it knows and never rewrites it, a test written for another testing tool keeps running in that tool, and for the gate this means that the tests a team already has are evidence from the first day."
+    chapters:
+      - [8, "A test, read as a tour"]
+      - [9, "Your first test, from start to finish"]
+      - [10, "Three ways of writing a test, all read by Testoor"]
+      - [11, "Expected results written in the code"]
+      - [12, "The library's tests, run on a version made from it"]
+  - number: 3
+    title: "Say exactly what happened"
+    says: "The second principle: passed and failed are not enough to say what happened when a test ran; Testoor gives each claim one of five verdicts, a verdict being its judgement, and writes a record of every run. Haro asks the same of itself, since in Haro every claim is judged and every refusal is named, and a gate can act only on a record that says exactly what happened."
+    chapters:
+      - [13, "Five verdicts on one claim"]
+      - [14, "When a claim is false"]
+      - [15, "What a passing tour tells you"]
+      - [16, "A record of every run, and of what did not run"]
+      - [17, "The same verdicts for a person, a program and an agent"]
+  - number: 4
+    title: "See the program as a graph"
+    says: "The third principle: before counting how much of a program its tours ran, name the paths. A program is made of functions, which are named pieces of code, and one function calls another when it asks it to do part of the work; the functions and their calls are the graph of the program, and the graph is how the gate knows which tours a refinement concerns. Haro gives Testoor the graph of every program written in it, and for a program in another language Testoor takes the graph from a tool written for that language."
+    chapters:
+      - [18, "Functions as dots, calls as lines"]
+      - [19, "The paths that a tour takes"]
+      - [20, "Checking the graph against a run"]
+      - [21, "Which tours to run after a change"]
+  - number: 5
+    title: "Write down what changes between two runs"
+    says: "The fourth principle: a tour that fails once and passes the next time shows nothing, so whatever can change from one run to the next is written in the test, the same run then happens again whenever it is asked for, and the gate gets the same evidence each time. In Haro this is not left to a person's memory: Haro's checker, a program that reads code without running it, marks every function that reads the time, chooses at random or reads from outside the program; Testoor follows the calls on the graph, and lists each tour that reaches such a function without setting what it depends on."
+    chapters:
+      - [22, "What can make two runs differ, found in the code"]
+      - [23, "A clock that the test sets"]
+      - [24, "A seed for every random choice"]
+      - [25, "Interruptions of a run, written in the test before it runs"]
+      - [26, "A tour that does not set what it depends on"]
+  - number: 6
+    title: "Grade the evidence"
+    says: "The fifth principle: what the tours show about a program is called evidence, and evidence is weak or strong, so it is given a grade; Testoor has six grades, from a function that is only listed to a claim proved for all inputs; a gate can then ask for stronger evidence where a mistake would cost more. Haro's checker, the program of Part V that reads code without running it, also proves some claims, and Testoor's record keeps such a proof at the highest grade."
+    chapters:
+      - [27, "Six grades of evidence"]
+      - [28, "True for many inputs"]
+      - [29, "True for every input inside a limit"]
+      - [30, "Proved by a checker"]
+  - number: 7
+    title: "Test the tests"
+    says: "The sixth principle: a test that passes has shown little if it would also pass on a wrong program, so the tests are tested too, and so is Testoor; Haro follows the same rule, that a check which cannot fail checks nothing, and a gate is wrong wherever its tests are wrong."
+    chapters:
+      - [32, "A check that needs no expected result"]
+      - [33, "How Testoor's verdicts are checked"]
+      - [34, "This book, run by Testoor"]
+  - number: 8
+    title: "Keep a person's verdict"
+    says: "The seventh principle: some results reach a person through a sense, as a sound or a picture, and no number in the record can say whether they are right; such a claim is not called verified until a person has listened or looked, and the record keeps that person's name and words."
+    chapters:
+      - [35, "A person's verdict, recorded"]
+      - [36, "Four mistakes found by listening"]
+  - number: 9
+    title: "A language made in Haro, tested by its own cases"
+    says: "A language made in Haro comes with its cases: sentences written in it, each with the verdict that the language's court must give. Testoor runs these cases as tours, as Haro writes them, and this part applies the principles to a whole language and not only to a program; Part X then uses the same cases at the gate."
+    chapters:
+      - [37, "A language declared in Haro, and its court"]
+      - [38, "A language's cases, read as tours"]
+      - [39, "A refusal expected by its name"]
+      - [40, "Two versions of Haro, one verdict"]
+  - number: 10
+    title: "Testoor at the gate"
+    says: "This part returns to the gate of Part I, using the principles of Parts II to VIII and the cases of Part IX: in Haro a refinement is a text that the language checks, and for each refinement Testoor finds the tours that it concerns, runs them on the program as the refinement would leave it, and gives the gate a record on which the refinement is kept or refused."
+    chapters:
+      - [41, "A refinement checked by Haro, run as a tour"]
+      - [42, "The tours that a refinement concerns"]
+      - [43, "A refinement kept on its evidence"]
+      - [44, "Stronger evidence for an agent's refinement"]
+      - [45, "Several options for one task, checked to agree"]
+      - [46, "A claim that an agent removed or rewrote"]
+      - [47, "What Testoor proposes, and a person decides"]
+  - number: 11
+    title: "Any software: Testoor outside Softanza"
+    says: "Testoor was made for Softanza, and it also serves programs that have nothing to do with Softanza or Haro; a framework that works on programs other than those it was made for shows that its principles belong to testing in general, and this part shows it on a program in another language, then in a team and beside the testing tools that the team keeps."
+    chapters:
+      - [48, "A program in Python, tested by Testoor"]
+      - [49, "What Testoor does for any program, and what it does more with Haro"]
+      - [50, "Testoor in your team"]
+      - [51, "Testoor beside other testing tools"]
+      - [52, "A report for those who decide"]
