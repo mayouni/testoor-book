@@ -28,7 +28,7 @@ So a value that respects its rules is usually kept, and what it does to the rest
 
 ## A program, and its test
 
-A bank has a program that posts payments to its accounts. Here is a small program of this book's examples that does the same, written in Haro, beside the ledger: it is in the folder `ledger`, and you do not need to save it. The function `BalanceAfterOneDay()` posts payments of one amount to an empty account, one after the other, for as long as the day's limit allows, and gives the balance at the end of the day: `nBalance = 0` starts from zero, `while` repeats the line under it for as long as one more payment stays within the limit, and `return nBalance` gives the balance back. The function `NumberAfter()` finds a word in the text of a ledger, such as `CEILING `, and reads the digits after it as a number.
+A bank has a program that posts payments to its accounts: to post a payment is to write it into an account. Here is a small program of this book's examples that does the same, written in Haro, beside the ledger: it is in the folder `ledger`, and you do not need to save it. The function `BalanceAfterOneDay()` posts payments of one amount to an empty account, one after the other, for as long as the day's limit allows, and gives the balance at the end of the day: `nBalance = 0` starts from zero, `while` repeats the line under it for as long as one more payment stays within the limit, and `return nBalance` gives the balance back. The function `NumberAfter()` finds a word in the text of a ledger, such as `CEILING `, and reads the digits after it as a number: `SubStr()` gives the place of the word in the text, or 0 when it is not there, in which case the function gives -1; `IsDigit()` asks whether a character is a digit; and `nI++` moves to the next character. The first `CEILING ` of the ledger is that of `main`, its first account.
 
 ```file ledger/day.haro
 ```
@@ -61,7 +61,7 @@ Take the refinement of chapter 2, which raises the ceiling of `main` from 5,000,
 admitted: main.CEILING 5000000 -> 9000000 [external] (structural + constraint + derivation + governance + trust passed); inverse in ledger/bank.ledger.revert.rfn
 ```
 
-The court passed the refinement through its five stages, wrote the refined ledger, and wrote the undo in another file. Now run the test on the ledger as this refinement left it. `walk` runs every test of a folder, here `ledger`, and `--prose` asks for the result as text for a person.
+The court passed the refinement through its five stages: the ledger was written correctly, the value had the right kind, the refined ledger was still valid, the author and the reason were named, and the posture reached the floor. Then it wrote the refined ledger, and the undo in another file. Now run the test on the ledger as this refinement left it. `walk` runs every test of a folder, here `ledger`, and `--prose` asks for the result as text for a person.
 
 ```run
 > testoor walk ledger --prose
@@ -70,11 +70,11 @@ KEPT        ledger/bank_narrated.haro  1 stops: 1 kept  (… s)
 exit 0
 ```
 
-The first line says `KEPT`: the test ran to its end and its claim is true. A day at the limit brings the balance to 1,000,000, within a ceiling of 9,000,000. The last number, 0, says that no claim was false.
+The first line says `KEPT`: the test ran to its end and its claim is true. `1 stops` counts the steps of the test, here one scenario. A day at the limit brings the balance to 1,000,000, within a ceiling of 9,000,000. The last number, 0, says that no claim was false.
 
 ## The second refinement
 
-Now the bank's core banking system, the program that runs its accounts, proposes the opposite: the treasury holds less cash this quarter, so the ceiling of `main` goes down, to 500,000. Its `KIND` is a knob, a number turned up or down; its `POSTURE`, `external`, is its level of trust, which reaches the floor of a ceiling, the lowest level allowed to change it (chapter 2). Each refinement is given the same ledger, `bank.ledger`, so this one starts again from 5,000,000. Save the refinement.
+Now the bank's core banking system, the program that runs its accounts, proposes the opposite: the treasury holds less cash this quarter, these three months, so the ceiling of `main` goes down, to 500,000. Its `KIND` is a knob, a number turned up or down; its `POSTURE`, `external`, is its level of trust, which reaches the lowest level of trust allowed to change a ceiling (chapter 2). The note on its first line calls that level the point's floor: a point is Haro's word for a value that may change. Each refinement is given the same ledger, `bank.ledger`, so this one starts again from 5,000,000. Save the refinement.
 
 ```save ledger/ceiling_low.rfn
 -- ceiling_low.rfn -- the core banking system lowers the ceiling of the account main, at the point's floor.
@@ -124,7 +124,7 @@ That is the reason for this chapter's principle. A gate that checks only rules k
 
 ## The evidence that a gate reads
 
-Look at what Testoor gave after the second refinement: a record that names the claim whose result was different, and a number, 1, which a program reads at the end of the run. A person reads the record. A gate, which is a program, reads the number, and the record if it needs the name of the claim.
+Look at what Testoor gave after the second refinement: a record that names the claim whose result was different, and a number, 1, which a program reads at the end of the run. A person reads the record. A gate is the check, made by a program; that program reads the number, and the record, in its form as data written in JSON, if it needs the name of the claim.
 
 In this chapter you ran the court and the tests one after the other, by hand, and you read the two results yourself. Part X shows the gate that asks Testoor as one of its checks: it finds the tests that a refinement concerns, runs them on the program as the refinement would leave it, and keeps or refuses the refinement on their record. That is what Testoor was made for, and the seven principles of this book, one in each of Parts II to VIII, are what make its record trustworthy.
 
@@ -138,7 +138,7 @@ I refused to give the gate a record of its own, apart from the one a person read
 
 The test of this chapter is the book's own: one claim, on one account, run after each refinement.
 
-Softanza's library, the large collection of ready-made code that Softanza's programs are built with, already holds a gate with a stage of evidence, in which the tests of a program are run on each refinement and their record decides; a guard, a test that the library keeps for itself, tests that gate with 35 claims on a small program written for it (Softanza's library, commit c5c8f7628, measured on 29 November 2026). Part X shows that gate, and the cases of Haro's that Testoor runs.
+Softanza's library, the large collection of ready-made code that Softanza's programs are built with, already holds a gate with a stage of evidence, a stage that asks for the evidence of the tests, in which the tests of a program are run on each refinement and their record decides; a guard, a test that the library keeps for itself, tests that gate with 35 claims on a small program written for it (Softanza's library, commit c5c8f7628, measured on 29 November 2026). Part X shows that gate, and the cases of Haro's that Testoor runs.
 
 ## Where the usual way is better
 

@@ -12,7 +12,7 @@ stage:
 status: draft
 ---
 
-This chapter is about what makes Haro, Softanza's programming language, a language of languages: in Haro, a person makes new languages. Chapters 2 and 3 used one of them, the language of ledgers, in which a bank writes its accounts; and they used a program called a court, which checked every refinement, a change written down with its author, before the change was kept. Here is where both come from. I show the declaration of the language of ledgers. I show Haro judging that declaration, then making from it the court. And I show the court at work on a ledger it accepts, a ledger it refuses, and a ledger it reads back in the bank's own words. As in the introduction, a command is typed in a command window, after the sign `>`, and what the program prints is under it.
+This chapter is about what makes Haro, the programming language of Softanza, the platform that this book's programs are built with, a language of languages: in Haro, a person makes new languages. Chapters 2 and 3 used one of them, the language of ledgers, in which a bank writes its accounts; and they used a program called a court, which checked every refinement, a change written down with its author, before the change was kept. Here is where both come from. I show the declaration of the language of ledgers. I show Haro judging that declaration, then making from it the court. And I show the court at work on a ledger it accepts, a ledger it refuses, and a ledger it reads back in the bank's own words. As in the introduction, a command is typed in a command window, after the sign `>`, and what the program prints is under it.
 
 ## What is usually done
 
@@ -43,7 +43,7 @@ The second `DEFINE` declares the kind `limit`. Its seat `on` must name an accoun
 
 The third `DEFINE` is a rule between the two kinds: a constraint. Its `WHEN` says when it applies: when an earlier limit applies to the same account as this one. Then the court refuses the ledger, with a message, a code, `ONE_LIMIT`, and the name of the rule of the bank that it rests on, which `CITES` gives. Its last line gives the reason in the bank's words; the walker that it names is the program that reads a ledger from top to bottom.
 
-Every declaration ends with its reason, in the bank's words. The file holds more, which other pages show: the list of currencies, at the end of this chapter; the refusals for words that a ledger may not use; the values that may change and who may change them, in chapter 2; the voice in which a ledger is read back, below; and the bank's charter, four general rules that the ledger stands under, in chapter 3: a refusal that applies one of them names it.
+Every declaration ends with its `RATIONALE`, its reason, in the bank's words. Words between braces, such as `{name}`, are replaced by the names of the ledger when the court speaks. The file holds more, which this chapter and others show: the list of currencies, at the end of this chapter; three refusals for words that a ledger may not use; the values that may change, in chapter 2; the way a ledger is read back, below; and the bank's charter, in chapter 3.
 
 ## Judged before it exists
 
@@ -65,7 +65,7 @@ menus 1
 In words: the meta-court accepts the declaration, and counts what it declares: a language named `ledger`, two kinds, three refusals and one list of words.
 :::
 
-`ok` comes first: the declaration is a correct declaration. Then the meta-court reads it back: the name of the language and its version, then what it declares. Two kinds, `account` and `limit`. Three refusals with a name. One list of words, the currencies. The lines that the page prints as `…` give the declaration's other parts and counts.
+`ok` comes first: the declaration is a correct declaration. Then the meta-court reads it back: the name of the language and its version, then what it declares. Two kinds, `account` and `limit`. Three refusals with a name. One menu: a list of words, here the currencies, `xof`, the West African CFA franc, and `eur`, the euro. The three refusals are declared further down the file, for a word that the language does not know and for a name that refers to nothing. The lines that the page prints as `…` give the declaration's other parts and counts.
 
 ## The court, made from the declaration
 
@@ -79,9 +79,9 @@ forged ledger: 2 kinds, 0 forms, 3 refusals -> ledger_court.haro, ledger.gbnf
 In words: the forge reads the declaration and writes two files in the current folder: the court, `ledger_court.haro`, and the grammar, `ledger.gbnf`.
 :::
 
-The point at the end of the command is the folder where the forge writes, here the current one. It writes two files.
+The point at the end of the command is the folder where the forge writes, here the current one. It counts two kinds, no forms, a kind of declaration that this language does not use, and three refusals, and it writes two files.
 
-`ledger_court.haro` is the court: a program in Haro that carries the declaration as tables and checks a sentence against them. Every run of chapters 2 and 3 used it. The court that this command writes is the same file, exactly, to the last character, as the one that Haro keeps in its folder; from here on, this chapter runs the court that you just made.
+`ledger_court.haro` is the court: a program in Haro that carries the declaration as tables and checks a sentence against them. Every run of chapters 2 and 3 used it. The court that this command writes is identical to the one that Haro keeps in its folder `spike`; from here on, this chapter runs the court that you just made.
 
 `ledger.gbnf` is the grammar of the language: a description of its shape, in a form that another program can follow when it makes an AI model write text, so that a model asked to write a ledger writes text of the right shape. An AI model is a program that has learned from very large amounts of text, and then writes text of its own.
 
@@ -145,15 +145,15 @@ A treasurer who does not read Haro reads this.
 
 ## What I chose not to do
 
-I refused to write a court by hand. The court is made from the declaration, so a rule lives in one place: change the declaration, make the court again, and the court and the rule cannot disagree.
+I refused to write a court by hand. The court is made from the declaration, so a rule is written once: change the declaration, make the court again, and the court and the rule cannot disagree.
 
-I refused a declared language that can do anything. The eleventh of Haro's founding principles says that the languages declared with Haro are total: in them, nothing repeats without an end, no function asks itself for its own work, and nothing asks the computer's system to act, such as reading a file or sending a message. A sentence of such a language cannot run forever and cannot act outside itself; a computation that needs more is written in Haro itself, at the level where programs are written, and named in the declaration.
+I refused a declared language that can do anything. The eleventh of Haro's founding principles says that the languages declared with Haro are total: in them, nothing can repeat forever, and nothing asks the computer to act outside the language, such as reading a file or sending a message. A sentence of such a language cannot run forever and cannot act outside itself; a computation that needs more is written in Haro itself, at the level where programs are written, and named in the declaration.
 
 I refused a refusal without a name. Every refusal that a declaration writes has a code, and the court gives that code each time.
 
 ## The tests behind this chapter
 
-The language of ledgers is tested by Haro itself. Its file of cases, `v23/court_cases.json`, holds ten cases, each one a test of Haro's own, named by a letter and a number: among them the ledger of this chapter accepted, with two accounts and one limit (case L1); the declaration read by the meta-court, with its charter, its four articles, its four points and its voice (case L2); and the ledger with two limits refused, with the code `ONE_LIMIT` and the right it cites (case L6). Haro's guard, the program that tests Haro itself, runs every court of its languages on two versions of Haro's program, one made to run fast and one that checks its own work at every step, and the two must print the same thing.
+The language of ledgers is tested by Haro itself. Its file of cases, `v23/court_cases.json`, holds ten cases, each one a test of Haro's own, named by a letter and a number: among them the ledger of this chapter accepted, with two accounts and one limit (case L1); the declaration read by the meta-court, with its charter of four general rules, its four values that may change and its way of reading a ledger back (case L2); and the ledger with two limits refused, with the code `ONE_LIMIT` and the right it cites (case L6). Haro's guard, the program that tests Haro itself, runs every court of its languages on two versions of Haro's program, one made to run fast and one that checks its own work at every step, and the two must print the same thing.
 
 ## Where the usual way is better
 
@@ -167,7 +167,7 @@ And a team that already has its formats described in a schema has nothing to tra
 
 A declaration is judged by Haro's meta-court. Haro's forge makes from it the language's court and its grammar. The court accepts a sentence, refuses one with the name of the rule it breaks, and reads a sentence back in the words that the declaration gives. Every run of this chapter shows it.
 
-The ninth of Haro's founding principles lists more that a declaration should give, among them a program that writes a sentence back out, and a graph of what the sentences declare. Today the forge makes the court and the grammar, and the court reads a sentence back, as this chapter shows; a program that writes a sentence back out and a graph of what the sentences declare are designed.
+The ninth of Haro's founding principles lists more that a declaration should give, among them a printer, which writes a ledger out again as text after a change, and a graph of what the sentences declare. Today the forge makes the court and the grammar, and the court reads a ledger back in the bank's words, as this chapter shows; the printer and the graph are designed.
 
 ## Try it yourself
 
@@ -182,6 +182,6 @@ Read the refusal, and find, in the declaration, the lines that the court applied
 ```file ledger_v23.haro 19-23
 ```
 
-Then decide whether the bank should accept a third currency. The menu's own reason says that a third currency is a refinement of the menu, by a trusted actor, a proposal of the highest level of trust. The menu is not among the four values that may change, in chapter 2: what would you add to the declaration so that such a refinement can be checked by the gate, the check that every change must pass? Answer that question yourself.
+Then decide whether the bank should accept a third currency. The menu's own reason says that a third currency is a refinement of the menu, by a trusted actor, a proposal of the highest level of trust. The menu is not among the four values that may change in chapter 2, which are an account's ceiling, a limit's daily amount, its rule and its message: what would you add to the declaration so that such a refinement can be checked by the gate, the check that every change must pass? Answer that question yourself.
 
 The next chapter asks what the court cannot see: a change that respects every rule of the declaration, and still breaks the program.

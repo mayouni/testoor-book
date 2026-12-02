@@ -12,7 +12,7 @@ stage:
 status: draft
 ---
 
-This chapter is about a refinement: what it is, who proposes it, and the gate that checks it before it is kept. A refinement is a change to a program, written down with the value that it changes, the new value and who proposes it; a gate is the check, made by a program, that the change must pass before it is kept. I show all three on the ledger of a bank, written with Haro, Softanza's programming language. I show a refinement accepted, and its undo, which the gate writes in the same step.
+This chapter is about a refinement: what it is, who proposes it, and the gate that checks it before it is kept. A refinement is a change to a program, written down with the value that it changes, the new value and who proposes it; a gate is the check, made by a program, that the change must pass before it is kept. I show all three on the ledger of a bank, written with Haro, the programming language of Softanza, the platform that this book's programs are built with. I show a refinement accepted, and its undo, which the gate writes in the same step.
 
 ## What is usually done
 
@@ -39,16 +39,16 @@ A ledger is the book of accounts of a bank. Haro lets a person make small langua
 
 The first line, after `--`, is a note for people; "clean" means a ledger with no mistake. Each `DEFINE` declares one thing of the ledger. The account `main` is held by the treasury, in the currency `xof`, the West African CFA franc, and its ceiling is 5,000,000: its balance may not pass that amount. The account `petty` is the branch's cash box. And the limit `daily_cash` holds the account `main` to 1,000,000 a day. Each declaration ends with its `RATIONALE`, the reason it exists, in the bank's own words.
 
-## Values that may change, and who
+## Which values may change, and by whom
 
-The program marks its values through the description of its language: the language of ledgers is itself described in a file of Haro, `ledger_v23.haro`, whose name carries the version of the language, 0.23. That description says which values of a ledger may change, and who may change each one. Here are its lines 67 to 70; chapter 4 shows more of the file.
+Three files take part in this chapter: the ledger, `bank.ledger`; the description of the language of ledgers, which says what every ledger may hold; and the refinement, in a file whose name ends in `.rfn`. The principle's "program" is, here, the description: it marks which values of every ledger may change. The language of ledgers is described in a file of Haro, `ledger_v23.haro`, whose name carries the version of the language, 0.23. That description says which values of a ledger may change, and who may change each one. Here are its lines 67 to 70; chapter 4 shows more of the file.
 
 ```file ledger_v23.haro 67-70
 ```
 
 The first list, `POINTS`, names four values that are open to change: an account's ceiling, a limit's daily amount, a limit's rule, and the message that a limit gives when it is broken. Haro calls each of them a point, and gives each a kind: a knob is a number turned up or down, a policy is a rule, and a field is a piece of text.
 
-The second list, `FLOOR`, gives each point the lowest level of trust that may change it. Haro calls that lowest level the floor, as the floor is the lowest part of a room; it has nothing to do with the ceiling of an account, which is a highest amount. Haro knows four levels, from the lowest to the highest, and calls the level of a proposal its posture. A posture says where a proposal comes from, and not who its author is. Haro ranks the four and says what `llm` means; the other three rows below are this book's reading of their names. An AI model, in the first row, is the part of an AI agent that has learned from very large amounts of text and writes its answers:
+The second list, `FLOOR`, gives each point the lowest level of trust that may change it. Haro calls that lowest level the floor, as the floor is the lowest part of a room; it has nothing to do with the ceiling of an account, which is a highest amount. Haro knows four levels, from the lowest to the highest, and calls the level of a proposal its posture. A posture says where a proposal comes from, and not who its author is. Haro names the four, orders them, and says what `llm` means: llm stands for large language model, the kind of AI model that writes text. The meaning of the other three, in the table, is how this book reads their names. A proposal states its own posture, in a line of its own, and chapter 3 asks who should write that line. An AI model, in the first row, is the part of an AI agent that has learned from very large amounts of text and writes its answers:
 
 | Posture | Where the proposal comes from |
 |---|---|
@@ -59,7 +59,7 @@ The second list, `FLOOR`, gives each point the lowest level of trust that may ch
 
 So a ceiling may be changed by a proposal of the posture `external` or above. The daily amount and the rule may be changed only by a `trusted` proposal. And the words of the message may be proposed by an AI model: the last line of the declaration gives the reason.
 
-## A refinement, as a text
+## A refinement, written as a file
 
 Here is a refinement of the ceiling of the account `main`, written as Haro writes one, in a file whose name ends in `.rfn`, for refinement.
 
@@ -72,7 +72,7 @@ What the gate needs to judge the change is in these six lines: what changes, fro
 
 ## The gate checks it
 
-The program that checks a ledger is called its court; chapter 4 shows where it comes from. Give it the ledger and the refinement. As in the introduction, a command is printed after the sign `>`, and what the program prints is under it; the last line, `exit: 0`, is the number that the court gives when it ends, and 0 means that the court ran to its end, whether it accepted the refinement or refused it.
+The program that checks a ledger is called its court; chapter 4 shows where it comes from. Give it the ledger and the refinement. As in the introduction, a command is typed in a command window; the line under each run says when it was run, and with which commit of Haro's files, a commit being one saved state of a program's files; a command is printed after the sign `>`, and what the program prints is under it; the last line, `exit: 0`, is the number that the court gives when it ends, and 0 means that the court ran to its end, whether it accepted the refinement or refused it.
 
 ::: plate A refinement of a ceiling, accepted
 ```run
@@ -86,14 +86,14 @@ In words: the court accepts the refinement of the ceiling of `main`, from 5,000,
 The court says `admitted`, which is Haro's word for accepted. Then it names five stages, and each one is a check:
 
 1. **structural**: the ledger that you gave is written correctly in the language of ledgers, which Haro calls a correct sentence of the language;
-2. **constraint**: the point exists, its present value is the `FROM` of the refinement, and the `TO` has the right shape, here a number;
+2. **constraint**: the point exists, its present value is the `FROM` of the refinement, and the `TO` is of the right kind, here a number;
 3. **derivation**: the ledger, once refined, is still valid: the court checks the refined text as a ledger, each name used once and every account and limit with all of its required parts;
 4. **governance**: the refinement names its author and its reason;
 5. **trust**: the proposal's posture reaches the floor of the point.
 
 The refined ledger is written to a new file, `ledger/bank.ledger.refined`. The ledger that you gave is not changed.
 
-## The undo, written first
+## The undo, written in the same step
 
 In the same step, the court also wrote a second refinement: its inverse, the refinement that undoes it.
 
@@ -149,7 +149,7 @@ And a person who reads a change can judge a value that no rule foresaw. A floor 
 
 In Haro, a language declares the values that may change and the lowest trust that may change each one. A refinement of one of them is checked in five stages, written to a new file when it is accepted, and its inverse is written in the same step. Every run of this chapter shows it, on the language of ledgers.
 
-The tenth of Haro's founding principles, the rules that its design follows, carries the same gate further: every named thing of a Haro program is a point that may be refined, and one gate checks every change. That is designed: the design is written, and the gate works today on the points that a language made with Haro declares, as in this chapter. A gate that also asks the program's tests is the subject of Part X.
+The tenth of Haro's founding principles, the rules that its design follows, applies the same gate to more things: every named thing of a Haro program, such as a value, a function or a rule, is a point that may be refined, and one gate checks every change. That is designed: the design is written, and the gate works today on the points that a language made with Haro declares, as in this chapter. A gate that also asks the program's tests is the subject of Part X.
 
 ## Try it yourself
 

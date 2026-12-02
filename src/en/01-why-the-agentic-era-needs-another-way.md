@@ -28,13 +28,13 @@ AI agents now write a large part of these changes. An agent is asked, in ordinar
 
 **An AI agent can propose a thousand changes in an hour, and no person can read a thousand changes; a way of programming made for this era cannot depend on a person reading each one.**
 
-The number is a rough size: the one that the Softanza site, Softanza's pages on the web at `https://mayouni.github.io/stzsite/`, uses for this difficulty: "If an AI agent can produce a thousand changes an hour, the unit of work can no longer be 'the change'." A unit of work is what a team checks one at a time; the sentence means that a team can no longer check its changes one by one, by reading each of them. What matters is the difference between two speeds: the speed at which a program can check a change, and the speed at which a person can read one.
+The number is approximate: the one that the Softanza site, Softanza's pages on the web at `https://mayouni.github.io/stzsite/`, uses for this difficulty: "If an AI agent can produce a thousand changes an hour, the unit of work can no longer be 'the change'." A unit of work is what a team checks one at a time; the sentence means that a team can no longer check its changes one by one, by reading each of them. What matters is the difference between two speeds: the speed at which a program can check a change, and the speed at which a person can read one.
 
 ## A change, proposed by an agent
 
 Go back to the program of the introduction. Its test stopped on an empty list: `Largest()` asks for the first price of the list, and an empty list has none.
 
-Suppose that you ask an AI agent to make the test pass. Here is the change that it proposes. It moves the line that counts the prices to the top of `Largest()`, and adds three lines after it: when the list is empty, the function gives 0. In Haro, `=` after `if` asks whether two values are equal, where at the start of a line it gives a value a name.
+Suppose that you ask an AI agent to make the test's claims true. Here is the change that it proposes. It moves the line that counts the prices to the top of `Largest()`, and adds three lines after it: when the list is empty, the function gives 0. In Haro, `=` after `if` asks whether two values are equal, where at the start of a line it gives a value a name.
 
 ```save first-test/prices.haro
 # Two functions on a list of prices: their total, and the largest of them.
@@ -84,7 +84,7 @@ In words: the test runs to its end, and its four claims are true. Testoor gives 
 
 The first line now says `KEPT`: the test ran to its end and every claim was true. The four claims are counted as `kept`. The test ended as `finished`, where it had ended as `broke`. And the last number is 0.
 
-The run took less than a second: the page prints its time as `0.… s`, because the digits after the point change from one run to the next, and the book checks that the time begins with `0.`.
+The run took less than a second: the page prints its time as `0.… s`, because the digits after the point change from one run to the next, and the program that makes this book, which runs every command printed in it, checks that the time begins with `0.`.
 
 ## What the run cannot say
 
@@ -107,7 +107,7 @@ Put the two speeds side by side. A person who reviews a change of three lines wi
 
 A team in which every change waits for a person's reading has two choices when the changes come a thousand an hour. It can let the changes wait, and lose the speed of the agents. Or it can read faster, and read less carefully.
 
-Softanza's answer is another way of programming. The Softanza site says it in one sentence: "The bottleneck of the agentic age is review, and review becomes structure." A bottleneck is the slowest step, where the work waits; review is the reading of each change by a person. The sentence means that the reading becomes the step where everything waits, and that the check must become part of how the program is built. Every change waits for a check made by a program, which checks it against written rules and runs its tests, every time, in the same way. A person reads what that check refuses, and what only a person can judge. That is what is new. Chapter 2 says how that check is made.
+Softanza's answer is another way of programming. The Softanza site says it in one sentence: "The bottleneck of the agentic age is review, and review becomes structure." A bottleneck is the slowest step, where the work waits; review is the reading of each change by a person. Age here means the same as era. The sentence means that the reading becomes the step where everything waits, and that the check must be written into the way the program is made: as written rules for each value that may change, such as the floor of chapter 2, and as tests, which a program applies to every change. Every change waits for a check made by a program, which checks it against written rules and runs its tests, every time, in the same way. A person reads what that check refuses, and what only a person can judge. That is what is new. Chapter 2 says how that check is made.
 
 ## What I chose not to do
 
@@ -117,7 +117,7 @@ I refused to let an AI model judge a change. An AI model is the part of an AI ag
 
 ## The tests behind this chapter
 
-The test behind this chapter is the one you ran, and Testoor, which judged it, is tested as well. Testoor's program holds 185 tests of itself, among them a set of runs whose right verdicts a person decided once, stored and compared line by line each time Testoor changes; all 185 passed on 2 December 2026, at the commit 503237263 of Softanza's library. Chapter 33 says how those stored verdicts work.
+The test behind this chapter is the one you ran, and Testoor, which judged it, is tested as well. Testoor's program holds 185 tests of itself. Among them is a set of runs whose right verdicts a person decided once; they are stored, and compared line by line with each new run. All 185 passed on 2 December 2026, at the commit 503237263 of Softanza's library, a commit being one saved state of the library's files. Chapter 33 says how those stored verdicts work.
 
 ## Where the usual way is better
 
@@ -129,9 +129,9 @@ And a team whose tests claim little gains little from running them a thousand ti
 
 ## What is built, what is designed
 
-Testoor runs the tests of a folder and writes one record, as text for a person and as data for a program. The run of this chapter takes less than a second, and the page checks it.
+Testoor runs the tests of a folder and writes one record, as text for a person and as data for a program. The run of this chapter takes less than a second, which the program that makes this book checks.
 
-In Haro, every change to a program is to be made as a refinement, checked by one gate: that is the tenth of Haro's founding principles, the rules that its design follows. Chapters 2 and 3 show how far it is built: Haro checks refinements today on the values that a language made with Haro marks as open to change. Feeding that gate with Testoor's record is the next step, and Part X shows where it stands.
+In Haro, every change to a program is to be made as a refinement, checked by one gate: that is the tenth of Haro's founding principles, the rules that its design follows. Chapters 2 and 3 show how far it is built: today Haro checks refinements of one kind of value, the values that a small language made with Haro, such as the language of a bank's ledger, lists as open to change. Feeding that gate with Testoor's record is the next step, and Part X shows where it stands.
 
 ## Try it yourself
 

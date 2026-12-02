@@ -64,11 +64,11 @@ def main():
         (OUT / f"{path.stem}.md").write_text(head + md, encoding="utf-8", newline="\n")
         pages.append((path.stem, meta, md))
     st = structure()
-    nav = ['<nav><h2>Contents</h2><ol class="toc">']
+    nav = ['<nav><h2>Contents</h2><ul class="toc">']
     for stem, meta, _ in pages:
         n = meta["number"]
         nav.append(f'<li><a href="#{meta["id"]}">{"Introduction" if n == 0 else n}. {html.escape(meta["title"])}</a></li>')
-    nav.append("</ol></nav>")
+    nav.append("</ul></nav>")
     conv = markdown.Markdown(extensions=["tables", "fenced_code"])
     parts = []
     for stem, meta, md in pages:
@@ -100,7 +100,7 @@ h1{{font-size:34px;line-height:1.2;margin:8px 0 10px;text-wrap:balance}}h2{{font
 pre{{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px;overflow-x:auto;font:14px/1.45 Consolas,monospace}}
 code{{font-family:Consolas,monospace;font-size:.88em}}
 table{{border-collapse:collapse;width:100%;font-size:16px;margin:12px 0}}td,th{{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}}
-.toc a{{color:var(--accent);text-decoration:none}}p,li{{text-wrap:pretty}}
+.toc{{list-style:none;padding-left:0}}.toc li{{margin:4px 0}}.toc a{{color:var(--accent);text-decoration:none}}p,li{{text-wrap:pretty}}
 </style></head><body><main>
 <p class="banner">Draft · {title}: {subtitle}<br>Every command on these pages was run on {when}, in Haro's spike folder at commit {pin}: {kept} of {runs} answered as printed.</p>
 {nav}{body}</main></body></html>

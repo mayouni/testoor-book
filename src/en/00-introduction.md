@@ -4,11 +4,11 @@ part: 0
 number: 0
 title: Testing in the agentic era
 subject: testing
-says: "This book is about testing programs at a time when AI agents write much of them; its introduction explains the words, shows one test run from start to finish, says what Refinement-Oriented Programming, Haro and Testoor are, whom the book is for, and gives the map of its eleven parts."
+says: "This book is about testing programs at a time when AI agents write much of them; its introduction explains the words, shows one test run from start to finish, says what Refinement-Oriented Programming, Haro and Testoor are, whom the book is for, and gives the list of its eleven parts."
 status: draft
 ---
 
-Testing programs at a time when AI agents write much of them: that is what this book teaches. Four words of that sentence need explaining, and I begin with them.
+Testing programs at a time when AI agents write much of them: that is what this book teaches. Four terms of that sentence need explaining, and I begin with them.
 
 **A program** is a text, called code, that a computer follows. Following it is called running the program. Software is another word for programs.
 
@@ -18,7 +18,7 @@ Testing programs at a time when AI agents write much of them: that is what this 
 
 **Testing in the agentic era** has one difficulty that this book is about: no person can read every line that an agent writes. Something other than a person's reading must say whether a program still works. That something is its tests, and this book is about tests that a person and an AI agent can both trust.
 
-In this introduction I show one test, run from start to finish. I say what Refinement-Oriented Programming is, the way of programming that the book serves, and what Haro is, the programming language in which the book's examples are written. I say what Testoor is, and its seven principles. And I give the map of the eleven parts, so that you know where you are at every page.
+In this introduction I show one test, run from start to finish. I say what Refinement-Oriented Programming is, the way of programming that the book serves, and what Haro is, the programming language in which the book's examples are written. I say what Testoor is, and its seven principles. And I give the list of the eleven parts, so that you know where you are at every page.
 
 ## One test, to begin
 
@@ -27,9 +27,9 @@ Here is a small program, written in Haro. It holds two functions: a function is 
 ```file first-test/prices.haro
 ```
 
-Read `Total()` with me. `func Total(vPrices)` begins the function and names what it is given: `vPrices`, the list of prices. `nT = 0` gives the name `nT` to the number 0: the total so far. `nLen = Len(vPrices)` counts the prices. `for nI = 1 to nLen` repeats the line under it once for each price, the first, the second, and so on, and `nT = nT + vPrices[nI]` adds price number `nI` to the total. `return nT` gives the total back, and `end` closes each block. `Largest()` works in the same way: it starts from the first price, `vPrices[1]`, and keeps the larger one each time. A line that begins with `#` is a note for people, which the computer ignores.
+Read `Total()` with me. `func Total(vPrices)` begins the function and names what it is given: `vPrices`, the list of prices. `nT = 0` gives the name `nT` to the number 0: the total so far. `nLen = Len(vPrices)` counts the prices. `for nI = 1 to nLen` repeats the line under it once for each price, the first, the second, and so on, and `nT = nT + vPrices[nI]` adds price number `nI` to the total. `return nT` gives the total back, and `end` closes each block. `Largest()` works in the same way: it starts from the first price, `vPrices[1]`, and keeps the larger one each time. `if vPrices[nI] > nMax` asks whether a price is larger than the largest so far. A block is the lines between a line such as `for` or `if` and its `end`. The first letter of a name says what it holds: `v` for a list, `n` for a number, `t` for a text. A line that begins with `#` is a note for people, which the computer ignores.
 
-Here is its test. It is written in the way that the library of Softanza, the platform that this book's programs are built with, writes many of its tests, one of the three ways that chapter 10 shows: `Scenario` names a situation, `Given` says what is given, `When` says what is done, and `Then` says what must follow, with the result the program gave beside the result expected. These four are functions too, and they are in a file of their own, `narrated.haro`, beside the test. The test's first two lines, which begin with `load`, bring in the program and those four functions.
+Here is its test. It is written in one of the three ways in which the library of Softanza writes its tests, the ways that chapter 10 shows. Softanza is the platform, the software, that this book's programs are built with, and its library is its large collection of ready-made code. In this way of writing a test, `Scenario` names a situation, `Given` says what is given, `When` says what is done, and `Then` says what must follow, with the result the program gave beside the result expected. These four are functions too, and they are in a file of their own, `narrated.haro`, beside the test; Softanza calls a test of this kind narrated, because it reads as a short story. The test's first two lines, which begin with `load`, bring in the program and those four functions.
 
 ```file first-test/prices_narrated.haro
 ```
@@ -57,13 +57,15 @@ Read it line by line.
 
 The command first. `testoor` is the name of the program. `walk` asks it to run every test in a folder, here the folder `first-test`. `--prose` asks for the result as text for a person.
 
-The first line of the answer says how the run of the test ended: `BROKE`, which means that the test stopped before its end. It names the file, then counts: 2 stops, which is Testoor's word for the steps of a test, here its two scenarios, which hold the four claims between them; 3 claims `kept`, which is Testoor's word for a claim that was true; and 1 claim `unreached`, a claim that the run never reached.
+The first line of the answer says how the run of the test ended: `BROKE`, which means that the test stopped before its end. It names the file, then counts: 2 stops, which is Testoor's word for the steps of a test, and not a word for stopping, here its two scenarios, which hold the four claims between them; 3 claims `kept`, which is Testoor's word for a claim that was true; and 1 claim `unreached`, a claim that the run never reached.
+
+After the counts come the seed, a number that chapter 24 explains, and the time of the run, in seconds: the page prints both as `…`, because they change from one run to the next, and a line that is only `…` stands for lines left out. Under the run, the page says when it was run, and with which commit of Haro's files: a commit is one saved state of a program's files, named by a code of letters and digits, such as 854f02b.
 
 The next two lines say which. In the scenario "No price at all", the claim "its largest is 0" was not reached. The program stopped while it computed that claim's result: an empty list has no first price, and `Largest()` asks for the first price of the list.
 
 The line `owned 1 tours, run 1` gives two numbers: how many tests the folder holds, and how many ran. Tour is Testoor's word for a test as it runs it; the section on Testoor, below, says more. The lines under it count the claims by their verdict, Testoor's judgement on each one, and the tests by the way each one ended. Chapter 13 says what each of these words means.
 
-The last line, `exit 1`, is a number that Testoor gives at the end of every run. It is 0 when no result was different from the one expected and every test ran to its end. Here it is 1.
+The last line, `exit 1`, is a number that Testoor gives at the end of every run, to whatever started it, so that another program can read the result in one number. It is 0 when no result was different from the one expected and every test ran to its end. Here it is 1.
 
 In my experience, many testing tools, such as pytest for programs written in Python, would report this run as one test that failed. Testoor says more, and says it exactly: three claims were true, one was never reached, and here is which one. That difference is the subject of Part III.
 
@@ -84,13 +86,13 @@ The book serves a way of programming, which is also called a paradigm. It is Sof
 
 **Softanza** is a platform: software that other programs are built with. It holds a programming language, a large library of ready-made code, and the tools around them. A programming language is the words and rules in which a program is written.
 
-**Refinement-Oriented Programming** answers the difficulty of the agentic era. Every change to a program is made as a refinement: a change written down with the value that it changes, the new value, and who proposes it, a person or an AI agent. And a refinement is kept only if it passes a gate: a check that a program makes before the change is kept. The gate can also undo the change later. Part I says why the agentic era needs this, and how a gate works.
+**Refinement-Oriented Programming** answers the difficulty of the agentic era. Every change to a program is made as a refinement: a change written down with the value that it changes, such as the highest amount that a bank account may hold, the new value, and who proposes it, a person or an AI agent. And a refinement is kept only if it passes a gate: a check that a program makes before the change is kept. The gate can also undo the change later. Part I says why the agentic era needs this, and how a gate works.
 
 A gate needs evidence that the program still works after the change. That evidence comes from tests, and this book is about those tests.
 
 ## Haro
 
-**Haro** is Softanza's programming language: Softanza's programs run on it, and are being written in it, file by file. Haro's design makes every change a refinement: a short text that Haro checks before the change is kept. Today Haro checks the refinements of the values that a language made with Haro marks as open to change, as chapters 2 and 3 show.
+**Haro** is Softanza's programming language: Softanza's programs run on it, and are being written in it, file by file. Haro's design makes every change a refinement: a short text that Haro checks before the change is kept. Today Haro does this for one kind of value: the values that a small language made with Haro, such as a language for a bank's accounts, lists as open to change. Chapters 2 and 3 show it.
 
 Haro does one more thing. It lets a person make a new language for one subject, such as the accounts of a bank, and it checks every text written in that new language. For that reason Haro is called a language of languages. Chapters 3 and 4 show both.
 
@@ -110,7 +112,7 @@ It was born from Softanza's need to test its own large library, and it serves th
 | Test the tests. | VII |
 | Keep a person's verdict. | VIII |
 
-Two more words of the book come from Testoor. A **tour** is a test as Testoor reads it and runs it: a list of steps through the program, with a claim at each step. And a **graph** is a drawing of dots joined by lines: Testoor sees a program as a graph, each function a dot, and each line a function asking another to do part of its work.
+Two more words of the book come from Testoor. A **tour** is a test as Testoor reads it and runs it: a list of steps through the program, with claims at its steps. And a **graph** is a drawing of dots joined by lines: Testoor sees a program as a graph, each function a dot, and each line a function asking another to do part of its work.
 
 **What Testoor does for any program, and what it does with Haro.** For a program written in any language, Testoor runs its tests, judges their claims, and writes the record that you read above. For a program written in Haro it does all that this book shows, because Haro gives it what Haro learns by reading the program: which function asks which other one for its work, and which functions read the time or choose at random. So the examples of this book are written in Haro, except in Part XI, which tests a program written in another language.
 
