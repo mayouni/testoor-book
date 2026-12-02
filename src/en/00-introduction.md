@@ -8,6 +8,8 @@ says: "This book is about testing programs at a time when AI agents write much o
 status: draft
 ---
 
+Testoor is named after Testour, an Andalusian village in the region of Béja, in the north of Tunisia; the picture on the cover of this book is Testour. The clock of its Great Mosque turns the other way round, against the usual direction of a clock's hands, and it tells the right time. A test, in this book, works a little like that clock: when a run goes wrong, Testoor can run it again in exactly the same way, provided the test writes down what can change from one run to the next, and say what happened, as Part V shows.
+
 Testing programs at a time when AI agents write much of them: that is what this book teaches. Four terms of that sentence need explaining, and I begin with them.
 
 **A program** is a text, called code, that a computer follows. Following it is called running the program. Software is another word for programs.
@@ -71,10 +73,10 @@ In my experience, many testing tools, such as pytest for programs written in Pyt
 
 ## The same record, for programs
 
-Run the same command without `--prose`, and Testoor gives the same result as data, for another program or for an AI agent to read. It is one long line, written in JSON: a way of writing data as text that programs read easily. Its beginning:
+Run the same command with `--json` in place of `--prose`, and Testoor gives the same result as data, for another program or for an AI agent to read. It is one long line, written in JSON: a way of writing data as text that programs read easily. Its beginning:
 
 ```run
-> testoor walk first-test
+> testoor walk first-test --json
 {"testoor":"logbook","kind":"run","by":"testoor","root":"first-test",…
 ```
 

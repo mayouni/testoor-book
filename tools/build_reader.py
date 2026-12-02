@@ -34,8 +34,15 @@ def filled(stem, body, record):
         at = b["end"]
         if b["kind"] == "run":
             verdict = "answered as printed" if r["verdict"] == "kept" else "DID NOT answer as printed"
+            cmd = b["command"] or ""
+            if r["verdict"] != "kept":
+                said = verdict
+            elif " > " in cmd and not b["expected"]:
+                said = "nothing on the screen; what it printed went to the file named after the sign `>`"
+            else:
+                said = "printed as shown"
             out.append("```text\n" + b["text"] + "\n```\n\n*Run on " + run_day + ", with Haro's files at commit " + record["run"]["pin"][:7]
-                       + ": " + ("printed as shown" if r["verdict"] == "kept" else verdict) + ".*")
+                       + ": " + said + ".*")
         elif b["kind"] == "save":
             out.append(f"*Save this as* `{b['path']}`*:*\n\n```text\n" + b["text"] + "\n```")
         elif b["kind"] == "file":
@@ -43,8 +50,14 @@ def filled(stem, body, record):
             if not got:
                 raise SystemExit(f"{stem}: {b['path']} is not in the chapter's working copy")
             first, last, lines = got
-            label = f"`{b['path']}`" + (f", lines {first} to {last}" if b["first"] else "")
-            out.append(f"*{label}:*\n\n```text\n" + "\n".join(lines) + "\n```")
+            if b["first"] and first == last:
+                label = f"`{b['path']}`, line {first}"
+            else:
+                label = f"`{b['path']}`" + (f", lines {first} to {last}" if b["first"] else "")
+            # each line with its number, as an editor shows it, since the pages speak of lines by number
+            width = len(str(last))
+            numbered = [f"{str(first + k).rjust(width)}  {ln}" for k, ln in enumerate(lines)]
+            out.append(f"*{label}:*\n\n```text\n" + "\n".join(numbered) + "\n```")
     out.append(body[at:])
     text = "".join(out)
     # a plate: ::: plate TITLE ... ::: becomes a titled block with its words

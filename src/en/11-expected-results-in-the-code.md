@@ -7,18 +7,18 @@ subject: an expected result written in the code
 says: "The result that a line of code must give can be written under that line, as a note that the computer ignores, and Testoor judges each such note as a claim."
 stage:
   built: "Testoor reads, in a Haro test, an expected result written under a line of code, or beside it, after the sign #-->, and judges it in order against what the test printed; every run of this chapter"
-  designed: "the same reading for a file that mixes expected results with a scenario, each claim kept in its own step"
-  next: "chapter 12: a library's own tests, run on a version made from it"
+  designed: "the record of every promise read by the gate of Part X"
+  next: "each promise placed in the step where it is written, in a file that mixes promises with a scenario"
 status: draft
 ---
 
-This chapter is about the shortest way of writing a test: a line of code that prints a result, and under it, as a note, the result it must print. Softanza's library holds thousands of such notes, written beside its examples. I show how to write them in Haro, Softanza's programming language, and how Testoor, the testing framework of this book, judges each of them as a claim: a statement of the result that a program must give.
+This chapter is about a short way of writing a test: a line of code that prints a result, and under it, as a note, the result it must print. Softanza's library, the large collection of ready-made code that Softanza's programs are built with, holds more than twenty thousand such notes, written under the examples of its tests; nine hundred of them are in tests written in Haro (commit 0c169ad59). I show how to write them in Haro, Softanza's programming language, and how Testoor, the testing framework of this book, judges each of them as a claim: a statement of the result that a program must give.
 
 ## What is usually done
 
-Many programmers write, in the documentation of a function, an example of its use and the result it gives. In Python, a tool called doctest runs the examples written in that documentation and compares what they print with what the documentation says.
+Many programmers write, in the documentation of a function, the text that explains how to use it, an example of its use and the result it gives. In Python, a tool called doctest runs the examples written in that documentation and compares what they print with what the documentation says.
 
-In most projects, though, the result written beside an example is not checked by any program. It is a note for the reader, and it stays true for as long as nobody changes the code. When the code changes, the note can become false, and nothing says so.
+In most teams of programmers, though, the result written beside an example is not checked by any program. It is a note for the reader, and it stays true for as long as nobody changes the code. When the code changes, the note can become false, and nothing says so.
 
 ## The principle of this chapter
 
@@ -52,7 +52,7 @@ KEPT        promised/prices_narrated.haro  1 stops: 3 kept  (… s)
 exit 0
 ```
 
-`KEPT`, with `3 kept`: the three promises were kept, which is Testoor's word for a claim that was true. The test has no scenario, so Testoor put its three promises in one step of its own, which it calls `(the file)`.
+`KEPT`, with `3 kept`: the test ran to its end, and its three promises were kept, which is Testoor's word for a claim that was true. Testoor puts the promises of a file in one step of its own, which it calls `(the file)`: `1 stops` counts that step, stop being the record's word for a step. The last line, `exit 0`, is the number Testoor gives at the end: 0 when no claim had a different result and every test ran to its end.
 
 ## A promise that is not kept
 
@@ -78,30 +78,30 @@ DIVERGED    promised/prices_narrated.haro  1 stops: 2 kept, 1 diverged  seed …
 …
 exit 1
 ```
-In words: two promises were kept, and one was not. Testoor names it by its code, `Total([4, 10, 6])`, and gives the number 1.
+In words: two promises were kept, and one was not. Testoor names it by its code, `Total([4, 10, 6])`, and ends with the number 1, its exit.
 :::
 
-`DIVERGED`: the test ran to its end, and one of its claims had a result different from the one expected. A promise has no title of its own, so Testoor names it by the code it is about: `Total([4, 10, 6])`. The program printed 20, and the note said 21.
+`DIVERGED`: the test ran to its end, and one of its claims had a result different from the one expected. The seed after the counts is a starting number for random choices, which chapter 24 explains. A promise has no title of its own, so Testoor names it by the code it is about: `Total([4, 10, 6])`. The program printed 20, and the note said 21.
 
 ## How a note is compared
 
-Testoor compares each promise with the lines that the test printed, in order: the first promise with the first lines, the next one after the line where the first was found. Three rules decide whether a promise is kept.
+Testoor looks for the first promise in the lines that the test printed, from the top; then for the next promise, in the lines after the one where it found the first; and so on, in order. Three of the rules that decide whether a promise is kept matter here.
 
 1. A short promise, of fewer than five characters, such as `20`, must equal a whole printed line. Without this rule, `6` would be found inside a line that prints `[ 6, 28 ]`, and a wrong result would pass.
 2. A promise of five characters or more may be found inside a longer line, since a line often prints a label beside its value.
 3. A promise that begins with `ERROR:` says that the line above it must stop the program, and what is searched for is the error's message.
 
-These rules were learned from a program that compared promises before Testoor, by watching it accuse the library of mistakes it had not made; they are written at the top of the file of Testoor that applies them.
+These rules come from an older program of the library that compared promises before Testoor: each one was added when that program reported a mistake that was not there. They are written at the top of the file of Testoor that applies them.
 
 ## What I chose not to do
 
 I refused to let a note become false without anyone knowing. An expected result written in the code is a claim, and Testoor judges it at every run, as it judges a claim written with `Then`.
 
-I refused to ask the library to rewrite its notes as tests of another kind. The notes are read where they are, as they are.
+I refused to ask the library to rewrite its notes as tests of another kind. A note in a Haro test is read where it is, as it is.
 
 ## The tests behind this chapter
 
-The runs of this chapter are made each time the book is made. Testoor's reading of a promise in a Haro test is held by a test of its core, "an expected result written in the code is a claim: `#-->` under its code, or beside it"; its comparison of a promise with what a test printed is held by its stored verdicts, among them three cases on promises written in different spellings, on a promise that lies, and on a promise of an error. All 186 tests of the core passed on 2 December 2026, at commit 0c169ad59 of Softanza's library.
+Testoor's reading of a promise in a Haro test is held by a test of its core, "an expected result written in the code is a claim: `#-->` under its code, or beside it"; its comparison of a promise with what a test printed is held by its stored verdicts, the records of runs whose right verdicts a person decided once, which each new build of Testoor must write again byte for byte: among them three cases, on promises written in different forms, on a promise with a wrong expected result, and on a promise of an error. All 186 tests of the core passed on 2 December 2026, at commit 0c169ad59 of Softanza's library.
 
 ## Where the usual way is better
 
@@ -109,17 +109,17 @@ A test written with `Then` gives each claim a sentence: "their total is 20". A p
 
 A promise is compared with printed text, so a result that prints in two ways, such as a number with or without its decimals, needs care in how the note is written. A claim written with `Then` compares two values directly.
 
-And when the program stops with an error part of the way through, Testoor counts a promise that it did not find as not reached, even one above the error, as the program that came before it did. A test written with `Then` places the stop exactly.
+And when the program stops with an error part of the way through, Testoor counts a promise that it did not find as not reached, even one above the error: the error may have cut what the program printed, so Testoor does not call the promise different. The older program of the library did the same. A test written with `Then` shows exactly where the program stopped.
 
 ## What is built, what is designed
 
 Testoor reads, in a Haro test, an expected result written under a line of code, or beside it, after the sign `#-->`, and judges it in order against what the test printed. The runs of this chapter show it.
 
-A file that mixes promises with a scenario, each claim kept in the step where it is written, is designed; today the promises of a file are one step, `(the file)`.
+Today the promises of a file are one step, `(the file)`. Placing each promise in the step where it is written, in a file that mixes promises with a scenario, is the next step.
 
 ## Try it yourself
 
-Add a promise on the largest of an empty list to `promised/prices_narrated.haro`: the program stops there, with an error. Write the promise that the line must stop the program, with `#--> ERROR:` and a word of the error's message, and run the folder.
+Add a promise on the largest of an empty list to `promised/prices_narrated.haro`: the program stops there, with an error. Write the promise that the line must stop the program, with `#--> ERROR:` and words of the error's message, which contains `Index out of range`, and run the folder.
 
 Read what Testoor says of the test, and of each promise. Then decide whether a test that expects an error should count as a test that ran to its end. Answer that question yourself, and compare your answer with chapter 13's five verdicts.
 

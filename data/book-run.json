@@ -1,7 +1,7 @@
 {
   "run": {
     "date": "2 December 2026",
-    "stamp": "2026-12-02 12:54 UTC+01:00",
+    "stamp": "2026-12-02 13:08 UTC+01:00",
     "pin": "854f02b25790fce771cbc65bf1da2a80b91c16c3",
     "programs": {
       "haro": "7705d92f04d8a149",
@@ -32,9 +32,9 @@
           "exit": 1
         },
         {
-          "hash": "0a3dacd77f59",
+          "hash": "367a4def2098",
           "kind": "run",
-          "what": "testoor walk first-test",
+          "what": "testoor walk first-test --json",
           "verdict": "kept",
           "exit": 1
         }
@@ -42,7 +42,7 @@
       "runs": 2,
       "kept": 2,
       "ran": "2 December 2026",
-      "stamp": "2026-12-02 12:54 UTC+01:00"
+      "stamp": "2026-12-02 13:08 UTC+01:00"
     },
     "en/01-why-the-agentic-era-needs-another-way": {
       "blocks": [
@@ -326,20 +326,20 @@
           "verdict": "kept"
         },
         {
-          "hash": "989fc0fe871c",
+          "hash": "28314bac085e",
           "kind": "run",
-          "what": "testoor walk first-test",
+          "what": "testoor walk first-test --json",
           "verdict": "kept",
           "exit": 1
         },
         {
-          "hash": "18be9dfc2575",
+          "hash": "8f8207d972e2",
           "kind": "save",
-          "what": "tour/two_claims_narrated.haro",
+          "what": "tour/claims_narrated.haro",
           "verdict": "kept"
         },
         {
-          "hash": "0b7fcedc0fee",
+          "hash": "22e66e6dec3a",
           "kind": "run",
           "what": "testoor walk tour --prose",
           "verdict": "kept",
@@ -349,10 +349,17 @@
       "runs": 2,
       "kept": 2,
       "ran": "2 December 2026",
-      "stamp": "2026-12-02 12:54 UTC+01:00"
+      "stamp": "2026-12-02 13:08 UTC+01:00"
     },
     "en/09-your-first-test": {
       "blocks": [
+        {
+          "hash": "62a54c033089",
+          "kind": "run",
+          "what": "testoor version",
+          "verdict": "kept",
+          "exit": 0
+        },
         {
           "hash": "a56fca0c4781",
           "kind": "file",
@@ -386,10 +393,10 @@
           "exit": 1
         }
       ],
-      "runs": 2,
-      "kept": 2,
+      "runs": 3,
+      "kept": 3,
       "ran": "2 December 2026",
-      "stamp": "2026-12-02 12:54 UTC+01:00"
+      "stamp": "2026-12-02 13:08 UTC+01:00"
     },
     "en/10-three-ways-of-writing-a-test": {
       "blocks": [

@@ -6,51 +6,83 @@ title: Your first test, from start to finish
 subject: a first test
 says: "You copy Haro and the Testoor program to your computer, learn the few words of Haro that a test needs, and write a test of four lines for a small program, in the way that Softanza's library writes many of its tests: what is given, what is done, and what must follow; Testoor runs it as a tour, and you read, line by line, what it says of each claim."
 stage:
-  built: "Haro, one download for Windows or Linux; Testoor, one program built from the code of Softanza's library; a test of four lines, run and read; every run of this chapter"
-  designed: "one download of Testoor, with its SHA-256, on the Testoor site's page for starting"
+  built: "Haro, one download for Windows or Linux; Testoor, one program built from the code of Softanza's library with Zig; a test of four lines, run and read, kept and then made different; every run of this chapter"
+  designed: "one download of Testoor, with its SHA-256, on the page of the Testoor site where a reader starts (the design of the book and its site, section 4.4)"
   next: "Part III: what each verdict of the record means, and what to do for each"
 status: draft
 ---
 
-This chapter is the one in which you write a test yourself. I take you from an empty computer to a test that Testoor runs: getting Haro, Softanza's programming language; getting Testoor, the testing framework of this book; getting the folder where this book's examples run; the few words of Haro that a test needs; a test of four lines; and the reading of what Testoor says of it, first when its claim is true, then when it is not.
+This chapter is the one in which you write a test yourself. A test is a small program that runs another program and checks its results; each result that it expects is a claim; and Testoor, the testing framework of this book, runs tests and judges their claims. I take you from a computer that has none of the programs of this book to a test that Testoor runs: getting Haro, Softanza's programming language, and Testoor; the folder where this book's examples run; the words of Haro that a test needs; a test of four lines; and the reading of what Testoor says of it, first when its claim is true, then when it is not.
 
 ## What is usually done
 
-A programmer who starts with a testing tool installs it with the tool that installs the libraries of the language: pip for Python, for example, installs pytest. A test is then written in the way the tool expects, in a file whose name the tool recognises, and the tool is started on the folder that holds it.
+A programmer who starts with a testing tool installs it with the tool that installs the libraries of the language, a library being a collection of ready-made code: for programs written in Python, a programming language, the tool pip installs the testing tool pytest. A test is then written in the way the tool expects, in a file whose name the tool recognises, and the tool is started on the folder that holds it.
 
-The first test that the tool's guide shows is usually one line that checks one result. The guide shows what the tool prints when the test passes, and less often what it prints when the test fails.
+The first test that a tool's guide shows is usually one line that checks one result. The guide shows what the tool prints when the test passes, and less often what it prints when the test fails.
 
 ## The principle of this chapter
 
 **You copy Haro and the Testoor program to your computer, learn the few words of Haro that a test needs, and write a test of four lines for a small program, in the way that Softanza's library writes many of its tests: what is given, what is done, and what must follow; Testoor runs it as a tour, and you read, line by line, what it says of each claim.**
 
-## Three things on your computer
+A tour is Testoor's word for a test as Testoor reads it and runs it.
 
-**Haro.** Haro is one program, `haro`, one download for Windows or Linux from its page of releases, `https://github.com/mayouni/haro/releases`. Each download comes with its SHA-256: a long number computed from the bytes of the file, which you compute again on your computer to know that the file you received is the file that was published.
+## Six steps before your first test
 
-**Haro's folder of examples.** The commands of this book are run in the folder `spike` of Haro's repository, the place where Haro's files are kept with their history: `https://github.com/mayouni/haro`. Copy the repository to your computer with the program Git, or download it as one file from that page, and open a command window in its folder `spike`. A command window is the window in which a program is started by typing its name: Command Prompt or PowerShell on Windows, Terminal on Linux.
+Each step gives the command to type in a command window: the window in which a program is started by typing its name, called PowerShell on Windows and Terminal on Linux. The sign `>` is not typed.
 
-**Testoor.** Testoor is one program, `testoor`, built from the code of Softanza's library, `https://github.com/mayouni/stzlib`. To build it, you need Zig, the programming language in which Softanza's engine is written, in its version 0.15.2: in the library's folder `libraries/stzlib/engine`, the command `zig build testoor-exe` makes the program `testoor` in the folder `zig-out/bin`. Put the folders of `haro` and of `testoor` on your path, the list of folders in which your command window looks for a program, so that typing their names starts them.
+**1. Get Haro.** From Haro's page of releases, `https://github.com/mayouni/haro/releases`, download the archive for your system and unpack it in a folder of your choice. Each archive is published with its SHA-256: a long number computed from the bytes of the file. Compute it on your computer and compare it with the published one, to know that the file you received is the file that was published:
 
-## The few words of Haro that a test needs
+```text
+> Get-FileHash <the archive>          (Windows)
+> sha256sum <the archive>             (Linux)
+```
 
-A test written in the way of this chapter uses six things of Haro, and only six.
+**2. Get Haro's folder of examples.** The commands of this book are run in the folder `spike` of Haro's repository, the place where Haro's files are kept with their history. Copy the repository with the program Git, or download it as one file from its page and unpack it:
+
+```text
+> git clone https://github.com/mayouni/haro
+```
+
+**3. Get Zig.** Testoor is built with Zig, the programming language in which Softanza's engine, the fast part of its programs, is written. From `https://ziglang.org/download/`, download Zig in its version 0.15.2, and unpack it.
+
+**4. Get Softanza's library, and build Testoor.** Copy the library's repository, take the version of it that this book was run with, the commit 0c169ad59 (a commit being one saved state of a repository, named by a code of letters and digits), and build Testoor in its folder `libraries/stzlib/engine`:
+
+```text
+> git clone https://github.com/mayouni/stzlib
+> git -C stzlib checkout 0c169ad59
+> zig build testoor-exe
+```
+
+The last command, typed in the folder `stzlib/libraries/stzlib/engine`, makes the program `testoor` in its folder `zig-out/bin`.
+
+**5. Put the two programs on your path.** The path is the list of folders in which your command window looks for a program. On Windows, add the folders of `haro` and of `testoor` in the window "Edit the system environment variables"; on Linux, add them to the line `PATH=` of your shell's start file. Then open a new command window in Haro's folder `spike`, and check that it finds Testoor:
+
+```run
+> testoor version
+testoor 3.5 (protocol 2; the Zig core)
+```
+
+**6. Make the folder of the first example.** In the folder `spike`, make a folder `first-test`, and save in it three files that this book prints whole: `prices.haro` and `prices_narrated.haro`, in the introduction, and `narrated.haro`, below.
+
+## Haro's words for a test
+
+A test written in the way of this chapter uses six things of Haro.
 
 | What you write | What it means |
 |---|---|
 | `load "prices.haro"` | bring in another file of Haro, here the program to test |
-| `Total([5, 10])` | call the function `Total()`, giving it a list |
+| `Total([5, 10])` | call the function `Total()`, giving it a value: ask it to compute its result for that value |
 | `[5, 10]` | a list of two values, 5 and 10 |
 | `"their total is 15"` | a text, written between quotation marks |
 | `15` | a number |
-| `Scenario(...)`, `Then(...)` | two of the four functions of the introduction, which write the test |
+| `Scenario(...)`, `Then(...)` | two of the four functions that write a test |
 
-`Scenario` opens a step of the test and gives it a title. `Then` makes a claim: its text, then the result that the program gave, then the result expected. The four functions are in a file of their own, `narrated.haro`, in the folder `first-test` of this book's examples. Here it is, whole: it is short, and you may write it yourself.
+`Scenario` opens a step of the test and gives it a title. `Then` makes a claim: its text, then the result that the program gave, then the result expected. The four functions, `Scenario`, `Given`, `When` and `Then`, are in the file `narrated.haro` of the folder `first-test`. They follow the library's own, shortened: the library's `Then` also prints the two values when they differ, and keeps counts. Here is this book's file, whole.
 
 ```file first-test/narrated.haro
 ```
 
-Read `Then()`: if the result the program gave equals the result expected, it prints the claim's text followed by `[PASS]`; otherwise, by `[FAIL]`. Testoor reads those lines when the test runs.
+It uses more of Haro than a test does, and you may copy it without reading every line: `func` begins a function and `end` closes it, `print` prints a line, and `if`, `else` and `end` choose between two lines. Read only `Then()`: when the result that the program gave equals the result expected, it prints the claim's text followed by `[PASS]`, and otherwise by `[FAIL]`. Testoor reads the claims in the test before the run, and reads those printed lines during the run to judge each claim.
 
 ## A test of four lines
 
@@ -67,6 +99,8 @@ Four lines. The first two bring in the program of the introduction and the four 
 
 ## Testoor runs it
 
+What will Testoor say of a test whose one claim is true? Run it.
+
 ::: plate Your first test, run by Testoor
 ```run
 > testoor walk my-test --prose
@@ -77,10 +111,16 @@ owned 1 tours, run 1 (two figures, never summed)
 …
 exit 0
 ```
-In words: Testoor runs the one test of the folder; its one claim is true, and Testoor gives the number 0.
+In words: Testoor runs the one test of the folder; its one claim is true, and Testoor ends with the number 0.
 :::
 
-Read it line by line. `KEPT` says that the test ran to its end and that every claim was true. `1 stops`: one step, the scenario "Two prices". `1 kept`: one claim, true. The next line gives two numbers, how many tests the folder holds and how many ran: one and one. Then the claims, counted by verdict, and the tests, counted by the way each ended: this one `finished`. The last line, `exit 0`, says that no claim had a different result and that every test ran to its end.
+Read it line by line. `walk` asks Testoor to run every test of a folder, here `my-test`, and `--prose` asks for the result as text for a person.
+
+`KEPT` says that the test ran to its end and that every claim was true. `1 stops`: one step, the scenario "Two prices", stop being the record's word for a step. `1 kept`: one claim, true. The time of the run, in seconds, is printed as `…` because it changes from one run to the next.
+
+The next line gives two numbers: how many tests the folder holds, and how many ran; tour is the record's word for a test. Testoor gives them side by side and never adds them together, because a test that the folder holds and that did not run is not a test that ran.
+
+Then the claims, counted by verdict: `kept`, true; `diverged`, a result different from the one expected; `unreached`, not reached by the run; `unjudged`, not judged. And the tests, counted by the way each one ended: `finished`, run to its end; `finished-timed`, run to its end and closed by a line that gives the test's own time, as some of the library's tests close; `not-started`; `broke`, stopped by an error; `hung`, stopped because it ran too long; `unreadable`, a file that Testoor could not read. A line printed as `…` stands for lines left out. The last line, `exit 0`, is the number that Testoor gives at the end: 0 when no claim had a different result and every test ran to its end.
 
 ## When the claim is wrong
 
@@ -102,10 +142,10 @@ DIVERGED    my-test/my_narrated.haro  1 stops: 0 kept, 1 diverged  seed …  (�
 …
 exit 1
 ```
-In words: the test ran to its end, and its one claim had a result different from the one expected. Testoor names the step and the claim, and gives the number 1.
+In words: the test ran to its end, and its one claim had a result different from the one expected. Testoor names the step and the claim, and ends with the number 1.
 :::
 
-`DIVERGED` is Testoor's word for a test that ran to its end with a claim whose result was different from the one expected. The two lines under it name the step, "Two prices", and the claim, "their total is 15". The seed, after the counts, is a number that chapter 24 explains; this test makes no random choice.
+`DIVERGED` is Testoor's word for a test that ran to its end with a claim whose result was different from the one expected. The two lines under it name the step, "Two prices", and the claim, "their total is 15". The seed, after the counts, is a starting number for random choices, which chapter 24 explains; this test makes none.
 
 Notice what happened. The program is right: 5 and 10 make 15. The test is wrong: it expects 16, and its own text says 15. Testoor does not know which of the two is wrong. It says that they disagree, and names the claim. You decide which one to correct: that is the subject of chapter 14.
 
@@ -113,19 +153,19 @@ Save the test with 15 again before you go on.
 
 ## What I chose not to do
 
-I refused to give Testoor a way of writing tests of its own. The four functions of this chapter are the library's, and Testoor reads the lines that they print.
+I refused to give Testoor a way of writing tests of its own. The four functions of this chapter follow the library's own, and Testoor reads the lines that they print.
 
-I refused to start with a test that passes only. The first test of a reader should also be seen failing, with its claim named, so that the reader knows, from the first day, what a different result looks like.
+I refused to start with a test that is only seen passing. A first test should also be seen with a claim that differs, named, so that its reader knows from the first day what a different result looks like.
 
 ## The tests behind this chapter
 
-The two runs of this chapter, the test kept and the test with its claim different, are made each time the book is made. Testoor's own judgement of a narrated test, `[PASS]` and `[FAIL]` lines read under their step, is held by the tests of its core and by its stored verdicts, compared line by line each time the core is tested.
+Testoor's judgement of a test written with `Scenario` and `Then`, the `[PASS]` and `[FAIL]` lines read under their step, is held by the tests of its core, the main part of its program, and by its stored verdicts: the records of runs whose right verdicts a person decided once, which each new build of Testoor must write again, byte for byte. On 2 December 2026, at commit 0c169ad59 of Softanza's library, all 186 tests of the core passed.
 
 ## Where the usual way is better
 
-Installing pytest is one command, with a tool that Python programmers already have. Testoor, today, is built from the library's code, with a compiler to install first: that asks more of a reader on the first day.
+Installing pytest is one command, with a tool that Python programmers already have. Testoor, today, is built from the library's code, with a compiler, the program that turns code into a program, installed first: that asks more of a reader on the first day.
 
-And a tool used by many teams has a guide written for beginners, answers to the common questions, and people to ask. A reader of this book has this book.
+And a tool used by many teams has a guide written for beginners, answers to the common questions, and people to ask.
 
 ## What is built, what is designed
 
@@ -137,6 +177,6 @@ One download of Testoor, with its SHA-256, on the page of the Testoor site where
 
 Add a second step to your test: a scenario titled "One price", with a claim that the largest of a list of one price, 7, is 7. Run the folder, and read the counts.
 
-Then write a claim that you are not sure of: the total of a list of three prices, two of them negative. Decide what the total should be before you run it, then run it. If Testoor says that the result is different, decide which is wrong: your claim, or the program. Answer that question yourself before you read chapter 14.
+Then write a claim that you are not sure of: the total of a list of three prices, two of them negative. Decide what the total should be before you run it, then run it. If Testoor says that the result is different, decide which is wrong, your claim or the program; this book leaves that question open until chapter 14, so answer it yourself first.
 
 The next chapter shows that the library writes its tests in more than one way, and that Testoor reads each of them as it is.
