@@ -1,13 +1,13 @@
 {
   "run": {
     "date": "2 December 2026",
-    "stamp": "2026-12-02 11:19 UTC+01:00",
+    "stamp": "2026-12-02 11:21 UTC+01:00",
     "pin": "854f02b25790fce771cbc65bf1da2a80b91c16c3",
     "programs": {
       "haro": "7705d92f04d8a149",
       "testoor": "7d6ea146b7159e3d"
     },
-    "examples": "1a40ad73b206"
+    "examples": "6fe099f62b78"
   },
   "chapters": {
     "en/00-introduction": {
@@ -42,7 +42,7 @@
       "runs": 2,
       "kept": 2,
       "ran": "2 December 2026",
-      "stamp": "2026-12-02 11:13 UTC+01:00"
+      "stamp": "2026-12-02 11:21 UTC+01:00"
     },
     "en/01-why-the-agentic-era-needs-another-way": {
       "blocks": [
@@ -63,7 +63,7 @@
       "runs": 1,
       "kept": 1,
       "ran": "2 December 2026",
-      "stamp": "2026-12-02 11:16 UTC+01:00"
+      "stamp": "2026-12-02 11:21 UTC+01:00"
     },
     "en/02-a-refinement-and-its-gate": {
       "blocks": [
@@ -116,7 +116,7 @@
       "runs": 3,
       "kept": 3,
       "ran": "2 December 2026",
-      "stamp": "2026-12-02 11:16 UTC+01:00"
+      "stamp": "2026-12-02 11:21 UTC+01:00"
     },
     "en/03-haro-every-change-a-refinement": {
       "blocks": [
@@ -163,7 +163,7 @@
       "runs": 3,
       "kept": 3,
       "ran": "2 December 2026",
-      "stamp": "2026-12-02 11:19 UTC+01:00"
+      "stamp": "2026-12-02 11:21 UTC+01:00"
     },
     "en/04-haro-a-language-of-languages": {
       "blocks": [
@@ -225,7 +225,61 @@
       "runs": 6,
       "kept": 6,
       "ran": "2 December 2026",
-      "stamp": "2026-12-02 11:19 UTC+01:00"
+      "stamp": "2026-12-02 11:21 UTC+01:00"
+    },
+    "en/05-why-a-gate-needs-tests": {
+      "blocks": [
+        {
+          "hash": "e3af7a169e91",
+          "kind": "file",
+          "what": "ledger/day.haro",
+          "verdict": "kept"
+        },
+        {
+          "hash": "bf768dba4c7b",
+          "kind": "save",
+          "what": "ledger/bank_narrated.haro",
+          "verdict": "kept"
+        },
+        {
+          "hash": "c2a8c4a10803",
+          "kind": "run",
+          "what": "haro ledger_court.haro refine ledger/bank.ledger ledger/ceiling_external.rfn",
+          "verdict": "kept",
+          "exit": 0
+        },
+        {
+          "hash": "6104bc41ff58",
+          "kind": "run",
+          "what": "testoor walk ledger --prose",
+          "verdict": "kept",
+          "exit": 0
+        },
+        {
+          "hash": "e6f35edcc513",
+          "kind": "save",
+          "what": "ledger/ceiling_low.rfn",
+          "verdict": "kept"
+        },
+        {
+          "hash": "68a2b76359d0",
+          "kind": "run",
+          "what": "haro ledger_court.haro refine ledger/bank.ledger ledger/ceiling_low.rfn",
+          "verdict": "kept",
+          "exit": 0
+        },
+        {
+          "hash": "85e9b654a8b4",
+          "kind": "run",
+          "what": "testoor walk ledger --prose",
+          "verdict": "kept",
+          "exit": 1
+        }
+      ],
+      "runs": 4,
+      "kept": 4,
+      "ran": "2 December 2026",
+      "stamp": "2026-12-02 11:21 UTC+01:00"
     }
   }
 }

@@ -1,0 +1,26 @@
+# One day of the account main: payments of one amount are posted, one after the other, while the day's limit allows.
+
+# The number written after a word in a text: the first one, as a ledger writes it.
+func NumberAfter(tText, tWord)
+    nAt = SubStr(tText, tWord)
+    if nAt = 0
+        return -1
+    end
+    tDigits = ""
+    nI = nAt + Len(tWord)
+    nEnd = Len(tText)
+    while nI <= nEnd and IsDigit(tText[nI])
+        tDigits = tDigits + tText[nI]
+        nI++
+    end
+    return Number(tDigits)
+end
+
+# The balance at the end of the day: from zero, each payment is posted if the day's total stays within the limit.
+func BalanceAfterOneDay(nDaily, nPayment)
+    nBalance = 0
+    while nBalance + nPayment <= nDaily
+        nBalance = nBalance + nPayment
+    end
+    return nBalance
+end
