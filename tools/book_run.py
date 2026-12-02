@@ -54,6 +54,13 @@ def run_one(block, copy, exe):
     if not block["command"]:
         return {"verdict": "differs", "why": "a run opens with a line '> haro ...' or '> testoor ...'", "exit": None}
     args = shlex.split(block["command"], posix=True)
+    # `> FILE` at the end of a command saves what the program prints to that file, as a command window does
+    into = None
+    if len(args) >= 3 and args[-2] == ">":
+        into = (copy / args[-1]).resolve()
+        if copy.resolve() not in into.parents:
+            return {"verdict": "differs", "why": f"{args[-1]} is outside the working folder", "exit": None}
+        args = args[:-2]
     if not args or args[0] not in PROGRAMS:
         return {"verdict": "differs", "why": f"'{args[0] if args else ''}' is not one of {', '.join(PROGRAMS)}", "exit": None}
     env = {k: v for k, v in os.environ.items() if k not in ("HARO_EXE", "HARO_NOCACHE")}
@@ -62,6 +69,10 @@ def run_one(block, copy, exe):
     done = subprocess.run([str(exe[args[0]]), *args[1:]], cwd=copy, capture_output=True, text=True, encoding="utf-8",
                           errors="replace", env=env, timeout=600)
     printed = done.stdout + (("\n" + done.stderr) if block["err"] else "")
+    if into is not None:
+        into.parent.mkdir(parents=True, exist_ok=True)
+        into.write_text(done.stdout, encoding="utf-8", newline="\n")
+        printed = done.stderr if block["err"] else ""
     verdict, why = judge(block, printed, done.returncode)
     rec = {"verdict": verdict, "exit": done.returncode}
     if verdict != "kept":

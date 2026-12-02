@@ -1,0 +1,24 @@
+# A small library of functions on a list of prices.
+
+func Total(vPrices)
+    nT = 0
+    nLen = Len(vPrices)
+    for nI = 1 to nLen
+        nT = nT + vPrices[nI]
+    end
+    return nT
+end
+
+func Largest(vPrices)
+    nLen = Len(vPrices)
+    if nLen = 0
+        return 0
+    end
+    nMax = vPrices[1]
+    for nI = 2 to nLen
+        if vPrices[nI] > nMax
+            nMax = vPrices[nI]
+        end
+    end
+    return nMax
+end

@@ -9,3 +9,6 @@ in that one folder, where Haro keeps its languages, their courts and their cases
 - `ledger/narrated.haro` and `ledger/day.haro`: the same four functions, and a small program that posts one day of
   payments to an account, beside the bank's ledger, for the test that chapter 5 saves there.
 - `prices-python/`: the same program written in Python, for Part XI.
+- `shelf/`: a small library of two functions on a list of prices, with its own test; `my-shelf/prices.haro`: a team's
+  copy of that library, which gives -1 as the largest price of an empty list. Chapter 12 runs the library's test on the
+  copy.
