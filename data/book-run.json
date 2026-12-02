@@ -1,7 +1,7 @@
 {
   "run": {
     "date": "2 December 2026",
-    "stamp": "2026-12-02 11:24 UTC+01:00",
+    "stamp": "2026-12-02 11:36 UTC+01:00",
     "pin": "854f02b25790fce771cbc65bf1da2a80b91c16c3",
     "programs": {
       "haro": "7705d92f04d8a149",
@@ -174,7 +174,7 @@
           "verdict": "kept"
         },
         {
-          "hash": "987e01683b87",
+          "hash": "537add55783f",
           "kind": "run",
           "what": "haro haro.haro ledger_v23.haro",
           "verdict": "kept",
@@ -220,12 +220,18 @@
           "what": "haro ledger_court.haro narrate ledger/bank.ledger",
           "verdict": "kept",
           "exit": 0
+        },
+        {
+          "hash": "384644cd6722",
+          "kind": "file",
+          "what": "ledger_v23.haro",
+          "verdict": "kept"
         }
       ],
       "runs": 6,
       "kept": 6,
       "ran": "2 December 2026",
-      "stamp": "2026-12-02 11:24 UTC+01:00"
+      "stamp": "2026-12-02 11:36 UTC+01:00"
     },
     "en/05-why-a-gate-needs-tests": {
       "blocks": [
@@ -297,11 +303,19 @@
       "stamp": "2026-12-02 11:24 UTC+01:00"
     },
     "en/07-six-habits-testoor-does-not-follow": {
-      "blocks": [],
-      "runs": 0,
-      "kept": 0,
+      "blocks": [
+        {
+          "hash": "b2bd5db21917",
+          "kind": "run",
+          "what": "testoor graph first-test/prices.haro",
+          "verdict": "kept",
+          "exit": 0
+        }
+      ],
+      "runs": 1,
+      "kept": 1,
       "ran": "2 December 2026",
-      "stamp": "2026-12-02 11:24 UTC+01:00"
+      "stamp": "2026-12-02 11:36 UTC+01:00"
     }
   }
 }

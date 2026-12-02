@@ -46,7 +46,7 @@ The Aicha book's ten elements (its SHAPE-02 and SHAPE-03):
 
 1. The opening, in the first person, a few sentences; its first sentence says what the chapter's subject is.
 2. `## What is usually done`: how the subject is handled today, and by whom, named in each sentence: programmers,
-   teams that test software, the makers of testing tools, the AI industry. Never "the field".
+   teams that test software, the people who write testing tools, the AI industry. Never "the field".
 3. `## The principle of this chapter`: opens on one bold sentence, which the contents print.
 4. Free sections (a title of six words at most) that run, then read.
 5. `## What I chose not to do`: each paragraph begins "I refused".

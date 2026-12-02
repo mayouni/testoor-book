@@ -34,7 +34,7 @@ def filled(stem, body, record):
         at = b["end"]
         if b["kind"] == "run":
             verdict = "answered as printed" if r["verdict"] == "kept" else "DID NOT answer as printed"
-            out.append("```text\n" + b["text"] + "\n```\n\n*Run when the book was made, " + run_day + ": " + verdict + ".*")
+            out.append("```text\n" + b["text"] + "\n```\n\n*Run on " + run_day + ": " + ("printed as shown" if r["verdict"] == "kept" else verdict) + ".*")
         elif b["kind"] == "save":
             out.append(f"*Save this as* `{b['path']}`*:*\n\n```text\n" + b["text"] + "\n```")
         elif b["kind"] == "file":
@@ -59,7 +59,7 @@ def main():
     pages = []
     for path, meta, body in sources("en"):
         md = filled(path.stem, body, record)
-        head = f"# {meta['title']}\n\n" + (f"> {meta['says']}\n\n" if meta.get("says") and meta["number"] else "")
+        head = f"# {meta['title']}\n\n"
         (OUT / f"{path.stem}.md").write_text(head + md, encoding="utf-8", newline="\n")
         pages.append((path.stem, meta, md))
     st = structure()
@@ -73,7 +73,7 @@ def main():
     for stem, meta, md in pages:
         conv.reset()
         label = "Introduction" if meta["number"] == 0 else f"Chapter {meta['number']}"
-        says = f'<p class="says">{html.escape(meta["says"])}</p>' if meta.get("says") and meta["number"] else ""
+        says = ""
         parts.append(f'<article id="{meta["id"]}"><p class="kicker">{label}</p><h1>{html.escape(meta["title"])}</h1>{says}'
                      + conv.convert(md) + "</article>")
     page = PAGE.format(title=html.escape(st["title"]), subtitle=html.escape(st["subtitle"]), nav="".join(nav),

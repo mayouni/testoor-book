@@ -12,7 +12,7 @@ stage:
 status: draft
 ---
 
-This chapter names six habits of testing that Testoor does not follow. Each habit is common, and each one has good reasons, which I give. For each, I say what Testoor does in its place, and which part of the book gives the reason. The chapter is a map of the next parts, seen from the side of what they change.
+This chapter names six habits of testing that Testoor, the testing framework that this book is about, does not follow. Each habit is common, and each one has good reasons, which I give. For each, I say what Testoor does in its place, and which part of the book gives the reason. Two words return from earlier chapters: a platform is software that other programs are built with, such as Softanza and its library of ready-made code; and a gate is the check that a program makes on every change before it is kept (chapter 2). The chapter is a list of what the next parts change.
 
 ## What is usually done
 
@@ -20,16 +20,16 @@ Here are the six habits, as programmers who test practise them every day.
 
 1. **Rewriting the tests that exist.** A team that adopts a testing tool rewrites its old tests in the way that the tool expects.
 2. **Bringing one more way of writing them.** Each testing tool brings its own way of writing a test: its own functions, its own words, its own files.
-3. **Testing against a false copy of a platform.** A program built on a platform is tested with a small program that stands in for the platform and gives prepared results. Programmers call such a stand-in a mock.
+3. **Testing against a false copy of a platform.** A program built on a platform is tested with a small program that stands in for the platform and gives prepared results. Programmers call such a stand-in a mock. A platform usually comes with tests of its own, written by the people who make it.
 4. **Giving one percentage in place of the list of what ran.** A coverage tool says what share of the lines of code ran during the tests.
-5. **Running every test after every change.** The service that starts the tests by itself runs all of them, after each change, whatever the change touched.
-6. **Calling a result verified when only a person can judge it.** A test that checks a sound or a picture by its size, or by the bytes it holds, passes, and the result is called verified, though nobody listened or looked.
+5. **Running every test after every change.** The service, a program on a server, that starts the tests by itself when the code changes runs all of them, after each change, whatever the change touched.
+6. **Calling a result verified when only a person can judge it.** A test that checks a sound or a picture by its size, or by the bytes it holds, the numbers in which a computer stores a file, passes, and the result is called verified, though nobody listened or looked.
 
 ## The principle of this chapter
 
 **Six habits are common among programmers who test, and Testoor does not follow them: rewriting the tests that exist, bringing one more way of writing them, and testing against a false copy of a platform, a small program that only pretends to be it (Part II gives the reason); giving one percentage in place of the list of what the tests ran, and running every test after every change (Part IV); and calling a result verified when only a person can judge it, by seeing or hearing it (Part VIII).**
 
-## Three habits of reading tests
+## Three habits about the tests themselves
 
 The first three habits are about the tests themselves: how they are written, and what they run against. Part II gives the reason why Testoor does not follow them.
 
@@ -37,20 +37,27 @@ The first three habits are about the tests themselves: how they are written, and
 |---|---|---|
 | Rewriting the tests that exist | one way of writing tests is easier to learn and to keep | it reads the tests as they are written, and changes no line of them |
 | Bringing one more way of writing them | a tool's own way fits its own reports | it brings no way of its own; it reads the ways that exist |
-| Testing against a false copy of a platform | a stand-in is fast, and it gives the same results every time | it runs the platform's own tests on the version that is built from it |
+| Testing against a false copy of a platform | a stand-in is fast, and it gives the same results every time | it runs the platform's own tests on a version made from the platform, such as an older release or a copy that a team changed |
 
-The first two habits cost time: on a large program, rewriting takes months, and while it lasts the old tests are not run in the new tool. The third costs truth: a stand-in gives the results that its author expected from the platform, and when the platform changes, the stand-in does not.
+The first two habits cost time: on a large program, rewriting takes months, and while it lasts the old tests are not run in the new tool. The third can give wrong results: a stand-in gives the results that its author expected from the platform, and when the platform changes, the stand-in does not.
 
-## Two habits of measuring
+## Two habits about what ran
 
 The next two habits are about what the tests ran, and when they run. Part IV gives the reason.
 
 | The habit | Why programmers keep it | What Testoor does in its place |
 |---|---|---|
-| Giving one percentage in place of the list of what ran | one number is easy to read and to follow week by week | it names the functions that the tests ran, and the paths they took through the program |
+| Giving one percentage in place of the list of what ran | one number is easy to read and to follow week by week | it names the functions that the tests ran, and the paths they took through the program, the chains of functions that ask one another for their work |
 | Running every test after every change | it is simple, and nothing is forgotten | it chooses the tests whose paths pass through what the change touched |
 
-A percentage says how much of the code ran; it does not say which code. A gate that must decide on one change needs to know whether the tests ran the code that the change touched. And running every test after every change costs time that grows with the program; with a thousand changes in an hour, it costs more than the time there is.
+Here is the first step of that list, on the program of the introduction: Testoor reads the program and names its functions, each with the line where it begins.
+
+```run
+> testoor graph first-test/prices.haro
+{"testoor":"graph",…"id":"Total",…"line":3},{"id":"Largest",…"line":12}…
+```
+
+A percentage says how much of the code ran; a list like this one, joined with a run, says which code. Part IV shows the run. A gate that must decide on one change needs to know whether the tests ran the code that the change touched. And running every test after every change costs time that grows with the program; with a thousand changes in an hour (chapter 1), it costs more than the time there is.
 
 ## A habit of judging
 
@@ -58,17 +65,17 @@ The last habit is about what a test can judge at all. Part VIII gives the reason
 
 | The habit | Why programmers keep it | What Testoor does in its place |
 |---|---|---|
-| Calling a result verified when only a person can judge it | a test that passes is easy to count | it keeps the claim waiting until a person has listened or looked, and records that person's name and words |
+| Calling a result verified when only a person can judge it | a test that passes is easy to count | it does not call the claim verified until a person has listened or looked, and it records that person's name and words |
 
-A test can check that a sound file has the right length, and that a page holds the right words. It cannot hear that a voice is played at twice its speed. In Softanza's own part that plays sound, four mistakes of that kind were found by a person who listened, while every test passed: chapter 36 tells them.
+A test can check that a sound file has the right length, and that a page holds the right words. It cannot hear that a voice is played at twice its speed. In the part of Softanza that plays sound, for programs that speak, four mistakes of that kind were found by a person who listened, while every test passed: chapter 36 tells them.
 
-## The six, at a gate
+## The six habits, seen by a gate
 
 Read the six habits again from the side of a gate that must decide on a thousand changes an hour.
 
 A gate cannot wait for the tests to be rewritten: it needs the tests that exist (habits 1 and 2). It cannot trust a stand-in that its own author wrote: it needs the platform's own tests (habit 3). It needs to know which code the tests ran, and which tests a change concerns (habits 4 and 5). And it must not call verified what no person has judged (habit 6).
 
-So each habit that Testoor does not follow is a habit that a gate cannot afford. That is the thread of Parts II to VIII.
+So each habit that Testoor does not follow is a habit that a gate must not have, and Parts II to VIII all follow this idea.
 
 ## What I chose not to do
 
@@ -78,7 +85,7 @@ I refused to forbid them. A team that uses Testoor may keep a mock, a percentage
 
 ## The tests behind this chapter
 
-Each way that Testoor follows in place of a habit is a command of Testoor, and each command is tested by Testoor's own tests, whose stored verdicts are compared each time Testoor changes. The chapters that show each command name its tests.
+Each way that Testoor follows in place of a habit is a command of Testoor, a word typed after `testoor`, such as `walk` or `graph`. Each command is tested by Testoor's own tests: verdicts saved once and compared with each new run, each time Testoor changes.
 
 ## Where the usual way is better
 
@@ -86,14 +93,14 @@ Each habit is common because it works where it is used. One way of writing tests
 
 ## What is built, what is designed
 
-For each of the six habits, Testoor has a command that does the other thing: it reads tests as they are, runs a library's tests on a version made from it, names the functions that the tests ran, chooses the tests that a change concerns, and keeps a person's verdict in the record.
+For the six habits, Testoor has five commands that do the other thing, one of them for the first two habits: it reads tests as they are and brings no way of its own (`walk`), runs a library's tests on a version made from it (`inherit`), names the functions that the tests ran (`graph` and `probe`), chooses the tests that a change concerns (`impact`), and keeps a person's verdict in the record (`perceive`).
 
-For a program written in Haro, all of these run today. For a program in another language, Testoor runs its tests and writes the record; taking its graph from a tool written for that language, so that the list of what ran is given for any program, is designed, and chapter 49 tells where it stands.
+For a program written in Haro, each of these commands runs today. For a program in another language, Testoor runs its tests and writes the record. Taking that program's graph, the drawing of its functions and of the calls between them, from a tool written for its language is designed; chapter 49 says how far it has come.
 
 ## Try it yourself
 
-Take the program and its tests from the exercise of chapter 6. For each of the six habits, write down whether its team follows it.
+Take the program and its tests from the exercise of chapter 6: a program that you know, and the answers that you wrote to its four questions. For each of the six habits, write down whether its team follows it.
 
-Then choose the one habit that you would keep, whatever this book says, and write in two sentences why. Keep that page: when you reach the part that gives the reason for that habit, read your two sentences again, and decide whether they still hold.
+Then choose the one habit that you would keep, whatever this book says, and write in two sentences why. Keep that page: when you reach the part that gives the reason for that habit, read your two sentences again, and decide whether they are still true.
 
 Part II begins with the first of the six: a test is read before it is run, and Testoor reads it as it is.
