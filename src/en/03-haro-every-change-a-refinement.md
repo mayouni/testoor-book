@@ -6,7 +6,7 @@ title: Haro, the language in which every change is a refinement
 subject: Haro
 says: "In Haro, a refinement is a text of six lines, printed whole in this chapter, that names the value, its old and new amounts, who proposes it and why; Haro checks it in several stages, one of which asks who may propose it, and keeps it or refuses it; when an AI agent proposes to raise an account's ceiling and the rule written for that value does not let an AI agent change it, Haro refuses the change and says which rule it breaks, as Part X shows."
 stage:
-  built: "a refinement is a sentence of Haro's language of refinements, checked by its own court; the gate refuses a proposal below a point's floor and says why, what to do next and which rule it applies; a point whose floor allows an AI model accepts its proposal; every run of this chapter"
+  built: "a refinement is a sentence of Haro's language of refinements, read with that language's rules inside the court; the gate refuses a proposal below a point's floor and says why, what to do next and which rule it applies; a point whose floor allows an AI model accepts its proposal; every run of this chapter"
   designed: "every named thing of a Haro program a point by the language, and refinements given to Haro as a second kind of source (Haro's tenth principle)"
   next: "the same gate on the points of a Haro program, with the program's tests as one of its stages"
 status: draft
@@ -30,14 +30,14 @@ Haro's own principles say it in two sentences: "Every named thing is a refinemen
 
 ## An AI agent's proposal
 
-Aicha is Softanza's AI agent. Here is a refinement that it proposes: the same change of the ceiling of the account `main` as in chapter 2, from 5,000,000 to 9,000,000.
+Aicha is Softanza's AI agent. Here is a refinement written in Aicha's name, one of Haro's own cases: the same change of the ceiling of the account `main` as in chapter 2, from 5,000,000 to 9,000,000.
 
 ```file ledger/ceiling_llm.rfn 3-8
 ```
 
-Three lines differ from the refinement of chapter 2: the author, the posture and the last line. `AUTHOR` is `aicha`. And `POSTURE` is `llm`: the proposal was composed by an AI model, the lowest of Haro's four levels of trust. An AI model is the part of an AI agent that has learned from very large amounts of text and writes its answers. Remember the floor of the point `main.CEILING`, the lowest level of trust that may change it, from chapter 2: `external`.
+Two lines differ from the refinement of chapter 2: the line of the author and its posture, and the last line. `AUTHOR` is `aicha`. And `POSTURE` is `llm`: the proposal was composed by an AI model, the lowest of Haro's four levels of trust. An AI model is the part of an AI agent that has learned from very large amounts of text and writes its answers. Remember the floor of the point `main.CEILING`, the lowest level of trust that may change it, from chapter 2: `external`.
 
-Its last line, the reason that it gives, says that "a model may propose it and an external actor may commit it". A model may draft such a change; but the gate keeps it only when it comes from an actor of the level `external` or above. The next run shows what the gate does with a proposal that comes straight from the model.
+Its last line, the `RATIONALE`, which gives the rule that the proposal relies on, says that "a model may propose it and an external actor may commit it". A model may draft such a change; but the gate keeps it only when it comes from an actor of the level `external` or above. The next run shows what the gate does with a proposal that comes straight from the model.
 
 ## Refused, with its reason
 
@@ -47,12 +47,12 @@ Give the proposal to the court.
 ```run
 > haro ledger_court.haro refine ledger/bank.ledger ledger/ceiling_llm.rfn
 ledger (line 3): trust: posture :llm below the required floor :external for 'main.CEILING' [Art. 6 trust_hierarchy]
-{"code": "TRUST_FLOOR", "severity": "error", "message": …
+{"code": "TRUST_FLOOR", "severity": "error", "message": …"why": "the point's floor is declared by the language (REFINE's FLOOR; trusted when none is declared): a proposal below it is refused by construction, not by convention", "todo": "an actor of posture :external or above may propose the same change; or lower the point's floor in the language's REFINE"}
 ```
 In words: the court refuses the proposal at the trust stage, because its posture, `llm`, is below the floor of the ceiling, `external`. It cites the rule that it applied, and writes the same refusal as a record for a program.
 :::
 
-The refusal comes in two forms, one under the other, as the record of Testoor, the testing framework of this book, does in the introduction. The first line is for a person. It names the language, `ledger`, and the line where the refusal is placed, line 3, where the refinement begins. It names the stage that refused, `trust`. It says why: the posture `llm` is below the floor `external` of the point `main.CEILING`. And between brackets it names the rule: article 6 of the bank's charter, the trust hierarchy. The description of the language of ledgers holds a charter of four articles, general rules that the bank's ledger is judged under; chapter 4 shows where.
+The refusal comes in two forms, one under the other, as the record of Testoor, the testing framework of this book, does in the introduction. The first line is for a person. It names the language, `ledger`, and the line where the refusal is placed, line 3, where the refinement begins. It names the stage that refused, `trust`. It says why: the posture `llm` is below the floor `external` of the point `main.CEILING`. And between brackets it names the rule: the trust hierarchy, numbered 6. The description of the language of ledgers holds a charter: four general rules that the bank's ledger stands under, taken from a list of six and keeping their numbers there; chapter 4 shows where.
 
 ## Reading the refusal
 
@@ -69,13 +69,13 @@ The second line is a record for a program, written in JSON, a way of writing dat
 | `why` | "the point's floor is declared by the language (REFINE's FLOOR; trusted when none is declared): a proposal below it is refused by construction, not by convention" |
 | `todo` | "an actor of posture :external or above may propose the same change; or lower the point's floor in the language's REFINE" |
 
-Read the last two fields again. The refusal says why the rule exists: "by construction, not by convention" means that the program makes the change impossible, and does not leave it to a habit. And it says what to do next: have the change proposed at a higher level of trust, or change the floor in the declaration of the language, which is itself a change with its own floor.
+Read the last two fields again. The refusal says why the rule exists: "by construction, not by convention" means that the program makes the change impossible, and does not leave it to a habit. And it says what to do next: have the change proposed at a higher level of trust, or change the floor in the declaration of the language, which Haro's design makes a change with its own floor.
 
 Haro's tenth principle asks every refusal of the gate for four parts: what was refused, why, what to do next, and where to learn about the rule; this refusal of the trust stage carries all four. And the gate gives each refusal a name, here `TRUST_FLOOR`. Part IX shows why a name matters to a test.
 
 ## The floor is set point by point
 
-Aicha is not refused everywhere. Here is another of its proposals: new words for the message of the daily limit, the sentence that the bank says when a payment passes the day's limit.
+Aicha is not refused everywhere. Here is another proposal in its name: new words for the message of the daily limit, the sentence that the bank says when a payment passes the day's limit.
 
 ```file ledger/message_llm.rfn 3-8
 ```
@@ -87,11 +87,11 @@ The floor of a message is `llm`, the lowest level: the bank's declaration lets a
 admitted: daily_cash.MESSAGE A posting above the day's limit waits for the treasurer -> This posting passes the day's limit; the treasurer will look at it [llm] (structural + constraint + derivation + governance + trust passed); inverse in ledger/bank.ledger.revert.rfn
 ```
 
-Accepted. The same author, at the same level of trust, is refused on the ceiling and accepted on the message. Each value has its own floor, and the bank wrote each floor in the description of its language. This proposal wrote its undo in a file of the same name as in chapter 2; each chapter runs in a fresh copy of the folder, so there is no file of chapter 2 here.
+Accepted. The same author, at the same level of trust, is refused on the ceiling and accepted on the message. Each value has its own floor, and the bank wrote each floor in the description of its language. This proposal wrote its undo in a file of the same name as in chapter 2, and replaces that file if you ran chapter 2 in the same folder.
 
 ## A refinement is a sentence
 
-A refinement is written in a language of its own, the language of refinements, named `rfn`, and Haro checks it with that language's court before the gate looks at it. Save a refinement that forgets its reason:
+A refinement is written in a language of its own, the language of refinements, named `rfn`, and the court reads it first as a sentence of that language, with that language's rules, before the gate looks at it. Save a refinement that forgets its reason:
 
 ```save ledger/no_reason.rfn
 DEFINE REFINE raise AS (
@@ -134,9 +134,9 @@ And the posture of a proposal is a line of its text. In the cases of this chapte
 
 ## What is built, what is designed
 
-A refinement is a sentence of Haro's language of refinements, checked by its own court. The gate refuses a proposal below the floor of its point, and says why, what to do next and which rule it applies. A point whose floor allows an AI model accepts that model's proposal. Every run of this chapter shows it, on the language of ledgers.
+A refinement is a sentence of Haro's language of refinements, read with that language's rules inside the court. The gate refuses a proposal below the floor of its point, and says why, what to do next and which rule it applies. A point whose floor allows an AI model accepts that model's proposal. Every run of this chapter shows it, on the language of ledgers.
 
-The tenth of Haro's founding principles goes further: every named thing of a Haro program is a point by the rule of the language itself, and Haro takes refinements as a second kind of text to read, beside programs. That is designed: the design is written, and the gate works today on the points that a language made with Haro declares, as in this chapter.
+The tenth of Haro's founding principles goes further: every named thing of a Haro program is a point by the rule of the language itself, and Haro takes refinements as a second kind of text to read, beside programs. That is designed: the design is written, and the gate works today on the points that a language made with Haro declares, as in this chapter. The next step is the same gate on the points of a Haro program, with the program's tests as one of its stages.
 
 ## Try it yourself
 

@@ -6,13 +6,13 @@ title: A refinement, and the gate it must pass
 subject: a refinement
 says: "A program marks some of its values, the numbers and words that it works with, as open to change, such as the highest amount that a bank account may hold, called its ceiling; a refinement is a change to such a value, it says who proposes it, a person or an AI agent, and a gate checks it against the rules that the program's authors wrote for that value before it is kept, and the gate can undo it later."
 stage:
-  built: "in Haro, a language declares the values that may change and the lowest trust that may change each one; a refinement of one of them is checked in five stages, written to a new file when it is accepted, and its inverse is written before it is kept; every run of this chapter"
+  built: "in Haro, a language declares the values that may change and the lowest trust that may change each one; a refinement of one of them is checked in five stages, written to a new file when it is accepted, and its inverse is written in the same step; every run of this chapter"
   designed: "every named thing of a Haro program open to refinement by the language, and one gate over all of them (Haro's tenth principle)"
   next: "the gate's evidence stage fed by Testoor's record, as Part X shows"
 status: draft
 ---
 
-This chapter is about a refinement: what it is, who proposes it, and the gate that checks it before it is kept. A refinement is a change to a program, written down with the value that it changes, the new value and who proposes it; a gate is the check, made by a program, that the change must pass before it is kept. I show all three on the ledger of a bank, written with Haro, Softanza's programming language. I show a refinement accepted, and its undo, which is written before the change is kept.
+This chapter is about a refinement: what it is, who proposes it, and the gate that checks it before it is kept. A refinement is a change to a program, written down with the value that it changes, the new value and who proposes it; a gate is the check, made by a program, that the change must pass before it is kept. I show all three on the ledger of a bank, written with Haro, Softanza's programming language. I show a refinement accepted, and its undo, which the gate writes in the same step.
 
 ## What is usually done
 
@@ -41,14 +41,14 @@ The first line, after `--`, is a note for people; "clean" means a ledger with no
 
 ## Values that may change, and who
 
-The language of ledgers is itself described in a file of Haro, `ledger_v23.haro`, whose name carries the version of the language, 0.23. That description says which values of a ledger may change, and who may change each one. Here are its lines 67 to 70; chapter 4 shows more of the file.
+The program marks its values through the description of its language: the language of ledgers is itself described in a file of Haro, `ledger_v23.haro`, whose name carries the version of the language, 0.23. That description says which values of a ledger may change, and who may change each one. Here are its lines 67 to 70; chapter 4 shows more of the file.
 
 ```file ledger_v23.haro 67-70
 ```
 
 The first list, `POINTS`, names four values that are open to change: an account's ceiling, a limit's daily amount, a limit's rule, and the message that a limit gives when it is broken. Haro calls each of them a point, and gives each a kind: a knob is a number turned up or down, a policy is a rule, and a field is a piece of text.
 
-The second list, `FLOOR`, gives each point the lowest level of trust that may change it. Haro calls that lowest level the floor, as the floor is the lowest part of a room; it has nothing to do with the ceiling of an account, which is a highest amount. Haro knows four levels, from the lowest to the highest, and calls the level of a proposal its posture. A posture says where a proposal comes from, and not who its author is. An AI model, in the first row, is the part of an AI agent that has learned from very large amounts of text and writes its answers:
+The second list, `FLOOR`, gives each point the lowest level of trust that may change it. Haro calls that lowest level the floor, as the floor is the lowest part of a room; it has nothing to do with the ceiling of an account, which is a highest amount. Haro knows four levels, from the lowest to the highest, and calls the level of a proposal its posture. A posture says where a proposal comes from, and not who its author is. Haro ranks the four and says what `llm` means; the other three rows below are this book's reading of their names. An AI model, in the first row, is the part of an AI agent that has learned from very large amounts of text and writes its answers:
 
 | Posture | Where the proposal comes from |
 |---|---|
@@ -72,7 +72,7 @@ What the gate needs to judge the change is in these six lines: what changes, fro
 
 ## The gate checks it
 
-The program that checks a ledger is called its court; chapter 4 shows where it comes from. Give it the ledger and the refinement. As in the introduction, a command is printed after the sign `>`, and what the program prints is under it; the last line, `exit: 0`, is the number that the court gives when it ends, and 0 means that it ran to its end.
+The program that checks a ledger is called its court; chapter 4 shows where it comes from. Give it the ledger and the refinement. As in the introduction, a command is printed after the sign `>`, and what the program prints is under it; the last line, `exit: 0`, is the number that the court gives when it ends, and 0 means that the court ran to its end, whether it accepted the refinement or refused it.
 
 ::: plate A refinement of a ceiling, accepted
 ```run
@@ -85,22 +85,22 @@ In words: the court accepts the refinement of the ceiling of `main`, from 5,000,
 
 The court says `admitted`, which is Haro's word for accepted. Then it names five stages, and each one is a check:
 
-1. **structural**: the ledger, once refined, is still written correctly in the language of ledgers, which Haro calls a correct sentence of the language;
+1. **structural**: the ledger that you gave is written correctly in the language of ledgers, which Haro calls a correct sentence of the language;
 2. **constraint**: the point exists, its present value is the `FROM` of the refinement, and the `TO` has the right shape, here a number;
-3. **derivation**: the ledger as a whole is still valid: each name is used once, and every account and limit has all of its required parts;
+3. **derivation**: the ledger, once refined, is still valid: the court checks the refined text as a ledger, each name used once and every account and limit with all of its required parts;
 4. **governance**: the refinement names its author and its reason;
-5. **trust**: the author's level reaches the floor of the point.
+5. **trust**: the proposal's posture reaches the floor of the point.
 
 The refined ledger is written to a new file, `ledger/bank.ledger.refined`. The ledger that you gave is not changed.
 
 ## The undo, written first
 
-The court also wrote a second refinement, before it kept the first one: its inverse, the refinement that undoes it.
+In the same step, the court also wrote a second refinement: its inverse, the refinement that undoes it.
 
 ```file ledger/bank.ledger.revert.rfn
 ```
 
-It goes from 9,000,000 back to 5,000,000, under the same author, and its reason says that it was computed before the change was kept. To undo the change, give it to the court in the same way.
+It goes from 9,000,000 back to 5,000,000, under the same author, and its reason says, in Haro's words, that it was "computed before it landed". To undo the change, give it to the court in the same way.
 
 ::: plate The way back, given to the same gate
 ```run
@@ -129,9 +129,9 @@ The ceiling of `main` is 5,000,000 again. The ledger is the one you started from
 
 I refused to keep the rules of a value away from the value. A ceiling and the trust that may change it are declared in the same place, and the gate reads them there. A rule written in a document is a rule that a program cannot check.
 
-I refused to let a change be kept without its author and its reason. The governance stage refuses a refinement that names neither, and the record of every refinement says who proposed it, at which level of trust, and why.
+I refused to let a change be kept without its author and its reason. The governance stage refuses a refinement that lacks its author or its reason, and every refinement, as a text, says who proposed it, at which level of trust, and why.
 
-I refused to write the way back after the fact. The inverse is computed before the change is kept, so a change that cannot be undone is known before it lands.
+I refused to write the undo after the fact. The inverse is written in the same step as the change, so the way to undo a change exists from the moment the change is kept.
 
 ## The tests behind this chapter
 
@@ -147,7 +147,7 @@ And a person who reads a change can judge a value that no rule foresaw. A floor 
 
 ## What is built, what is designed
 
-In Haro, a language declares the values that may change and the lowest trust that may change each one. A refinement of one of them is checked in five stages, written to a new file when it is accepted, and its inverse is written before it is kept. Every run of this chapter shows it, on the language of ledgers.
+In Haro, a language declares the values that may change and the lowest trust that may change each one. A refinement of one of them is checked in five stages, written to a new file when it is accepted, and its inverse is written in the same step. Every run of this chapter shows it, on the language of ledgers.
 
 The tenth of Haro's founding principles, the rules that its design follows, carries the same gate further: every named thing of a Haro program is a point that may be refined, and one gate checks every change. That is designed: the design is written, and the gate works today on the points that a language made with Haro declares, as in this chapter. A gate that also asks the program's tests is the subject of Part X.
 
@@ -159,6 +159,6 @@ The daily limit of `main` is 1,000,000. Write a refinement that lowers it to 800
 > haro ledger_court.haro refine ledger/bank.ledger ledger/daily_lower.rfn
 ```
 
-Read the court's answer: which stage refuses it, and why? Then decide who should be allowed to lower a bank's daily limit, and what you would change in the declaration so that the court agrees with you. Answer that question yourself.
+Read what the court prints: which stage refuses it, and why? Then decide who should be allowed to lower a bank's daily limit, and what you would change in the declaration so that the court agrees with you. Answer that question yourself.
 
 The next chapter shows the same gate refusing a change, and the language in which every change is a refinement.

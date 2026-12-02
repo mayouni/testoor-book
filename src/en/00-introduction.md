@@ -12,7 +12,7 @@ Testing programs at a time when AI agents write much of them: that is what this 
 
 **A program** is a text, called code, that a computer follows. Following it is called running the program. Software is another word for programs.
 
-**A test** is a second, small program that runs the first one and checks its results. It says, for example: give the program the prices 4, 10 and 6, and it must answer that their total is 20.
+**A test** is a second, small program that runs the first one and checks its results. It says, for example: give the program the prices 4, 10 and 6, and its result must be 20, their total.
 
 **An AI agent** is a program that writes code when a person asks it to in ordinary words. AI is short for artificial intelligence. Such agents now write a large part of the code of many programs, and the time in which they do is called the agentic era.
 
@@ -29,14 +29,14 @@ Here is a small program, written in Haro. It holds two functions: a function is 
 
 Read `Total()` with me. `func Total(vPrices)` begins the function and names what it is given: `vPrices`, the list of prices. `nT = 0` gives the name `nT` to the number 0: the total so far. `nLen = Len(vPrices)` counts the prices. `for nI = 1 to nLen` repeats the line under it once for each price, the first, the second, and so on, and `nT = nT + vPrices[nI]` adds price number `nI` to the total. `return nT` gives the total back, and `end` closes each block. `Largest()` works in the same way: it starts from the first price, `vPrices[1]`, and keeps the larger one each time. A line that begins with `#` is a note for people, which the computer ignores.
 
-Here is its test. It is written in the way that the library of Softanza, the platform that this book's programs are built with, writes most of its tests: `Scenario` names a situation, `Given` says what is given, `When` says what is done, and `Then` says what must follow, with the result the program gave beside the result expected. These four are functions too, and they are in a file of their own, `narrated.haro`, beside the test. The test's first two lines, which begin with `load`, bring in the program and those four functions.
+Here is its test. It is written in the way that the library of Softanza, the platform that this book's programs are built with, writes many of its tests, one of the three ways that chapter 10 shows: `Scenario` names a situation, `Given` says what is given, `When` says what is done, and `Then` says what must follow, with the result the program gave beside the result expected. These four are functions too, and they are in a file of their own, `narrated.haro`, beside the test. The test's first two lines, which begin with `load`, bring in the program and those four functions.
 
 ```file first-test/prices_narrated.haro
 ```
 
 Each `Then` line is a claim: a statement of the result that the program must give. This test makes four claims, in two situations.
 
-To run the test, I type one line at the keyboard, in a command window: the window in which a program is started by typing its name, called Command Prompt or PowerShell on Windows, and Terminal on Linux. Such a line is called a command. In this book a command is printed after the sign `>`, and what the program answers is printed under it.
+To run the test, I type one line at the keyboard, in a command window: the window in which a program is started by typing its name, called Command Prompt or PowerShell on Windows, and Terminal on Linux. Such a line is called a command. In this book a command is printed after the sign `>`, and what the program prints is printed under it.
 
 ::: plate A test of two functions, run by Testoor
 ```run
@@ -59,13 +59,13 @@ The command first. `testoor` is the name of the program. `walk` asks it to run e
 
 The first line of the answer says how the run of the test ended: `BROKE`, which means that the test stopped before its end. It names the file, then counts: 2 stops, which is Testoor's word for the steps of a test, here its two scenarios, which hold the four claims between them; 3 claims `kept`, which is Testoor's word for a claim that was true; and 1 claim `unreached`, a claim that the run never reached.
 
-The next two lines say which. In the scenario "No price at all", the claim "its largest is 0" was not reached. The program stopped on the line before it: an empty list has no first price, and `Largest()` asks for the first price of the list.
+The next two lines say which. In the scenario "No price at all", the claim "its largest is 0" was not reached. The program stopped while it computed that claim's result: an empty list has no first price, and `Largest()` asks for the first price of the list.
 
 The line `owned 1 tours, run 1` gives two numbers: how many tests the folder holds, and how many ran. Tour is Testoor's word for a test as it runs it; the section on Testoor, below, says more. The lines under it count the claims by their verdict, Testoor's judgement on each one, and the tests by the way each one ended. Chapter 13 says what each of these words means.
 
-The last line, `exit 1`, is a number that Testoor gives at the end of every run. It is 0 when no claim was false and every test ran to its end. Here it is 1.
+The last line, `exit 1`, is a number that Testoor gives at the end of every run. It is 0 when no result was different from the one expected and every test ran to its end. Here it is 1.
 
-Many testing tools, such as pytest for programs written in Python, would report this run as one test that failed. Testoor says more, and says it exactly: three claims were true, one was never reached, and here is which one. That difference is the subject of Part III.
+In my experience, many testing tools, such as pytest for programs written in Python, would report this run as one test that failed. Testoor says more, and says it exactly: three claims were true, one was never reached, and here is which one. That difference is the subject of Part III.
 
 ## The same record, for programs
 
@@ -90,7 +90,7 @@ A gate needs evidence that the program still works after the change. That eviden
 
 ## Haro
 
-**Haro** is Softanza's programming language, and Softanza's programs are written in it. In Haro, the rule of this way of programming is part of the language itself: a refinement is a short text, and Haro checks it before the change is kept.
+**Haro** is Softanza's programming language: Softanza's programs run on it, and are being written in it, file by file. Haro's design makes every change a refinement: a short text that Haro checks before the change is kept. Today Haro checks the refinements of the values that a language made with Haro marks as open to change, as chapters 2 and 3 show.
 
 Haro does one more thing. It lets a person make a new language for one subject, such as the accounts of a bank, and it checks every text written in that new language. For that reason Haro is called a language of languages. Chapters 3 and 4 show both.
 
@@ -98,7 +98,7 @@ Haro does one more thing. It lets a person make a new language for one subject, 
 
 **Testoor** is Softanza's testing framework: a program that runs tests, with the rules for writing them and for reading their results. You met it in the example above.
 
-It was made for the gate of Refinement-Oriented Programming, and it was made by asking again, from the start, what a test is, what it shows, and what a person may believe when it passes. The answers are seven principles, one for each of Parts II to VIII:
+It was born from Softanza's need to test its own large library, and it serves the gate of Refinement-Oriented Programming. It was made by asking again, from the start, what a test is, what it shows, and what a person may believe when it passes. The answers are seven principles, one for each of Parts II to VIII:
 
 | Principle | Part |
 |---|---|
@@ -146,7 +146,7 @@ The book has eleven parts. Read their eleven lines one after the other, and you 
 
 ## How to read it
 
-Every command printed in this book was given to the program on the day the book was made, and what you read under it is what the program printed. A part of a line that changes from one run to the next, such as a time, is printed as `…`.
+Every command printed in this book with what the program prints under it was given to the program on the day the book was made, and what you read under it is what the program printed. A part of a line that changes from one run to the next, such as a time, is printed as `…`.
 
 The commands are run in one folder: the folder named `spike` in Haro's repository, `https://github.com/mayouni/haro`, where Haro keeps its languages and their tests, with the examples of this book copied into it. A repository is the place where a program's files are kept with the history of every change. Haro itself is one download for Windows or Linux, from its page of releases, `https://github.com/mayouni/haro/releases`. Testoor is one program, built from Softanza's library. Chapter 9 shows how to get Testoor and this book's examples, and how to run your first test.
 

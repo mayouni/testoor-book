@@ -50,7 +50,7 @@ The next two habits are about what the tests ran, and when they run. Part IV giv
 | Giving one percentage in place of the list of what ran | one number is easy to read and to follow week by week | it names the functions that the tests ran, and the paths they took through the program, the chains of functions that ask one another for their work |
 | Running every test after every change | it is simple, and nothing is forgotten | it chooses the tests whose paths pass through what the change touched |
 
-Here is the first step of that list, on the program of the introduction: Testoor reads the program and names its functions, each with the line where it begins.
+Here is the first step of that list, on the program of the introduction: Testoor asks Haro for the program's graph, and lists its functions, each with the line where it begins.
 
 ```run
 > testoor graph first-test/prices.haro
@@ -67,7 +67,7 @@ The last habit is about what a test can judge at all. Part VIII gives the reason
 |---|---|---|
 | Calling a result verified when only a person can judge it | a test that passes is easy to count | it does not call the claim verified until a person has listened or looked, and it records that person's name and words |
 
-A test can check that a sound file has the right length, and that a page holds the right words. It cannot hear that a voice is played at twice its speed. In the part of Softanza that plays sound, for programs that speak, four mistakes of that kind were found by a person who listened, while every test passed: chapter 36 tells them.
+A test can check that a sound file has the right length, and that a page holds the right words. It cannot hear that a voice is played at twice its speed. In the part of Softanza that plays sound, for programs that speak, four mistakes of that kind were found by a person who listened, while every test passed, as the library's own rule on what only a person can judge records them: chapter 36 tells them.
 
 ## The six habits, seen by a gate
 
@@ -85,7 +85,7 @@ I refused to forbid them. A team that uses Testoor may keep a mock, a percentage
 
 ## The tests behind this chapter
 
-Each way that Testoor follows in place of a habit is a command of Testoor, a word typed after `testoor`, such as `walk` or `graph`. Each command is tested by Testoor's own tests: verdicts saved once and compared with each new run, each time Testoor changes.
+Each way that Testoor follows in place of a habit is a command of Testoor, a word typed after `testoor`, such as `walk` or `graph`. Each command is tested by Testoor's own tests: verdicts saved once and compared with each new run, each time Testoor's core is tested.
 
 ## Where the usual way is better
 
@@ -93,7 +93,7 @@ Each habit is common because it works where it is used. One way of writing tests
 
 ## What is built, what is designed
 
-For the six habits, Testoor has five commands that do the other thing, one of them for the first two habits: it reads tests as they are and brings no way of its own (`walk`), runs a library's tests on a version made from it (`inherit`), names the functions that the tests ran (`graph` and `probe`), chooses the tests that a change concerns (`impact`), and keeps a person's verdict in the record (`perceive`).
+For the six habits, Testoor has five commands that do the other thing, one of them for the first two habits: it reads tests as they are and brings no way of its own (`walk`), runs a library's tests on a version made from it (`inherit`), names the functions that the tests ran (`graph`, with `probe`), chooses the tests that a change concerns (`impact`), and keeps a person's verdict in the record (`perceive`).
 
 For a program written in Haro, each of these commands runs today. For a program in another language, Testoor runs its tests and writes the record. Taking that program's graph, the drawing of its functions and of the calls between them, from a tool written for its language is designed; chapter 49 says how far it has come.
 

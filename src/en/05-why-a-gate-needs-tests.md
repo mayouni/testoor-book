@@ -6,7 +6,7 @@ title: Why a gate needs tests
 subject: a gate's evidence
 says: "Haro checks a change against the rules written for it, and a change can respect every rule and still break the program, because no rule runs the program; only its tests do, so the gate needs what the tests show, and giving the gate that evidence is what Testoor is made for."
 stage:
-  built: "Haro's court checks a refinement against the rules of its declaration; Testoor runs the tests of the program as the refinement leaves it and gives a record and a number that a program can read; every run of this chapter, made one after the other"
+  built: "Haro's court checks a refinement against the rules of its declaration; Testoor runs the tests of the program as the refinement leaves it and gives a record and a number that a program can read; every run of this chapter, made one after the other; in Softanza's library, a gate with a stage of evidence that runs a program's tests on each refinement"
   designed: "in Haro, the gate asking Testoor's record as one of its stages, so that a refinement is kept on its rules and on its tests at once"
   next: "Part X: the gate at work on the evidence of the tours that a refinement concerns"
 status: draft
@@ -107,14 +107,14 @@ DIVERGED    ledger/bank_narrated.haro  1 stops: 0 kept, 1 diverged  seed …  (�
 …
 exit 1
 ```
-In words: the claim is false. Testoor names it, and gives the number 1.
+In words: the result is different from the one that the claim expects. Testoor names the claim, and gives the number 1.
 :::
 
 `DIVERGED` is Testoor's word for a test that ran to its end with a claim whose result was different from the one expected. The record names the scenario and the claim. The seed, after the counts, is a starting number for random choices, which chapter 24 explains; this test makes none. A day at the limit brings the balance to 1,000,000, and the account may now hold 500,000.
 
 ## What the court could not see
 
-The court checked each rule of the declaration, and each one held. The ceiling is a number. The daily limit is a number. Each account has one limit. The author may change the ceiling.
+The court checked each rule of the declaration, and each one held. The ceiling is a number. The daily limit is a number. No account has two limits. The author may change the ceiling.
 
 No rule of the declaration relates a limit to the ceiling of its account. Each value, alone, is correct. The mistake is in what follows from the two together when the program runs: a day of payments that the limit allows leaves a balance that the account may not hold.
 
@@ -124,9 +124,9 @@ That is the reason for this chapter's principle. A gate that checks only rules k
 
 ## The evidence that a gate reads
 
-Look at what Testoor gave after the second refinement: a record that names the false claim, and a number, 1, which a program reads at the end of the run. A person reads the record. A gate, which is a program, reads the number, and the record if it needs the name of the claim.
+Look at what Testoor gave after the second refinement: a record that names the claim whose result was different, and a number, 1, which a program reads at the end of the run. A person reads the record. A gate, which is a program, reads the number, and the record if it needs the name of the claim.
 
-In this chapter you ran the court and the tests one after the other, by hand, and you read the two answers yourself. Part X shows the gate that asks Testoor as one of its checks: it finds the tests that a refinement concerns, runs them on the program as the refinement would leave it, and keeps or refuses the refinement on their record. That is what Testoor was made for, and the seven principles of this book, one in each of Parts II to VIII, are what make its record trustworthy.
+In this chapter you ran the court and the tests one after the other, by hand, and you read the two results yourself. Part X shows the gate that asks Testoor as one of its checks: it finds the tests that a refinement concerns, runs them on the program as the refinement would leave it, and keeps or refuses the refinement on their record. That is what Testoor was made for, and the seven principles of this book, one in each of Parts II to VIII, are what make its record trustworthy.
 
 ## What I chose not to do
 
@@ -138,7 +138,7 @@ I refused to give the gate a record of its own, apart from the one a person read
 
 The test of this chapter is the book's own: one claim, on one account, run after each refinement.
 
-Softanza's library, the large collection of ready-made code that Softanza's programs are built with, already holds a gate with a stage of evidence, in which the tests of a program are run on each refinement and their record decides; a guard, a test that the library keeps for itself, tests that gate with 35 claims on a small program written for it (the library's record, 1 December 2026). Part X shows that gate, and the cases of Haro's that Testoor runs.
+Softanza's library, the large collection of ready-made code that Softanza's programs are built with, already holds a gate with a stage of evidence, in which the tests of a program are run on each refinement and their record decides; a guard, a test that the library keeps for itself, tests that gate with 35 claims on a small program written for it (Softanza's library, commit c5c8f7628, measured on 29 November 2026). Part X shows that gate, and the cases of Haro's that Testoor runs.
 
 ## Where the usual way is better
 

@@ -6,7 +6,7 @@ title: Why the agentic era needs another way of programming
 subject: the agentic era
 says: "An AI agent can propose a thousand changes in an hour, and no person can read a thousand changes; a way of programming made for this era cannot depend on a person reading each one."
 stage:
-  built: "Testoor runs the tests of a folder and writes one record that a person and a program both read; the run of this chapter took less than a second"
+  built: "Testoor runs the tests of a folder and writes one record that a person and a program both read; the run of this chapter takes less than a second, which the page checks"
   designed: "in Haro, every change to a program made as a refinement and checked by one gate (Haro's tenth principle)"
   next: "the gate fed by Testoor's record on every refinement of a Haro program, as Part X shows for the cases that run today"
 status: draft
@@ -72,7 +72,7 @@ Now let a program judge the change. Run the tests again.
 ::: plate The same test, after the agent's change
 ```run
 > testoor walk first-test --prose
-KEPT        first-test/prices_narrated.haro  2 stops: 4 kept  (… s)
+KEPT        first-test/prices_narrated.haro  2 stops: 4 kept  (0.… s)
 owned 1 tours, run 1 (two figures, never summed)
   claims: 4 kept, 0 diverged, 0 unreached, 0 unjudged
   tours: 1 finished, 0 finished-timed, 0 not-started, 0 broke, 0 hung, 0 unreadable
@@ -84,7 +84,7 @@ In words: the test runs to its end, and its four claims are true. Testoor gives 
 
 The first line now says `KEPT`: the test ran to its end and every claim was true. The four claims are counted as `kept`. The test ended as `finished`, where it had ended as `broke`. And the last number is 0.
 
-The run took less than a second; the page prints its time as `…`, because a time changes from one run to the next. The same tests run again in about the same time for the next change, and for the thousandth.
+The run took less than a second: the page prints its time as `0.… s`, because the digits after the point change from one run to the next, and the book checks that the time begins with `0.`.
 
 ## What the run cannot say
 
@@ -129,9 +129,9 @@ And a team whose tests claim little gains little from running them a thousand ti
 
 ## What is built, what is designed
 
-Testoor runs the tests of a folder and writes one record, as text for a person and as data for a program. The run of this chapter took less than a second.
+Testoor runs the tests of a folder and writes one record, as text for a person and as data for a program. The run of this chapter takes less than a second, and the page checks it.
 
-In Haro, every change to a program is to be made as a refinement, checked by one gate: that is the tenth of Haro's founding principles, the rules that its design follows. Chapters 2 and 3 show how far it is built: Haro checks refinements today on the values that a language made with Haro marks as open to change. Part X shows Testoor's record at that gate, on Haro's own cases.
+In Haro, every change to a program is to be made as a refinement, checked by one gate: that is the tenth of Haro's founding principles, the rules that its design follows. Chapters 2 and 3 show how far it is built: Haro checks refinements today on the values that a language made with Haro marks as open to change. Feeding that gate with Testoor's record is the next step, and Part X shows where it stands.
 
 ## Try it yourself
 

@@ -7,7 +7,7 @@ subject: a declared language
 says: "In Haro, a person makes a new language for one subject by describing that subject. For the book of accounts of a bank, called its ledger, the description says three things: the kinds of things that the ledger holds, here accounts and daily limits; what each must record, such as an account's currency; and the rules between them, such as one daily limit for each account. This description is called a declaration. Each text written in the new language is called a sentence, such as the list of one bank's accounts, and Haro makes from the declaration a program that checks each sentence: it accepts the sentence, or refuses it and says which rule it breaks. Haro calls that program a court."
 stage:
   built: "a declaration is judged by Haro's meta-court; Haro's forge makes from it the language's court and its grammar; the court accepts a sentence, refuses one with the name of the rule it breaks, and reads a sentence back in the words the declaration gives; every run of this chapter"
-  designed: "the forge making, from the same declaration, the rest of what Haro's ninth principle lists: a printer, a knowledge graph, a grammar of questions, a narration, a runtime and one program for the whole language"
+  designed: "the forge making, from the same declaration, the rest of what Haro's ninth principle lists: a printer, a knowledge graph, a grammar of questions, a runtime and one program for the whole language"
   next: "sentences made from a declaration, and judged by its court, as a test of the whole language"
 status: draft
 ---
@@ -37,13 +37,13 @@ The language of ledgers is declared in one file, `ledger_v23.haro`. Here is its 
 
 Read it in three parts.
 
-The first `DEFINE` declares the kind `account`. Its `VERB` is the word that opens it in a ledger, `ACCOUNT`. Its `SEATS` are what each account must record: who holds it, a text; its currency, chosen from a list of currencies that the declaration gives earlier; and its ceiling, the highest amount that it may hold, a number. A seat is Haro's word for one part that a declaration of that kind must fill.
+The first `DEFINE` declares the kind `account`. Its `VERB` is the word that opens it in a ledger, `ACCOUNT`. Its `SEATS` are what each account must record: who holds it, a text; its currency, chosen from a list of currencies that the declaration gives earlier; and its ceiling, the highest amount that it may hold, a number. A seat is Haro's word for one part that a declaration of that kind fills.
 
 The second `DEFINE` declares the kind `limit`. Its seat `on` must name an account, and the declaration says what the court will say if it does not: the message, and its code, `NO_ACCOUNT`.
 
 The third `DEFINE` is a rule between the two kinds: a constraint. Its `WHEN` says when it applies: when an earlier limit applies to the same account as this one. Then the court refuses the ledger, with a message, a code, `ONE_LIMIT`, and the name of the rule of the bank that it rests on, which `CITES` gives. Its last line gives the reason in the bank's words; the walker that it names is the program that reads a ledger from top to bottom.
 
-Every declaration ends with its reason, in the bank's words. The file holds more, which other pages show: the list of currencies, at the end of this chapter; the refusals for words that a ledger may not use; the values that may change and who may change them, in chapter 2; the voice in which a ledger is read back, below; and the bank's charter, four general rules that every refusal must cite, in chapter 3.
+Every declaration ends with its reason, in the bank's words. The file holds more, which other pages show: the list of currencies, at the end of this chapter; the refusals for words that a ledger may not use; the values that may change and who may change them, in chapter 2; the voice in which a ledger is read back, below; and the bank's charter, four general rules that the ledger stands under, in chapter 3: a refusal that applies one of them names it.
 
 ## Judged before it exists
 
@@ -65,7 +65,7 @@ menus 1
 In words: the meta-court accepts the declaration, and counts what it declares: a language named `ledger`, two kinds, three refusals and one list of words.
 :::
 
-`ok` comes first: the declaration is a correct declaration. Then the meta-court reads it back: the name of the language and its version, then what it declares. Two kinds, `account` and `limit`. Three refusals with a name. One list of words, the currencies. The lines that the page prints as `…` count kinds of declarations that this language does not use.
+`ok` comes first: the declaration is a correct declaration. Then the meta-court reads it back: the name of the language and its version, then what it declares. Two kinds, `account` and `limit`. Three refusals with a name. One list of words, the currencies. The lines that the page prints as `…` give the declaration's other parts and counts.
 
 ## The court, made from the declaration
 
@@ -83,7 +83,7 @@ The point at the end of the command is the folder where the forge writes, here t
 
 `ledger_court.haro` is the court: a program in Haro that carries the declaration as tables and checks a sentence against them. Every run of chapters 2 and 3 used it. The court that this command writes is the same file, exactly, to the last character, as the one that Haro keeps in its folder; from here on, this chapter runs the court that you just made.
 
-`ledger.gbnf` is the grammar of the language: a description of its shape, in a form that another program can follow when it makes an AI model write text, so that a model asked to write a ledger writes text of the right shape. An AI model is a program that has learned from very large amounts of text, and then writes text of its own. Part IX of this book comes back to the grammar.
+`ledger.gbnf` is the grammar of the language: a description of its shape, in a form that another program can follow when it makes an AI model write text, so that a model asked to write a ledger writes text of the right shape. An AI model is a program that has learned from very large amounts of text, and then writes text of its own.
 
 ## A sentence accepted
 
@@ -101,7 +101,7 @@ count LIMIT 1
 
 ## A sentence refused
 
-Here is another ledger. Its first lines are those of chapter 2, and it adds a second limit on the account `main`. Here are its lines 14 to 18.
+Here is another ledger. It holds the account `main` and the limit of chapter 2, and it adds a second limit on `main`. Here are its lines 14 to 18.
 
 ```file ledger/bank_two_limits.ledger 14-18
 ```
@@ -138,7 +138,7 @@ petty is held by the branch in xof, up to 200000. The branch's cash box
 daily_cash holds main to 1000000 a day under the rule amount <= daily; broken, it says: A posting above the day's limit waits for the treasurer. No single day empties the treasury
 That is the whole ledger.
 ```
-In words: the court reads the ledger back as five sentences, the first and the last given by the declaration, one for each thing the ledger declares.
+In words: the court reads the ledger back as five sentences. The first and the last are given by the declaration; each of the three between them tells one thing that the ledger declares.
 :::
 
 A treasurer who does not read Haro reads this.
@@ -167,7 +167,7 @@ And a team that already has its formats described in a schema has nothing to tra
 
 A declaration is judged by Haro's meta-court. Haro's forge makes from it the language's court and its grammar. The court accepts a sentence, refuses one with the name of the rule it breaks, and reads a sentence back in the words that the declaration gives. Every run of this chapter shows it.
 
-The ninth of Haro's founding principles lists more that a declaration should give, among them a program that writes a sentence back out, and a graph of what the sentences declare. Today the forge makes the court and the grammar, and the court reads a sentence back, as this chapter shows; the rest is designed.
+The ninth of Haro's founding principles lists more that a declaration should give, among them a program that writes a sentence back out, and a graph of what the sentences declare. Today the forge makes the court and the grammar, and the court reads a sentence back, as this chapter shows; a program that writes a sentence back out and a graph of what the sentences declare are designed.
 
 ## Try it yourself
 

@@ -34,7 +34,8 @@ def filled(stem, body, record):
         at = b["end"]
         if b["kind"] == "run":
             verdict = "answered as printed" if r["verdict"] == "kept" else "DID NOT answer as printed"
-            out.append("```text\n" + b["text"] + "\n```\n\n*Run on " + run_day + ": " + ("printed as shown" if r["verdict"] == "kept" else verdict) + ".*")
+            out.append("```text\n" + b["text"] + "\n```\n\n*Run on " + run_day + ", with Haro's files at commit " + record["run"]["pin"][:7]
+                       + ": " + ("printed as shown" if r["verdict"] == "kept" else verdict) + ".*")
         elif b["kind"] == "save":
             out.append(f"*Save this as* `{b['path']}`*:*\n\n```text\n" + b["text"] + "\n```")
         elif b["kind"] == "file":
