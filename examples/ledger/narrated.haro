@@ -1,0 +1,22 @@
+# The four functions with which Softanza's library writes a test. Scenario names a situation, Given says what is given,
+# When says what is done, and Then says what must follow: the result the program gave, beside the result expected.
+
+func Scenario(tTitle)
+    print "SCENARIO: " + tTitle
+end
+
+func Given(tText)
+    print "  GIVEN " + tText
+end
+
+func When(tText)
+    print "  WHEN  " + tText
+end
+
+func Then(tText, xGot, xWanted)
+    if xGot = xWanted
+        print "  THEN  " + tText + "  [PASS]"
+    else
+        print "  THEN  " + tText + "  [FAIL]"
+    end
+end

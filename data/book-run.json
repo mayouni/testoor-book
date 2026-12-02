@@ -1,0 +1,48 @@
+{
+  "run": {
+    "date": "2 December 2026",
+    "stamp": "2026-12-02 11:13 UTC+01:00",
+    "pin": "854f02b25790fce771cbc65bf1da2a80b91c16c3",
+    "programs": {
+      "haro": "7705d92f04d8a149",
+      "testoor": "7d6ea146b7159e3d"
+    },
+    "examples": "1a40ad73b206"
+  },
+  "chapters": {
+    "en/00-introduction": {
+      "blocks": [
+        {
+          "hash": "2b208216a470",
+          "kind": "file",
+          "what": "first-test/prices.haro",
+          "verdict": "kept"
+        },
+        {
+          "hash": "bbae8f74de9d",
+          "kind": "file",
+          "what": "first-test/prices_narrated.haro",
+          "verdict": "kept"
+        },
+        {
+          "hash": "fdab65d514eb",
+          "kind": "run",
+          "what": "testoor walk first-test --prose",
+          "verdict": "kept",
+          "exit": 1
+        },
+        {
+          "hash": "0a3dacd77f59",
+          "kind": "run",
+          "what": "testoor walk first-test",
+          "verdict": "kept",
+          "exit": 1
+        }
+      ],
+      "runs": 2,
+      "kept": 2,
+      "ran": "2 December 2026",
+      "stamp": "2026-12-02 11:13 UTC+01:00"
+    }
+  }
+}
