@@ -1,0 +1,36 @@
+# A tone written as a sound file, in the WAV form that sound players read. ToneSamples() gives the samples of a pure
+# tone, two bytes each; WriteWav() writes them after a header of 44 bytes, which names, among other things, the rate at
+# which a player must play them, in samples a second. The samples do not carry their rate: only the header does.
+# Sin() of 0 gives the whole number 0, so Float() makes each result a float before it is multiplied.
+
+func Le16(nV)
+    nLo = nV % 256
+    nHi = Floor(nV / 256) % 256
+    return Char(nLo) + Char(nHi)
+end
+
+func Le32(nV)
+    return Le16(nV % 65536) + Le16(Floor(nV / 65536))
+end
+
+func ToneSamples(nRate, nHz, nSamples)
+    tOut = ""
+    fStep = 2.0f * 3.14159265f * Float(nHz) / Float(nRate)
+    for nI = 0 to nSamples - 1
+        nS = Floor(Float(Sin(Float(nI) * fStep)) * 8000.0f)
+        if nS < 0
+            nS = nS + 65536
+        end
+        tOut = tOut + Le16(nS)
+    end
+    return tOut
+end
+
+func WriteWav(tFile, nRate, tSamples)
+    nData = Len(tSamples)
+    tHead = "RIFF" + Le32(36 + nData) + "WAVE" + "fmt " + Le32(16) + Le16(1) + Le16(1) + Le32(nRate) + Le32(nRate * 2) + Le16(2) + Le16(16) + "data" + Le32(nData)
+    hF = FOpen(tFile, "wb")
+    FWrite(hF, tHead + tSamples)
+    FClose(hF)
+    return Len(tHead) + nData
+end

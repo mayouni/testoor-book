@@ -354,6 +354,26 @@
         "en/34-this-book-run-by-testoor"
       ],
       "readable": 1
+    },
+    {
+      "file": "src/en/35-a-persons-verdict-recorded.md",
+      "cwd": ".",
+      "argv": [
+        "python",
+        "tools/book_tour.py",
+        "en/35-a-persons-verdict-recorded"
+      ],
+      "readable": 1
+    },
+    {
+      "file": "src/en/36-four-mistakes-found-by-listening.md",
+      "cwd": ".",
+      "argv": [
+        "python",
+        "tools/book_tour.py",
+        "en/36-four-mistakes-found-by-listening"
+      ],
+      "readable": 1
     }
   ]
 }

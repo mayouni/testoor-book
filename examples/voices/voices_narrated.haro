@@ -1,0 +1,10 @@
+# The voices of Softanza's sound plane, as a person heard them. Whether a voice sounds human, or sings, is no number:
+# each claim below is settled by a person's verdict, kept in the registry perceptions.json, and stays unperceived until
+# a person has listened. The claims and their names are those of the library's own test of its voices.
+
+load "../first-test/narrated.haro"
+
+Scenario("the voices of the sound plane, as they were heard")
+ThenPerceived("SAPI's own voice sounds close to a human voice", "sound.sapi-voice-human")
+ThenPerceived("SAPI's voice retuned onto the note is singing", "sound.retuned-voice-sings")
+ThenPerceived("the formant voice is singing", "sound.formant-voice-sings")

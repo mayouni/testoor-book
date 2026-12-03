@@ -1,13 +1,13 @@
 {
   "run": {
     "date": "3 December 2026",
-    "stamp": "2026-12-03 11:13 UTC+01:00",
+    "stamp": "2026-12-03 12:11 UTC+01:00",
     "pin": "854f02b25790fce771cbc65bf1da2a80b91c16c3",
     "programs": {
       "haro": "72c788e093517d4c",
       "testoor": "88f212f340debc4b"
     },
-    "examples": "33f903bbb340"
+    "examples": "6eb7f0174da7"
   },
   "chapters": {
     "en/00-introduction": {
@@ -42,7 +42,7 @@
       "runs": 2,
       "kept": 2,
       "ran": "3 December 2026",
-      "stamp": "2026-12-03 11:03 UTC+01:00"
+      "stamp": "2026-12-03 12:01 UTC+01:00"
     },
     "en/01-why-the-agentic-era-needs-another-way": {
       "blocks": [
@@ -63,7 +63,7 @@
       "runs": 1,
       "kept": 1,
       "ran": "3 December 2026",
-      "stamp": "2026-12-03 11:03 UTC+01:00"
+      "stamp": "2026-12-03 12:01 UTC+01:00"
     },
     "en/02-a-refinement-and-its-gate": {
       "blocks": [
@@ -116,7 +116,7 @@
       "runs": 3,
       "kept": 3,
       "ran": "3 December 2026",
-      "stamp": "2026-12-03 11:03 UTC+01:00"
+      "stamp": "2026-12-03 12:01 UTC+01:00"
     },
     "en/03-haro-every-change-a-refinement": {
       "blocks": [
@@ -163,7 +163,7 @@
       "runs": 3,
       "kept": 3,
       "ran": "3 December 2026",
-      "stamp": "2026-12-03 11:03 UTC+01:00"
+      "stamp": "2026-12-03 12:01 UTC+01:00"
     },
     "en/04-haro-a-language-of-languages": {
       "blocks": [
@@ -231,7 +231,7 @@
       "runs": 6,
       "kept": 6,
       "ran": "3 December 2026",
-      "stamp": "2026-12-03 11:03 UTC+01:00"
+      "stamp": "2026-12-03 12:01 UTC+01:00"
     },
     "en/05-why-a-gate-needs-tests": {
       "blocks": [
@@ -285,7 +285,7 @@
       "runs": 4,
       "kept": 4,
       "ran": "3 December 2026",
-      "stamp": "2026-12-03 11:03 UTC+01:00"
+      "stamp": "2026-12-03 12:01 UTC+01:00"
     },
     "en/06-softanza-needed-it-first": {
       "blocks": [
@@ -300,7 +300,7 @@
       "runs": 1,
       "kept": 1,
       "ran": "3 December 2026",
-      "stamp": "2026-12-03 11:03 UTC+01:00"
+      "stamp": "2026-12-03 12:01 UTC+01:00"
     },
     "en/07-six-habits-testoor-does-not-follow": {
       "blocks": [
@@ -315,7 +315,7 @@
       "runs": 1,
       "kept": 1,
       "ran": "3 December 2026",
-      "stamp": "2026-12-03 11:03 UTC+01:00"
+      "stamp": "2026-12-03 12:01 UTC+01:00"
     },
     "en/08-a-test-read-as-a-tour": {
       "blocks": [
@@ -349,7 +349,7 @@
       "runs": 2,
       "kept": 2,
       "ran": "3 December 2026",
-      "stamp": "2026-12-03 11:03 UTC+01:00"
+      "stamp": "2026-12-03 12:01 UTC+01:00"
     },
     "en/09-your-first-test": {
       "blocks": [
@@ -408,7 +408,7 @@
       "runs": 3,
       "kept": 3,
       "ran": "3 December 2026",
-      "stamp": "2026-12-03 11:03 UTC+01:00"
+      "stamp": "2026-12-03 12:01 UTC+01:00"
     },
     "en/10-three-ways-of-writing-a-test": {
       "blocks": [
@@ -441,7 +441,7 @@
       "runs": 1,
       "kept": 1,
       "ran": "3 December 2026",
-      "stamp": "2026-12-03 11:03 UTC+01:00"
+      "stamp": "2026-12-03 12:01 UTC+01:00"
     },
     "en/11-expected-results-in-the-code": {
       "blocks": [
@@ -475,7 +475,7 @@
       "runs": 2,
       "kept": 2,
       "ran": "3 December 2026",
-      "stamp": "2026-12-03 11:03 UTC+01:00"
+      "stamp": "2026-12-03 12:01 UTC+01:00"
     },
     "en/12-the-librarys-tests-on-a-version": {
       "blocks": [
@@ -535,7 +535,7 @@
       "runs": 4,
       "kept": 4,
       "ran": "3 December 2026",
-      "stamp": "2026-12-03 11:03 UTC+01:00"
+      "stamp": "2026-12-03 12:01 UTC+01:00"
     },
     "en/13-five-verdicts-on-one-claim": {
       "blocks": [
@@ -575,7 +575,7 @@
       "runs": 2,
       "kept": 2,
       "ran": "3 December 2026",
-      "stamp": "2026-12-03 11:03 UTC+01:00"
+      "stamp": "2026-12-03 12:01 UTC+01:00"
     },
     "en/14-when-a-claim-is-false": {
       "blocks": [
@@ -628,7 +628,7 @@
       "runs": 3,
       "kept": 3,
       "ran": "3 December 2026",
-      "stamp": "2026-12-03 11:03 UTC+01:00"
+      "stamp": "2026-12-03 12:01 UTC+01:00"
     },
     "en/15-what-a-passing-tour-tells-you": {
       "blocks": [
@@ -686,7 +686,7 @@
       "runs": 2,
       "kept": 2,
       "ran": "3 December 2026",
-      "stamp": "2026-12-03 11:03 UTC+01:00"
+      "stamp": "2026-12-03 12:01 UTC+01:00"
     },
     "en/16-a-record-of-every-run": {
       "blocks": [
@@ -747,7 +747,7 @@
       "runs": 5,
       "kept": 5,
       "ran": "3 December 2026",
-      "stamp": "2026-12-03 11:03 UTC+01:00"
+      "stamp": "2026-12-03 12:01 UTC+01:00"
     },
     "en/17-the-same-verdicts-for-everyone": {
       "blocks": [
@@ -819,7 +819,7 @@
       "runs": 4,
       "kept": 4,
       "ran": "3 December 2026",
-      "stamp": "2026-12-03 11:03 UTC+01:00"
+      "stamp": "2026-12-03 12:01 UTC+01:00"
     },
     "en/18-functions-as-dots-calls-as-lines": {
       "blocks": [
@@ -853,7 +853,7 @@
       "runs": 2,
       "kept": 2,
       "ran": "3 December 2026",
-      "stamp": "2026-12-03 11:03 UTC+01:00"
+      "stamp": "2026-12-03 12:01 UTC+01:00"
     },
     "en/19-the-paths-that-a-tour-takes": {
       "blocks": [
@@ -920,7 +920,7 @@
       "runs": 5,
       "kept": 5,
       "ran": "3 December 2026",
-      "stamp": "2026-12-03 11:03 UTC+01:00"
+      "stamp": "2026-12-03 12:01 UTC+01:00"
     },
     "en/20-checking-the-graph-against-a-run": {
       "blocks": [
@@ -988,7 +988,7 @@
       "runs": 6,
       "kept": 6,
       "ran": "3 December 2026",
-      "stamp": "2026-12-03 11:03 UTC+01:00"
+      "stamp": "2026-12-03 12:01 UTC+01:00"
     },
     "en/21-which-tours-to-run-after-a-change": {
       "blocks": [
@@ -1043,7 +1043,7 @@
       "runs": 5,
       "kept": 5,
       "ran": "3 December 2026",
-      "stamp": "2026-12-03 11:03 UTC+01:00"
+      "stamp": "2026-12-03 12:01 UTC+01:00"
     },
     "en/22-what-can-make-two-runs-differ": {
       "blocks": [
@@ -1071,7 +1071,7 @@
       "runs": 2,
       "kept": 2,
       "ran": "3 December 2026",
-      "stamp": "2026-12-03 11:03 UTC+01:00"
+      "stamp": "2026-12-03 12:01 UTC+01:00"
     },
     "en/23-a-clock-that-the-test-sets": {
       "blocks": [
@@ -1131,7 +1131,7 @@
       "runs": 4,
       "kept": 4,
       "ran": "3 December 2026",
-      "stamp": "2026-12-03 11:03 UTC+01:00"
+      "stamp": "2026-12-03 12:01 UTC+01:00"
     },
     "en/24-a-seed-for-every-random-choice": {
       "blocks": [
@@ -1185,7 +1185,7 @@
       "runs": 4,
       "kept": 4,
       "ran": "3 December 2026",
-      "stamp": "2026-12-03 11:03 UTC+01:00"
+      "stamp": "2026-12-03 12:01 UTC+01:00"
     },
     "en/25-interruptions-of-a-run": {
       "blocks": [
@@ -1232,7 +1232,7 @@
       "runs": 3,
       "kept": 3,
       "ran": "3 December 2026",
-      "stamp": "2026-12-03 11:03 UTC+01:00"
+      "stamp": "2026-12-03 12:01 UTC+01:00"
     },
     "en/26-a-tour-that-does-not-set-what-it-depends-on": {
       "blocks": [
@@ -1286,7 +1286,7 @@
       "runs": 4,
       "kept": 4,
       "ran": "3 December 2026",
-      "stamp": "2026-12-03 11:03 UTC+01:00"
+      "stamp": "2026-12-03 12:01 UTC+01:00"
     },
     "en/27-six-grades-of-evidence": {
       "blocks": [
@@ -1348,7 +1348,7 @@
       "runs": 6,
       "kept": 6,
       "ran": "3 December 2026",
-      "stamp": "2026-12-03 11:03 UTC+01:00"
+      "stamp": "2026-12-03 12:01 UTC+01:00"
     },
     "en/28-true-for-many-inputs": {
       "blocks": [
@@ -1407,7 +1407,7 @@
       "runs": 3,
       "kept": 3,
       "ran": "3 December 2026",
-      "stamp": "2026-12-03 11:03 UTC+01:00"
+      "stamp": "2026-12-03 12:01 UTC+01:00"
     },
     "en/29-true-for-every-input-inside-a-limit": {
       "blocks": [
@@ -1479,7 +1479,7 @@
       "runs": 4,
       "kept": 4,
       "ran": "3 December 2026",
-      "stamp": "2026-12-03 11:03 UTC+01:00"
+      "stamp": "2026-12-03 12:01 UTC+01:00"
     },
     "en/30-proved-by-a-checker": {
       "blocks": [
@@ -1527,7 +1527,7 @@
       "runs": 4,
       "kept": 4,
       "ran": "3 December 2026",
-      "stamp": "2026-12-03 11:03 UTC+01:00"
+      "stamp": "2026-12-03 12:01 UTC+01:00"
     },
     "en/31-would-the-tours-find-a-mistake": {
       "blocks": [
@@ -1609,7 +1609,7 @@
       "runs": 8,
       "kept": 8,
       "ran": "3 December 2026",
-      "stamp": "2026-12-03 11:12 UTC+01:00"
+      "stamp": "2026-12-03 12:01 UTC+01:00"
     },
     "en/32-a-check-that-needs-no-expected-result": {
       "blocks": [
@@ -1702,7 +1702,7 @@
       "runs": 7,
       "kept": 7,
       "ran": "3 December 2026",
-      "stamp": "2026-12-03 11:12 UTC+01:00"
+      "stamp": "2026-12-03 12:01 UTC+01:00"
     },
     "en/33-how-testoors-verdicts-are-checked": {
       "blocks": [
@@ -1748,7 +1748,7 @@
       "runs": 2,
       "kept": 2,
       "ran": "3 December 2026",
-      "stamp": "2026-12-03 11:03 UTC+01:00"
+      "stamp": "2026-12-03 12:01 UTC+01:00"
     },
     "en/34-this-book-run-by-testoor": {
       "blocks": [
@@ -1762,7 +1762,122 @@
       "runs": 0,
       "kept": 0,
       "ran": "3 December 2026",
-      "stamp": "2026-12-03 11:03 UTC+01:00"
+      "stamp": "2026-12-03 12:01 UTC+01:00"
+    },
+    "en/35-a-persons-verdict-recorded": {
+      "blocks": [
+        {
+          "hash": "5f154cf0497f",
+          "kind": "file",
+          "what": "first-test/narrated.haro",
+          "verdict": "kept"
+        },
+        {
+          "hash": "d5bb17777137",
+          "kind": "file",
+          "what": "voices/voices_narrated.haro",
+          "verdict": "kept"
+        },
+        {
+          "hash": "4c3270a741bb",
+          "kind": "run",
+          "what": "testoor walk voices --prose",
+          "verdict": "kept",
+          "exit": 0
+        },
+        {
+          "hash": "70b51d190353",
+          "kind": "file",
+          "what": "voices/perceptions.json",
+          "verdict": "kept"
+        },
+        {
+          "hash": "3a3c87171c2d",
+          "kind": "run",
+          "what": "testoor walk voices --perceptions voices/perceptions.json --prose",
+          "verdict": "kept",
+          "exit": 0
+        },
+        {
+          "hash": "094bc2219db2",
+          "kind": "run",
+          "what": "testoor walk voices --perceptions voices/perceptions.json --json",
+          "verdict": "kept",
+          "exit": 0
+        },
+        {
+          "hash": "7dcd8e1b1af1",
+          "kind": "run",
+          "what": "testoor perceive voices/perceptions.json sound.formant-voice-sings --verdict yes",
+          "verdict": "kept",
+          "exit": 2
+        },
+        {
+          "hash": "60c01794ef76",
+          "kind": "run",
+          "what": "testoor perceive voices/mine.json voices.title-reads-well --verdict unperceived --sense sight --artefact \"the walk's account of voices/voices_narrated.haro\" --act \"read the scenario's title and say whether it reads well\" --due 2026-12-31",
+          "verdict": "kept",
+          "exit": 0
+        },
+        {
+          "hash": "d808462857ca",
+          "kind": "file",
+          "what": "voices/mine.json",
+          "verdict": "kept"
+        },
+        {
+          "hash": "a69e42d9b116",
+          "kind": "run",
+          "what": "testoor perceptions voices/perceptions.json --today 2026-12-03",
+          "verdict": "kept",
+          "exit": 0
+        },
+        {
+          "hash": "0f5c429a61cd",
+          "kind": "run",
+          "what": "testoor perceptions voices/perceptions.json --today 2027-01-02",
+          "verdict": "kept",
+          "exit": 0
+        }
+      ],
+      "runs": 7,
+      "kept": 7,
+      "ran": "3 December 2026",
+      "stamp": "2026-12-03 12:10 UTC+01:00"
+    },
+    "en/36-four-mistakes-found-by-listening": {
+      "blocks": [
+        {
+          "hash": "de86fc7067cb",
+          "kind": "file",
+          "what": "sound/tone.haro",
+          "verdict": "kept"
+        },
+        {
+          "hash": "935df33e6c05",
+          "kind": "save",
+          "what": "sound/tone_narrated.haro",
+          "verdict": "kept"
+        },
+        {
+          "hash": "7702e353ae34",
+          "kind": "run",
+          "what": "testoor walk sound --prose",
+          "verdict": "kept",
+          "exit": 0
+        },
+        {
+          "hash": "933188b92863",
+          "kind": "run",
+          "what": "testoor perceive sound/perceptions.json sound.tone-wrong --verdict unperceived --sense hearing --artefact sound/tone_wrong.wav --act \"play it and say whether it sounds for one second, at the pitch of a tuning fork's A\" --due 2026-12-31",
+          "verdict": "kept",
+          "exit": 0
+        }
+      ],
+      "runs": 2,
+      "kept": 2,
+      "ran": "3 December 2026",
+      "stamp": "2026-12-03 12:01 UTC+01:00"
     }
   }
 }

@@ -37,4 +37,10 @@ in that one folder, where Haro keeps its languages, their courts and their cases
   Chapter 33 judges it again with `testoor golden`.
 - `golden-changed/`: the same case again, byte for byte, which chapter 33 has the reader change, so that `golden/` stays
   as it was stored.
+- `voices/`: a test of three claims about the voices of Softanza's sound plane, which only a person can settle
+  (`voices_narrated.haro`, the claims and their names those of the library's own test of its voices), and the registry of
+  what a person said of them (`perceptions.json`): stzlib's `base/perceptions.json` at c29b4e240, its verdicts, people,
+  dates and words unchanged, each artefact named by the sound file that the person heard. Chapter 35 walks it.
+- `sound/tone.haro`: two functions that write a tone as a WAV sound file, the rate at which to play it named only in the
+  file's header. Chapter 36 writes the same second of tone with its own rate and with twice it.
 
