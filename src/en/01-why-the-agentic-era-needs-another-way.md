@@ -117,7 +117,7 @@ I refused to let an AI model judge a change. An AI model is the part of an AI ag
 
 ## The tests behind this chapter
 
-The test behind this chapter is the one you ran, and Testoor, which judged it, is tested as well. Testoor's program holds 192 tests of itself. Among them is a set of runs whose right verdicts a person decided once; they are stored, and compared line by line with each new run. All 192 passed on 3 December 2026, at the commit 60681ec3c of Softanza's library, a commit being one saved state of the library's files. Chapter 33 says how those stored verdicts work.
+The test behind this chapter is the one you ran, and Testoor, which judged it, is tested as well. Testoor's program holds 195 tests of itself. Among them is a set of runs whose right verdicts a person decided once; they are stored, and compared line by line with each new run. All 195 passed on 3 December 2026, at the commit fbff733f2 of Softanza's library, a commit being one saved state of the library's files. Chapter 33 says how those stored verdicts work.
 
 ## Where the usual way is better
 

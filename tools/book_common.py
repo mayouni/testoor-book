@@ -106,6 +106,8 @@ def blocks(body):
     ```file PATH [A-B]  a file of the working folder, shown as it is, lines A to B; the build reads it, never the page.
     ```graph PATH [RUN]  a graph record of the working folder, drawn as dots and lines (tools/book_graph.py); RUN, a walk's
                     record judged against it, fills each dot that a tour ran. Read, like a file, after the chapter's runs.
+    ```record PATH  Testoor's record of its run of this book, a file of the book's own (data/book-testoor.json, written by
+                    tools/book_testoor.py), printed as a table of the chapters with their verdicts and claims.
     """
     out = []
     for m in FENCE.finditer(body):
@@ -141,6 +143,8 @@ def blocks(body):
             run = info[2] if len(info) >= 3 else None
             out.append({**base, "kind": "graph", "path": info[1], "run": run,
                         "hash": block_hash(f"graph\n{info[1]}\n{run or ''}")})
+        elif kind == "record" and len(info) >= 2:
+            out.append({**base, "kind": "record", "path": info[1], "hash": block_hash(f"record\n{info[1]}")})
     return out
 
 

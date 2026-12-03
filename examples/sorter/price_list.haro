@@ -1,0 +1,45 @@
+# A list of prices with two operations, each written in three ways, as Softanza's library writes an operation:
+# Sort() changes the list itself, Sorted() gives the list in order and keeps the old one, and SortQ() changes the list and
+# gives back the object itself, so that another step can follow on the same line; Reverse, Reversed and ReverseQ do the
+# same for the reverse order.
+
+load "order.haro"
+
+class PriceList
+    vPrices = []
+
+    def init(vGiven)
+        vPrices = vGiven
+    end
+
+    def Content
+        return vPrices
+    end
+
+    def Sort
+        vPrices = InOrder(vPrices)
+    end
+
+    def Sorted
+        return InOrder(vPrices)
+    end
+
+    def SortQ
+        Sort()
+        return this
+    end
+
+    def Reverse
+        vPrices = Backwards(vPrices)
+    end
+
+    def Reversed
+        Reverse()
+        return vPrices
+    end
+
+    def ReverseQ
+        Reverse()
+        return this
+    end
+end

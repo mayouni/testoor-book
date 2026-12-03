@@ -1,0 +1,26 @@
+# Two functions on a list: InOrder gives a copy of it in order, from the smallest item to the largest, and Backwards a
+# copy of it from its last item to its first. Neither changes the list it is given.
+
+func InOrder(vItems)
+    vOut = vItems
+    nLen = Len(vOut)
+    for nI = 2 to nLen
+        nJ = nI
+        while nJ > 1 and vOut[nJ - 1] > vOut[nJ]
+            nKeep = vOut[nJ]
+            vOut[nJ] = vOut[nJ - 1]
+            vOut[nJ - 1] = nKeep
+            nJ = nJ - 1
+        end
+    end
+    return vOut
+end
+
+func Backwards(vItems)
+    vOut = []
+    nLen = Len(vItems)
+    for nI = nLen to 1 step -1
+        vOut + vItems[nI]
+    end
+    return vOut
+end

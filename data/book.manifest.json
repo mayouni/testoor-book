@@ -1,0 +1,359 @@
+{
+  "run": {
+    "by": "the build of the Testoor book",
+    "root": "src/en",
+    "topic": "the book"
+  },
+  "tours": [
+    {
+      "file": "src/en/00-introduction.md",
+      "cwd": ".",
+      "argv": [
+        "python",
+        "tools/book_tour.py",
+        "en/00-introduction"
+      ],
+      "readable": 1
+    },
+    {
+      "file": "src/en/01-why-the-agentic-era-needs-another-way.md",
+      "cwd": ".",
+      "argv": [
+        "python",
+        "tools/book_tour.py",
+        "en/01-why-the-agentic-era-needs-another-way"
+      ],
+      "readable": 1
+    },
+    {
+      "file": "src/en/02-a-refinement-and-its-gate.md",
+      "cwd": ".",
+      "argv": [
+        "python",
+        "tools/book_tour.py",
+        "en/02-a-refinement-and-its-gate"
+      ],
+      "readable": 1
+    },
+    {
+      "file": "src/en/03-haro-every-change-a-refinement.md",
+      "cwd": ".",
+      "argv": [
+        "python",
+        "tools/book_tour.py",
+        "en/03-haro-every-change-a-refinement"
+      ],
+      "readable": 1
+    },
+    {
+      "file": "src/en/04-haro-a-language-of-languages.md",
+      "cwd": ".",
+      "argv": [
+        "python",
+        "tools/book_tour.py",
+        "en/04-haro-a-language-of-languages"
+      ],
+      "readable": 1
+    },
+    {
+      "file": "src/en/05-why-a-gate-needs-tests.md",
+      "cwd": ".",
+      "argv": [
+        "python",
+        "tools/book_tour.py",
+        "en/05-why-a-gate-needs-tests"
+      ],
+      "readable": 1
+    },
+    {
+      "file": "src/en/06-softanza-needed-it-first.md",
+      "cwd": ".",
+      "argv": [
+        "python",
+        "tools/book_tour.py",
+        "en/06-softanza-needed-it-first"
+      ],
+      "readable": 1
+    },
+    {
+      "file": "src/en/07-six-habits-testoor-does-not-follow.md",
+      "cwd": ".",
+      "argv": [
+        "python",
+        "tools/book_tour.py",
+        "en/07-six-habits-testoor-does-not-follow"
+      ],
+      "readable": 1
+    },
+    {
+      "file": "src/en/08-a-test-read-as-a-tour.md",
+      "cwd": ".",
+      "argv": [
+        "python",
+        "tools/book_tour.py",
+        "en/08-a-test-read-as-a-tour"
+      ],
+      "readable": 1
+    },
+    {
+      "file": "src/en/09-your-first-test.md",
+      "cwd": ".",
+      "argv": [
+        "python",
+        "tools/book_tour.py",
+        "en/09-your-first-test"
+      ],
+      "readable": 1
+    },
+    {
+      "file": "src/en/10-three-ways-of-writing-a-test.md",
+      "cwd": ".",
+      "argv": [
+        "python",
+        "tools/book_tour.py",
+        "en/10-three-ways-of-writing-a-test"
+      ],
+      "readable": 1
+    },
+    {
+      "file": "src/en/11-expected-results-in-the-code.md",
+      "cwd": ".",
+      "argv": [
+        "python",
+        "tools/book_tour.py",
+        "en/11-expected-results-in-the-code"
+      ],
+      "readable": 1
+    },
+    {
+      "file": "src/en/12-the-librarys-tests-on-a-version.md",
+      "cwd": ".",
+      "argv": [
+        "python",
+        "tools/book_tour.py",
+        "en/12-the-librarys-tests-on-a-version"
+      ],
+      "readable": 1
+    },
+    {
+      "file": "src/en/13-five-verdicts-on-one-claim.md",
+      "cwd": ".",
+      "argv": [
+        "python",
+        "tools/book_tour.py",
+        "en/13-five-verdicts-on-one-claim"
+      ],
+      "readable": 1
+    },
+    {
+      "file": "src/en/14-when-a-claim-is-false.md",
+      "cwd": ".",
+      "argv": [
+        "python",
+        "tools/book_tour.py",
+        "en/14-when-a-claim-is-false"
+      ],
+      "readable": 1
+    },
+    {
+      "file": "src/en/15-what-a-passing-tour-tells-you.md",
+      "cwd": ".",
+      "argv": [
+        "python",
+        "tools/book_tour.py",
+        "en/15-what-a-passing-tour-tells-you"
+      ],
+      "readable": 1
+    },
+    {
+      "file": "src/en/16-a-record-of-every-run.md",
+      "cwd": ".",
+      "argv": [
+        "python",
+        "tools/book_tour.py",
+        "en/16-a-record-of-every-run"
+      ],
+      "readable": 1
+    },
+    {
+      "file": "src/en/17-the-same-verdicts-for-everyone.md",
+      "cwd": ".",
+      "argv": [
+        "python",
+        "tools/book_tour.py",
+        "en/17-the-same-verdicts-for-everyone"
+      ],
+      "readable": 1
+    },
+    {
+      "file": "src/en/18-functions-as-dots-calls-as-lines.md",
+      "cwd": ".",
+      "argv": [
+        "python",
+        "tools/book_tour.py",
+        "en/18-functions-as-dots-calls-as-lines"
+      ],
+      "readable": 1
+    },
+    {
+      "file": "src/en/19-the-paths-that-a-tour-takes.md",
+      "cwd": ".",
+      "argv": [
+        "python",
+        "tools/book_tour.py",
+        "en/19-the-paths-that-a-tour-takes"
+      ],
+      "readable": 1
+    },
+    {
+      "file": "src/en/20-checking-the-graph-against-a-run.md",
+      "cwd": ".",
+      "argv": [
+        "python",
+        "tools/book_tour.py",
+        "en/20-checking-the-graph-against-a-run"
+      ],
+      "readable": 1
+    },
+    {
+      "file": "src/en/21-which-tours-to-run-after-a-change.md",
+      "cwd": ".",
+      "argv": [
+        "python",
+        "tools/book_tour.py",
+        "en/21-which-tours-to-run-after-a-change"
+      ],
+      "readable": 1
+    },
+    {
+      "file": "src/en/22-what-can-make-two-runs-differ.md",
+      "cwd": ".",
+      "argv": [
+        "python",
+        "tools/book_tour.py",
+        "en/22-what-can-make-two-runs-differ"
+      ],
+      "readable": 1
+    },
+    {
+      "file": "src/en/23-a-clock-that-the-test-sets.md",
+      "cwd": ".",
+      "argv": [
+        "python",
+        "tools/book_tour.py",
+        "en/23-a-clock-that-the-test-sets"
+      ],
+      "readable": 1
+    },
+    {
+      "file": "src/en/24-a-seed-for-every-random-choice.md",
+      "cwd": ".",
+      "argv": [
+        "python",
+        "tools/book_tour.py",
+        "en/24-a-seed-for-every-random-choice"
+      ],
+      "readable": 1
+    },
+    {
+      "file": "src/en/25-interruptions-of-a-run.md",
+      "cwd": ".",
+      "argv": [
+        "python",
+        "tools/book_tour.py",
+        "en/25-interruptions-of-a-run"
+      ],
+      "readable": 1
+    },
+    {
+      "file": "src/en/26-a-tour-that-does-not-set-what-it-depends-on.md",
+      "cwd": ".",
+      "argv": [
+        "python",
+        "tools/book_tour.py",
+        "en/26-a-tour-that-does-not-set-what-it-depends-on"
+      ],
+      "readable": 1
+    },
+    {
+      "file": "src/en/27-six-grades-of-evidence.md",
+      "cwd": ".",
+      "argv": [
+        "python",
+        "tools/book_tour.py",
+        "en/27-six-grades-of-evidence"
+      ],
+      "readable": 1
+    },
+    {
+      "file": "src/en/28-true-for-many-inputs.md",
+      "cwd": ".",
+      "argv": [
+        "python",
+        "tools/book_tour.py",
+        "en/28-true-for-many-inputs"
+      ],
+      "readable": 1
+    },
+    {
+      "file": "src/en/29-true-for-every-input-inside-a-limit.md",
+      "cwd": ".",
+      "argv": [
+        "python",
+        "tools/book_tour.py",
+        "en/29-true-for-every-input-inside-a-limit"
+      ],
+      "readable": 1
+    },
+    {
+      "file": "src/en/30-proved-by-a-checker.md",
+      "cwd": ".",
+      "argv": [
+        "python",
+        "tools/book_tour.py",
+        "en/30-proved-by-a-checker"
+      ],
+      "readable": 1
+    },
+    {
+      "file": "src/en/31-would-the-tours-find-a-mistake.md",
+      "cwd": ".",
+      "argv": [
+        "python",
+        "tools/book_tour.py",
+        "en/31-would-the-tours-find-a-mistake"
+      ],
+      "readable": 1
+    },
+    {
+      "file": "src/en/32-a-check-that-needs-no-expected-result.md",
+      "cwd": ".",
+      "argv": [
+        "python",
+        "tools/book_tour.py",
+        "en/32-a-check-that-needs-no-expected-result"
+      ],
+      "readable": 1
+    },
+    {
+      "file": "src/en/33-how-testoors-verdicts-are-checked.md",
+      "cwd": ".",
+      "argv": [
+        "python",
+        "tools/book_tour.py",
+        "en/33-how-testoors-verdicts-are-checked"
+      ],
+      "readable": 1
+    },
+    {
+      "file": "src/en/34-this-book-run-by-testoor.md",
+      "cwd": ".",
+      "argv": [
+        "python",
+        "tools/book_tour.py",
+        "en/34-this-book-run-by-testoor"
+      ],
+      "readable": 1
+    }
+  ]
+}

@@ -16,7 +16,7 @@ import sys
 
 import markdown
 
-from book_common import CACHE, FENCE, ROOT, blocks, file_lines, load_json, sources, structure
+from book_common import CACHE, FENCE, HARO_PIN, ROOT, blocks, file_lines, load_json, sources, structure
 from book_graph import draw, words
 
 OUT = ROOT / "build" / "en"
@@ -81,11 +81,45 @@ def filled(stem, body, record, as_html=False):
                 out.append(f'<figure class="graph">{draw(graph, run, uid)}<figcaption>{conv_inline(said)}</figcaption></figure>')
             else:
                 out.append(said)
+        elif b["kind"] == "record":
+            out.append(record_table(b["path"]))
     out.append(body[at:])
     text = "".join(out)
     # a plate: ::: plate TITLE ... ::: becomes a titled block with its words
     text = re.sub(r"(?ms)^::: plate (.+?)\n(.*?)^:::[ \t]*$", lambda m: f"**{m.group(1).strip()}**\n\n{m.group(2).strip()}", text)
     return text
+
+
+def record_table(rel):
+    """Testoor's record of its run of the book, as a person reads it: the start of the manifest Testoor was given, then
+    the book's table of the record, one row for each chapter with its verdict and its claims, then the whole, with the
+    day of the run, Haro's pinned commit and the SHA-256 of the Testoor program that ran it."""
+    rec = json.loads((ROOT / rel).read_text(encoding="utf-8"))
+    meta = load_json("book-testoor.meta.json", {}) or {}
+    manifest = load_json("book.manifest.json", {}) or {}
+    titles = {f"src/en/{p.name}": (f"{m.get('number')}. " if m.get("number") not in (None, 0, "0") else "Introduction. ")
+              + m.get("title", p.stem) for p, m, _ in sources("en")}
+    head = ""
+    if manifest.get("tours"):
+        start = ('{"run": ' + json.dumps(manifest.get("run", {}), ensure_ascii=False) + ",\n \"tours\": [\n  "
+                 + json.dumps(manifest["tours"][0], ensure_ascii=False) + ",\n  …\n]}")
+        head = (f"*The start of the manifest that Testoor was given, `data/book.manifest.json`, which lists "
+                f"{len(manifest['tours'])} tours:*\n\n```text\n{start}\n```\n\n")
+    rows = ["| Chapter | Verdict | Claims true | Time |", "|---|---|---:|---:|"]
+    n_claims = n_true = n_kept = 0
+    for t in rec["tours"]:
+        total = t["kept"] + t["diverged"] + t["unreached"] + t["unjudged"]
+        n_claims += total
+        n_true += t["kept"]
+        n_kept += t["state"] == "kept"
+        rows.append(f"| {titles.get(t['file'], t['file'])} | `{t['state'].upper()}` | {t['kept']} of {total} | "
+                    f"{t['wall_ms'] / 1000:.1f} s |")
+    sums = meta.get("programs", {})
+    said = (f"*Testoor's record of its run of this book, `{rel}`, set out as a table: made on "
+            f"{meta.get('date', 'the day of the build')} with Haro's files at commit {HARO_PIN[:7]} and the Testoor "
+            f"program whose SHA-256 begins {sums.get('testoor', '')[:12]}: {len(rec['tours'])} tours, {n_kept} kept; "
+            f"{n_true} of {n_claims} claims true; Testoor's exit code {rec.get('exit')}.*")
+    return head + said + "\n\n" + "\n".join(rows)
 
 
 def conv_inline(text):

@@ -22,8 +22,8 @@ import shlex
 import subprocess
 import sys
 
-from book_common import (HARO_PIN, PROGRAMS, blocks, day, env_path, file_lines, fresh_copy, load_json, now, save_json,
-                         snapshot, sources, stamp)
+from book_common import (HARO_PIN, PROGRAMS, ROOT, blocks, day, env_path, file_lines, fresh_copy, load_json, now,
+                         save_json, snapshot, sources, stamp)
 
 
 def matches(expected, got):
@@ -108,6 +108,15 @@ def act(block, copy, exe):
                 return {"verdict": "differs", "why": f"{rel} is not JSON"}
             if key not in data:
                 return {"verdict": "differs", "why": f"{rel} holds no {key}"}
+        return {"verdict": "kept"}
+    if block["kind"] == "record":
+        # a file of the book's own: Testoor's record of its run of the book, written by tools/book_testoor.py
+        try:
+            data = json.loads((ROOT / block["path"]).read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return {"verdict": "differs", "why": f"{block['path']} is not there, or not JSON: run tools/book_testoor.py"}
+        if data.get("testoor") != "logbook" or not data.get("tours"):
+            return {"verdict": "differs", "why": f"{block['path']} is not Testoor's record of a run"}
         return {"verdict": "kept"}
     return {"verdict": "differs", "why": f"unknown block {block['kind']}"}
 

@@ -26,7 +26,15 @@ in that one folder, where Haro keeps its languages, their courts and their cases
 - `dice/`: two dice thrown at random and a throw stamped with the time read from `ClockNow()`. Chapters 22 to 26 run it.
 - `worker/collect.haro`: a program that collects a price at each step from a worker, a function standing for a second
   program, and starts it again when the clock face says it stopped. Chapter 25 runs it.
-- `testoor/testoor_input.haro`: Testoor's input file in Haro, byte for byte stzlib 7566bfd38
-  (`base/testoor/testoor_input.haro`): `TestoorInput()` reads the input that `testoor property` gives a run. Chapters 27
-  to 29 use it.
+- `testoor/testoor_input.haro`: Testoor's input file in Haro, byte for byte stzlib 3aaac8759
+  (`base/testoor/testoor_input.haro`): `TestoorInput()` reads the input that `testoor property` gives a run, and
+  `TestoorShown()` writes a value as JSON text, so that two values compare as texts. Chapters 27 to 29 and 32 use it.
+- `sorter/`: a class of the book, `PriceList`, whose two operations are each written in three ways, as Softanza's library
+  writes an operation (`price_list.haro`), and the two functions it orders a list with (`order.haro`). Chapter 32 checks
+  that the three ways agree.
+- `golden/H7_a_reported_error_is_not_a_break/`: one of Testoor's stored cases, byte for byte stzlib 61911b702
+  (`base/testoor/golden/haro/judge/`): what a Haro tour printed, how it ended, and the verdict a person decided for it.
+  Chapter 33 judges it again with `testoor golden`.
+- `golden-changed/`: the same case again, byte for byte, which chapter 33 has the reader change, so that `golden/` stays
+  as it was stored.
 

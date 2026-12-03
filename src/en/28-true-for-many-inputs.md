@@ -35,7 +35,7 @@ Here is the colleague's `Largest()`, from the folder `changed`. `nMax` starts at
 
 What must be true of the largest price of any list that holds at least one price? It must be one of the list's own prices. That claim does not name a list: it is true of every list, or `Largest()` is wrong. A test that makes it needs a list that it did not choose. Testoor gives it one at each run, and the test reads it with `TestoorInput()`, from Testoor's input file.
 
-```file testoor/testoor_input.haro 19-32
+```file testoor/testoor_input.haro 22-35
 ```
 
 `func` begins the function and `end` closes it. `TestoorInputText()` reads the input that Testoor gave this run: a text written in JSON, a format of text for data (chapter 16), held in an environment variable, `TESTOOR_INPUT`, a named value that a program passes to the programs it starts. `TestoorJsonRead()`, further down in the same file, turns that text into Haro values: a list of pairs, each a name and a value, the file calling each named input a dimension. The loop returns the value whose name the test asked for, and `Raise()` stops the run with a message when there is none.
@@ -157,7 +157,7 @@ I refused to let each programming language shrink in its own way. The candidates
 
 ## The tests behind this chapter
 
-Testoor's own tests check what this chapter says of it. The tests of Testoor's core check how a claim over many inputs is run, among them "a property that fails on one list is refuted by it, and no simpler list fails" and "a refuted property keeps the input as it was found, before the shrink, beside the counterexample"; others check the order of the candidates of a shrink, list by list and number by number. All 192 tests of the core passed on 3 December 2026, at commit 60681ec3c of Softanza's library, the collection of ready-made code that holds Testoor's own code. The input file has a test of its own in the same library, `base/test/testoor/testoor_input_narrated.haro`, which reads numbers, texts, lists within lists and the signs of a text: its 14 claims were all true on 2 December 2026, at commit 7566bfd38.
+Testoor's own tests check what this chapter says of it. The tests of Testoor's core check how a claim over many inputs is run, among them "a property that fails on one list is refuted by it, and no simpler list fails" and "a refuted property keeps the input as it was found, before the shrink, beside the counterexample"; others check the order of the candidates of a shrink, list by list and number by number. All 195 tests of the core passed on 3 December 2026, at commit fbff733f2 of Softanza's library, the collection of ready-made code that holds Testoor's own code. The input file has a test of its own in the same library, `base/test/testoor/testoor_input_narrated.haro`, which reads numbers, texts, lists within lists and the signs of a text: its 14 claims were all true on 2 December 2026, at commit 7566bfd38.
 
 ## Where the usual way is better
 
