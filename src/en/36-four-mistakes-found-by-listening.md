@@ -103,7 +103,7 @@ I refused to write a verdict for you. The page gives the arithmetic and records 
 
 ## The tests behind this chapter
 
-Two of the sound plane's repairs came with a test that can see them: a test times a buffer of 22050 samples a second against its own duration; and a test without a sound card checks that a five-second voice is silent after five seconds, its loudest sample 0, where after three seconds its loudest sample was still 0.500, half of full loudness. The demonstration was confirmed by the author listening (Softanza's voice plan). Testoor's own tests check the registry and the unperceived state, among its stored cases (chapter 33). Testoor's core, the main part of its program, passed its 195 tests on 3 December 2026, at commit fbff733f2 of Softanza's library, the collection of ready-made code that holds Testoor's own code.
+Two of the sound plane's repairs came with a test that can see them: a test times a buffer of 22050 samples a second against its own duration; and a test without a sound card checks that a five-second voice is silent after five seconds, its loudest sample 0, where after three seconds its loudest sample was still 0.500, half of full loudness. The demonstration was confirmed by the author listening (Softanza's voice plan). Testoor's own tests check the registry and the unperceived state, among its stored cases (chapter 33). Testoor's core, the main part of its program, passed its 195 tests on 3 December 2026, at commit 756f13669 of Softanza's library, the collection of ready-made code that holds Testoor's own code.
 
 ## Where the usual way is better
 

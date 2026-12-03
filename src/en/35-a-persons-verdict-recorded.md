@@ -140,7 +140,7 @@ I refused to fail a run on a claim that waits for a person. `unperceived` is a s
 
 ## The tests behind this chapter
 
-Testoor's own tests check what this chapter says of it. Among Testoor's stored cases (chapter 33) are two tours: one with a claim the run kept and three claims that a registry settles, yes, no and unperceived; and one made unperceived by its single unperceived claim. On 3 December 2026, at commit fbff733f2 of Softanza's library, the 195 tests of Testoor's core, the main part of its program, all passed. The library's own registry, `base/perceptions.json`, holds the three verdicts of this chapter, and its test of the voices, walked with it on 29 November 2026, read 2 kept and 1 unperceived (Testoor's protocol, the document that describes its records, version 3, section 6.13).
+Testoor's own tests check what this chapter says of it. Among Testoor's stored cases (chapter 33) are two tours: one with a claim the run kept and three claims that a registry settles, yes, no and unperceived; and one made unperceived by its single unperceived claim. On 3 December 2026, at commit 756f13669 of Softanza's library, the 195 tests of Testoor's core, the main part of its program, all passed. The library's own registry, `base/perceptions.json`, holds the three verdicts of this chapter, and its test of the voices, walked with it on 29 November 2026, read 2 kept and 1 unperceived (Testoor's protocol, the document that describes its records, version 3, section 6.13).
 
 ## Where the usual way is better
 

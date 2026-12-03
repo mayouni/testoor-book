@@ -374,6 +374,46 @@
         "en/36-four-mistakes-found-by-listening"
       ],
       "readable": 1
+    },
+    {
+      "file": "src/en/37-a-language-declared-in-haro-and-its-court.md",
+      "cwd": ".",
+      "argv": [
+        "python",
+        "tools/book_tour.py",
+        "en/37-a-language-declared-in-haro-and-its-court"
+      ],
+      "readable": 1
+    },
+    {
+      "file": "src/en/38-a-languages-cases-read-as-tours.md",
+      "cwd": ".",
+      "argv": [
+        "python",
+        "tools/book_tour.py",
+        "en/38-a-languages-cases-read-as-tours"
+      ],
+      "readable": 1
+    },
+    {
+      "file": "src/en/39-a-refusal-expected-by-its-name.md",
+      "cwd": ".",
+      "argv": [
+        "python",
+        "tools/book_tour.py",
+        "en/39-a-refusal-expected-by-its-name"
+      ],
+      "readable": 1
+    },
+    {
+      "file": "src/en/40-two-versions-of-haro-one-verdict.md",
+      "cwd": ".",
+      "argv": [
+        "python",
+        "tools/book_tour.py",
+        "en/40-two-versions-of-haro-one-verdict"
+      ],
+      "readable": 1
     }
   ]
 }

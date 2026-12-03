@@ -135,7 +135,7 @@ I refused to call a function proved because its tests passed. Grade 4 tried ever
 
 ## The tests behind this chapter
 
-Testoor's own tests check what this chapter says of Testoor, and Haro's own tests, in Haro's repository, check what its checker names. A test of Testoor's core, the main part of its program, checks that Testoor follows the checker's facts along the graph: "the facts followed on the graph: every caller varies, by what, through which chain". All 195 tests of the core passed on 3 December 2026, at commit fbff733f2 of Softanza's library, the collection of ready-made code that holds Testoor's own code.
+Testoor's own tests check what this chapter says of Testoor, and Haro's own tests, in Haro's repository, check what its checker names. A test of Testoor's core, the main part of its program, checks that Testoor follows the checker's facts along the graph: "the facts followed on the graph: every caller varies, by what, through which chain". All 195 tests of the core passed on 3 December 2026, at commit 756f13669 of Softanza's library, the collection of ready-made code that holds Testoor's own code.
 
 ## Where the usual way is better
 

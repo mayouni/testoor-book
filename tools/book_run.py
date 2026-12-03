@@ -22,8 +22,8 @@ import shlex
 import subprocess
 import sys
 
-from book_common import (HARO_PIN, PROGRAMS, ROOT, blocks, day, env_path, file_lines, fresh_copy, load_json, now,
-                         save_json, snapshot, sources, stamp)
+from book_common import (HARO_PIN, PROGRAMS, ROOT, blocks, checked_build, day, env_path, file_lines, fresh_copy,
+                         load_json, now, save_json, snapshot, sources, stamp)
 
 
 def matches(expected, got):
@@ -128,6 +128,9 @@ def main():
     snap = snapshot()
     t = now()
     sums = {k: hashlib.sha256(v.read_bytes()).hexdigest()[:16] for k, v in exe.items()}
+    twin = checked_build()
+    if twin is not None:
+        sums["haro_checked"] = hashlib.sha256(twin.read_bytes()).hexdigest()[:16]
     old = load_json("book-run.json", {}) or {}
     same = old.get("run", {}).get("pin") == HARO_PIN and old.get("run", {}).get("programs") == sums \
         and old.get("run", {}).get("examples") == (snap / ".examples-hash").read_text()

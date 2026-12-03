@@ -162,7 +162,7 @@ I refused to let a grade say more than its evidence. Grade 4 covers every input 
 
 ## The tests behind this chapter
 
-Testoor's own tests check what this chapter says of it. Among the earlier runs that Testoor keeps with the output a person once checked as right, and must print again exactly each time its tests run, are runs whose grades go from `named` to `exhausted`. The tests of Testoor's core, the main part of its program, include "a property walked one run per input: every list of up to three items of 0 or 1, fifteen of them, is grade 4". All 195 tests of the core passed on 3 December 2026, at commit fbff733f2 of Softanza's library, the collection of ready-made code that holds Testoor's own code, kept in a repository of its own.
+Testoor's own tests check what this chapter says of it. Among the earlier runs that Testoor keeps with the output a person once checked as right, and must print again exactly each time its tests run, are runs whose grades go from `named` to `exhausted`. The tests of Testoor's core, the main part of its program, include "a property walked one run per input: every list of up to three items of 0 or 1, fifteen of them, is grade 4". All 195 tests of the core passed on 3 December 2026, at commit 756f13669 of Softanza's library, the collection of ready-made code that holds Testoor's own code, kept in a repository of its own.
 
 ## Where the usual way is better
 

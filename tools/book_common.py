@@ -201,12 +201,32 @@ def examples_hash():
 
 
 def fresh_copy(snap, name):
-    """A copy of the working folder for one chapter's runs: what the programs write there stays there."""
+    """A copy of the working folder for one chapter's runs: what the programs write there stays there. Beside the copies
+    stands Haro's checked build where a reader's clone of Haro has it, `../vm/zig-out-safe/bin/` from `spike`, taken from
+    the Haro folder that HARO_REPO names, so a page can name it as a reader types it (chapter 40)."""
     copy = CACHE / "run" / name
     if copy.exists():
         shutil.rmtree(copy)
     shutil.copytree(snap, copy)
+    checked_build()
     return copy
+
+
+CHECKED = ("vm", "zig-out-safe", "bin")
+
+
+def checked_build():
+    """Haro's checked build, laid where `../vm/zig-out-safe/bin/` from a chapter's copy finds it; None when the Haro
+    folder holds none. The book names it as `haro.exe`, the build of the machine that makes the book."""
+    src_dir = env_path("HARO_REPO", "the folder of the Haro repository").joinpath(*CHECKED)
+    src = next((p for p in (src_dir / "haro.exe", src_dir / "haro") if p.is_file()), None)
+    if src is None:
+        return None
+    dst = (CACHE / "run").joinpath(*CHECKED) / src.name
+    if not dst.is_file() or dst.read_bytes() != src.read_bytes():
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(src, dst)
+    return dst
 
 
 def file_lines(folder, rel, first=None, last=None):

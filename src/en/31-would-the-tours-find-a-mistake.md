@@ -133,7 +133,7 @@ I refused to judge a mistake with a tour that gives another verdict even with no
 
 ## The tests behind this chapter
 
-Testoor keeps earlier runs, each with the output a person checked as right, and must give that output again each time its tests run; one is a program of five functions with mistakes put in it, walked on Haro, whose plan, copy and record of mutants are kept that way. All 195 tests of Testoor's core, the main part of its program, passed on 3 December 2026, at commit fbff733f2 of Softanza's library. On the library itself, on 29 November 2026, Testoor put 49 mistakes in 40 functions that many functions call and few tours ran, some functions having more than one `return`: 39 were found, 2 survived, 1 was inert, and 7 stood on lines that no run reached, in functions that ran by another path; a test written for the two survivors found them the same day (Testoor's protocol, version 3, section 6.11).
+Testoor keeps earlier runs, each with the output a person checked as right, and must give that output again each time its tests run; one is a program of five functions with mistakes put in it, walked on Haro, whose plan, copy and record of mutants are kept that way. All 195 tests of Testoor's core, the main part of its program, passed on 3 December 2026, at commit 756f13669 of Softanza's library. On the library itself, on 29 November 2026, Testoor put 49 mistakes in 40 functions that many functions call and few tours ran, some functions having more than one `return`: 39 were found, 2 survived, 1 was inert, and 7 stood on lines that no run reached, in functions that ran by another path; a test written for the two survivors found them the same day (Testoor's protocol, version 3, section 6.11).
 
 ## Where the usual way is better
 

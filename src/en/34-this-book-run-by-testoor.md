@@ -57,7 +57,7 @@ I refused to let the book give its own verdict. The book's programs decide each 
 
 ## The tests behind this chapter
 
-This chapter's test is the book. The record above is Testoor's, from the run of the day it names; the book's build also keeps a record of each block, in the book's file `data/book-run.json`, and the sentence under each run block is read from it. All 195 tests of Testoor's core, the main part of its program, passed on 3 December 2026, at commit fbff733f2 of Softanza's library, the collection of ready-made code that holds Testoor's own code.
+This chapter's test is the book. The record above is Testoor's, from the run of the day it names; the book's build also keeps a record of each block, in the book's file `data/book-run.json`, and the sentence under each run block is read from it. All 195 tests of Testoor's core, the main part of its program, passed on 3 December 2026, at commit 756f13669 of Softanza's library, the collection of ready-made code that holds Testoor's own code.
 
 ## Where the usual way is better
 

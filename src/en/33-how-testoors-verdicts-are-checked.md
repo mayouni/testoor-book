@@ -108,7 +108,7 @@ I refused to put the judge's code in a case. A case contains what the tour print
 
 ## The tests behind this chapter
 
-Testoor's own tests are this chapter's subject. Each time they run, the golden harness judges every case of `base/testoor/golden` in Softanza's library and compares 136 files of expected output, byte for byte. All 195 tests of the core passed on 3 December 2026, at commit fbff733f2 of Softanza's library, among them the test that compares Testoor's reading rules for Haro with this case's. Testoor's protocol, in its version 3, section 6.21, records eight one-line mistakes put on purpose into the file of Testoor's judge, one at a time, on 3 December 2026: all eight were found, seven by the stored cases, each making 2 to 74 of the 136 stored files differ, and the eighth, a tour that ends with the exit code 1 and prints no ending text read as finished, by another test of the core.
+Testoor's own tests are this chapter's subject. Each time they run, the golden harness judges every case of `base/testoor/golden` in Softanza's library and compares 136 files of expected output, byte for byte. All 195 tests of the core passed on 3 December 2026, at commit 756f13669 of Softanza's library, among them the test that compares Testoor's reading rules for Haro with this case's. Testoor's protocol, in its version 3, section 6.21, records eight one-line mistakes put on purpose into the file of Testoor's judge, one at a time, on 3 December 2026: all eight were found, seven by the stored cases, each making 2 to 74 of the 136 stored files differ, and the eighth, a tour that ends with the exit code 1 and prints no ending text read as finished, by another test of the core.
 
 ## Where the usual way is better
 
