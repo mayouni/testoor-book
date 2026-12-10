@@ -1,0 +1,5 @@
+-- team.evidence -- what this team asks of its tests before a refinement is kept.
+
+DEFINE POLICY team AS (
+  AGENT_FROM_TIER 2, TRUSTED_UNJUDGED allowed
+) RATIONALE "A mistake in a value of tier 2 or more reaches a customer, so a proposal below trusted needs every claim true there"

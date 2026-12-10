@@ -1,0 +1,100 @@
+# bank.haro -- what the bank's program does with the values of its ledger.
+
+# The ledger that the program reads: the one that a gate is judging, whose path Testoor gives in the variable
+# TESTOOR_SUBJECT, or the bank's own ledger when no gate runs.
+func Ledger
+    tPath = SysGet("TESTOOR_SUBJECT")
+    if tPath = ""
+        tPath = "../ledger/bank.ledger"
+    end
+    return Read(tPath)
+end
+
+# The number written after a word in a text: the first one, as a ledger writes it.
+func NumberAfter(tText, tWord)
+    nAt = SubStr(tText, tWord)
+    if nAt = 0
+        return -1
+    end
+    tDigits = ""
+    nI = nAt + Len(tWord)
+    nEnd = Len(tText)
+    while nI <= nEnd and IsDigit(tText[nI])
+        tDigits = tDigits + tText[nI]
+        nI++
+    end
+    return Number(tDigits)
+end
+
+# The text written between quotes after a word: the first one.
+func TextAfter(tText, tWord)
+    nAt = SubStr(tText, tWord + '"')
+    if nAt = 0
+        return ""
+    end
+    tFound = ""
+    nI = nAt + Len(tWord) + 1
+    nEnd = Len(tText)
+    while nI <= nEnd and tText[nI] != '"'
+        tFound = tFound + tText[nI]
+        nI++
+    end
+    return tFound
+end
+
+# The four values of the ledger that a refinement may change, each read by one function.
+func Ceiling
+    return NumberAfter(Ledger(), "CEILING ")
+end
+
+func Daily
+    return NumberAfter(Ledger(), "DAILY ")
+end
+
+func Rule
+    return TextAfter(Ledger(), "RULE ")
+end
+
+func Message
+    return TextAfter(Ledger(), "MESSAGE ")
+end
+
+# Whether the limit's rule allows a day's total, for the three ways of writing the rule that the program knows. A rule
+# written in another way allows nothing.
+func Allowed(nTotal)
+    tRule = Rule()
+    if tRule = "amount <= daily"
+        return nTotal <= Daily()
+    end
+    if tRule = "daily >= amount"
+        return Daily() >= nTotal
+    end
+    if tRule = "amount < daily"
+        return nTotal < Daily()
+    end
+    return false
+end
+
+# The balance at the end of a day: from zero, payments of one amount are posted while the rule allows the day's total.
+func BalanceAfterOneDay(nPayment)
+    nBalance = 0
+    while Allowed(nBalance + nPayment)
+        nBalance = nBalance + nPayment
+    end
+    return nBalance
+end
+
+# The room left under the account's ceiling after such a day.
+func RoomLeft(nPayment)
+    return Ceiling() - BalanceAfterOneDay(nPayment)
+end
+
+# The words that the bank says when a posting passes the day's limit.
+func Refusal
+    return Message()
+end
+
+# Who holds the first account of the ledger.
+func Holder
+    return TextAfter(Ledger(), "HOLDER ")
+end

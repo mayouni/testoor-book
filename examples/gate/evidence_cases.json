@@ -1,0 +1,23 @@
+{
+  "name": "the evidence policy, judged by its court",
+  "comment": "Written before the court was made. 'first' is a fragment of the first output line; 'record' is the record on the second line of a refused refinement.",
+  "cases": [
+    {
+      "id": "E1",
+      "name": "the team's policy is a sentence: one policy",
+      "verb": "check",
+      "args": ["gate/team.evidence"],
+      "first": "ok",
+      "counts": {"POLICY": 1}
+    },
+    {
+      "id": "E2",
+      "name": "an agent that proposes to be held from a higher tier is refused at the trust stage",
+      "verb": "refine",
+      "args": ["gate/team.evidence", "gate/weaker_llm.rfn"],
+      "refused": true,
+      "first": "trust: posture :llm below the required floor :trusted for 'team.AGENT_FROM_TIER'",
+      "record": {"code": "TRUST_FLOOR", "cites": ["rule:trust-floor", "article:6"]}
+    }
+  ]
+}

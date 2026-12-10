@@ -1,0 +1,9 @@
+load "bank.haro"
+load "../first-test/narrated.haro"
+
+Scenario("The words said when a posting passes the day's limit")
+Given("the limit's message, read from the ledger")
+Then("the words fit one line of a teller's screen, 80 characters", Len(Refusal()) <= 80, true)
+if SubStr(Refusal(), "waits") > 0
+    Then("words that promise a wait say for whom", SubStr(Refusal(), "for the treasurer") > 0, true)
+end

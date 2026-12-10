@@ -1,0 +1,6 @@
+{"points": [
+  {"seat": "CEILING", "read_by": ["Ceiling"], "tier": 3},
+  {"seat": "DAILY",   "read_by": ["Daily"],   "tier": 3},
+  {"seat": "RULE",    "read_by": ["Rule"],    "tier": 3},
+  {"seat": "MESSAGE", "read_by": ["Message"], "tier": 2}
+]}

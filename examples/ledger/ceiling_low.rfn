@@ -1,0 +1,7 @@
+-- ceiling_low.rfn -- the core banking system lowers the ceiling of the account main, at the point's floor.
+DEFINE REFINE lower_the_ceiling AS (
+  TARGET "main.CEILING", KIND knob,
+  FROM "5000000", TO "500000",
+  AUTHOR "the-core-banking-system", POSTURE external,
+  REASON "the treasury holds less cash this quarter; lower the ceiling"
+) RATIONALE "A ceiling is a knob an external actor may turn"

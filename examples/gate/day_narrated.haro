@@ -1,0 +1,8 @@
+load "bank.haro"
+load "../first-test/narrated.haro"
+
+Scenario("One day of payments on the account main")
+Given("the ceiling of main, its daily limit and the limit's rule, read from the ledger")
+When("payments of 100000 are posted while the rule allows the day's total")
+Then("a day at the limit posts ten payments", BalanceAfterOneDay(100000), 1000000)
+Then("the balance stays within the account's ceiling", RoomLeft(100000) >= 0, true)

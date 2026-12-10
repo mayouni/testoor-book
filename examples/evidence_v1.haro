@@ -1,0 +1,56 @@
+-- evidence_v1.haro -- the evidence that a team's gate asks of a refinement, declared as a language in Haro.
+-- A sentence of this language is a team's policy. The gate reads it through the court that Haro makes from this
+-- declaration, and a change to the policy is itself a refinement, judged by that court.
+
+DEFINE LANGUAGE evidence AS (
+  VERSION "0.1",
+  GRAMMAR "0.23",
+  COURT "gate/evidence_cases.json",
+  EXTENSION ".evidence"
+) RATIONALE "What a team asks of its tests before a refinement is kept, by who proposes it and by what a mistake would cost"
+
+-- ---- the menu --------------------------------------------------------------------------------
+
+DEFINE MENU answers AS (
+  WORDS [allowed, refused],
+  MESSAGE "TRUSTED_UNJUDGED is allowed or refused, not '{value}'",
+  CODE "ANSWER"
+) RATIONALE "A claim that could not be judged is either allowed or refused; nothing lies between"
+
+-- ---- the kind --------------------------------------------------------------------------------
+
+DEFINE DECLARATION policy AS (
+  VERB "POLICY",
+  SEATS [agent_from_tier: number, trusted_unjudged: answers]
+) RATIONALE "A policy: the tier from which a proposal below trusted needs every claim true, and whether a trusted author's may hold a claim that could not be judged"
+
+-- ---- the refusal -----------------------------------------------------------------------------
+
+DEFINE REFUSAL unknown_verb AS (
+  MESSAGE "The policy's verb set is closed: POLICY, nothing else.",
+  CODE "UNKNOWN_VERB"
+) RATIONALE "A verb the policy does not know is unparseable, not forbidden"
+
+-- ---- the refinement points: what may change, by whom -----------------------------------------
+
+DEFINE REFINE evidence AS (
+  POINTS [policy.agent_from_tier: knob, policy.trusted_unjudged: field],
+  FLOOR [policy.agent_from_tier: trusted, policy.trusted_unjudged: trusted]
+) RATIONALE "Only a trusted author changes what the gate asks: an agent cannot lower the evidence that is asked of it"
+
+-- ---- the voice -------------------------------------------------------------------------------
+
+DEFINE NARRATE evidence_voice AS (
+  OPENS "{file} is a policy of {count} declarations.",
+  SAYS [
+    policy: "{name} asks every claim true of a proposal below trusted, from tier {agent_from_tier}; a trusted author's claim that could not be judged is {trusted_unjudged}. {rationale}"
+  ],
+  ENDS "That is the whole policy.",
+  REFUSES "Stopped at line {line}: {message} ({code}; {cites})"
+) RATIONALE "The policy read back as the team would say it"
+
+-- ---- the constitution ------------------------------------------------------------------------
+
+DEFINE CONSTITUTION team_charter AS (
+  ARTICLES [explainability, reversibility, predictable_authority, trust_hierarchy]
+) RATIONALE "The four general rules this policy stands under: every refusal is told, every change can be undone, no agent rewrites a rule, and every point says what trust may change it"

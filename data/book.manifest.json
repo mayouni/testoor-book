@@ -414,6 +414,76 @@
         "en/40-two-versions-of-haro-one-verdict"
       ],
       "readable": 1
+    },
+    {
+      "file": "src/en/41-a-refinement-checked-by-haro-run-as-a-tour.md",
+      "cwd": ".",
+      "argv": [
+        "python",
+        "tools/book_tour.py",
+        "en/41-a-refinement-checked-by-haro-run-as-a-tour"
+      ],
+      "readable": 1
+    },
+    {
+      "file": "src/en/42-the-tours-that-a-refinement-concerns.md",
+      "cwd": ".",
+      "argv": [
+        "python",
+        "tools/book_tour.py",
+        "en/42-the-tours-that-a-refinement-concerns"
+      ],
+      "readable": 1
+    },
+    {
+      "file": "src/en/43-a-refinement-kept-on-its-evidence.md",
+      "cwd": ".",
+      "argv": [
+        "python",
+        "tools/book_tour.py",
+        "en/43-a-refinement-kept-on-its-evidence"
+      ],
+      "readable": 1
+    },
+    {
+      "file": "src/en/44-stronger-evidence-for-an-agents-refinement.md",
+      "cwd": ".",
+      "argv": [
+        "python",
+        "tools/book_tour.py",
+        "en/44-stronger-evidence-for-an-agents-refinement"
+      ],
+      "readable": 1
+    },
+    {
+      "file": "src/en/45-several-options-for-one-task-checked-to-agree.md",
+      "cwd": ".",
+      "argv": [
+        "python",
+        "tools/book_tour.py",
+        "en/45-several-options-for-one-task-checked-to-agree"
+      ],
+      "readable": 1
+    },
+    {
+      "file": "src/en/46-a-claim-that-an-agent-removed-or-rewrote.md",
+      "cwd": ".",
+      "argv": [
+        "python",
+        "tools/book_tour.py",
+        "en/46-a-claim-that-an-agent-removed-or-rewrote"
+      ],
+      "readable": 1
+    },
+    {
+      "file": "src/en/47-what-testoor-proposes-and-a-person-decides.md",
+      "cwd": ".",
+      "argv": [
+        "python",
+        "tools/book_tour.py",
+        "en/47-what-testoor-proposes-and-a-person-decides"
+      ],
+      "readable": 1
     }
   ]
 }
