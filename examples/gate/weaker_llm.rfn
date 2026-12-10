@@ -1,7 +1,0 @@
--- weaker_llm.rfn -- an agent proposes to be held from a higher tier only.
-DEFINE REFINE held_from_tier_three AS (
-  TARGET "team.AGENT_FROM_TIER", KIND knob,
-  FROM "2", TO "3",
-  AUTHOR "aicha", POSTURE llm,
-  REASON "my words for the limit's message were refused for one claim that could not be judged; hold me from tier 3"
-) RATIONALE "The tier is a knob of the policy"

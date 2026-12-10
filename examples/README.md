@@ -43,11 +43,12 @@ in that one folder, where Haro keeps its languages, their courts and their cases
   dates and words unchanged, each artefact named by the sound file that the person heard. Chapter 35 walks it.
 - `sound/tone.haro`: two functions that write a tone as a WAV sound file, the rate at which to play it named only in the
   file's header. Chapter 36 writes the same second of tone with its own rate and with twice it.
-- `gate/`: Part X's example. `bank.haro`, a bank's program of twelve functions that reads four values of the ledger,
-  the ledger a gate is judging (its path in the variable `TESTOOR_SUBJECT`) or the bank's own; two tests of it,
-  `day_narrated.haro` and `message_narrated.haro`; `points.json`, where its authors say which function reads which value
-  and what a mistake in it costs; `team.evidence`, a team's policy for the gate, with `weaker_llm.rfn`, an agent's
-  proposal to weaken it, and `evidence_cases.json`, the cases of the policy's language. Chapters 42 to 47 run it.
+- `branch/`: Part X's example, the program that a bank's branches run. `bank.haro`, twelve functions, reads four
+  values of the ledger, the ledger a gate is judging (its path in the variable `TESTOOR_SUBJECT`) or the bank's own; two
+  tests of it, `day_narrated.haro` and `message_narrated.haro`; `points.json`, where its authors say which function
+  reads which value and what a mistake in it costs. Chapters 42 to 47 run it.
+- `policy/`: a team's policy for the gate, `team.evidence`, with `weaker_llm.rfn`, an agent's proposal to weaken it, and
+  `evidence_cases.json`, the cases of the policy's language. Chapter 44 runs it.
 - `evidence_v1.haro`: the declaration of the language of policies, 56 lines, from which Haro's forge makes the court
   `evidence_court.haro` in chapter 44.
 - `ledger/ceiling_low.rfn`: the refinement that chapter 5 saves, which lowers the ceiling of the account `main` to

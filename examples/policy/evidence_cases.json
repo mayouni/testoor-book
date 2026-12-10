@@ -6,15 +6,15 @@
       "id": "E1",
       "name": "the team's policy is a sentence: one policy",
       "verb": "check",
-      "args": ["gate/team.evidence"],
+      "args": ["policy/team.evidence"],
       "first": "ok",
       "counts": {"POLICY": 1}
     },
     {
       "id": "E2",
-      "name": "an agent that proposes to be held from a higher tier is refused at the trust stage",
+      "name": "an agent that proposes a higher tier for the rule that applies to it is refused at the trust stage",
       "verb": "refine",
-      "args": ["gate/team.evidence", "gate/weaker_llm.rfn"],
+      "args": ["policy/team.evidence", "policy/weaker_llm.rfn"],
       "refused": true,
       "first": "trust: posture :llm below the required floor :trusted for 'team.AGENT_FROM_TIER'",
       "record": {"code": "TRUST_FLOOR", "cites": ["rule:trust-floor", "article:6"]}

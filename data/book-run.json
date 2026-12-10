@@ -1,14 +1,14 @@
 {
   "run": {
     "date": "10 December 2026",
-    "stamp": "2026-12-10 06:49 UTC+01:00",
+    "stamp": "2026-12-10 07:13 UTC+01:00",
     "pin": "854f02b25790fce771cbc65bf1da2a80b91c16c3",
     "programs": {
       "haro": "bcc85b6242ff192a",
-      "testoor": "b93f7c654a003a73",
+      "testoor": "c3a24f55cd14495f",
       "haro_checked": "04793b44f06ed497"
     },
-    "examples": "eb13deb13f0a"
+    "examples": "104f87ae537c"
   },
   "chapters": {
     "en/00-introduction": {
@@ -43,7 +43,7 @@
       "runs": 2,
       "kept": 2,
       "ran": "10 December 2026",
-      "stamp": "2026-12-10 06:43 UTC+01:00"
+      "stamp": "2026-12-10 07:06 UTC+01:00"
     },
     "en/01-why-the-agentic-era-needs-another-way": {
       "blocks": [
@@ -64,7 +64,7 @@
       "runs": 1,
       "kept": 1,
       "ran": "10 December 2026",
-      "stamp": "2026-12-10 06:43 UTC+01:00"
+      "stamp": "2026-12-10 07:06 UTC+01:00"
     },
     "en/02-a-refinement-and-its-gate": {
       "blocks": [
@@ -117,7 +117,7 @@
       "runs": 3,
       "kept": 3,
       "ran": "10 December 2026",
-      "stamp": "2026-12-10 06:43 UTC+01:00"
+      "stamp": "2026-12-10 07:06 UTC+01:00"
     },
     "en/03-haro-every-change-a-refinement": {
       "blocks": [
@@ -164,7 +164,7 @@
       "runs": 3,
       "kept": 3,
       "ran": "10 December 2026",
-      "stamp": "2026-12-10 06:43 UTC+01:00"
+      "stamp": "2026-12-10 07:06 UTC+01:00"
     },
     "en/04-haro-a-language-of-languages": {
       "blocks": [
@@ -232,7 +232,7 @@
       "runs": 6,
       "kept": 6,
       "ran": "10 December 2026",
-      "stamp": "2026-12-10 06:43 UTC+01:00"
+      "stamp": "2026-12-10 07:06 UTC+01:00"
     },
     "en/05-why-a-gate-needs-tests": {
       "blocks": [
@@ -286,7 +286,7 @@
       "runs": 4,
       "kept": 4,
       "ran": "10 December 2026",
-      "stamp": "2026-12-10 06:43 UTC+01:00"
+      "stamp": "2026-12-10 07:06 UTC+01:00"
     },
     "en/06-softanza-needed-it-first": {
       "blocks": [
@@ -301,7 +301,7 @@
       "runs": 1,
       "kept": 1,
       "ran": "10 December 2026",
-      "stamp": "2026-12-10 06:43 UTC+01:00"
+      "stamp": "2026-12-10 07:06 UTC+01:00"
     },
     "en/07-six-habits-testoor-does-not-follow": {
       "blocks": [
@@ -316,7 +316,7 @@
       "runs": 1,
       "kept": 1,
       "ran": "10 December 2026",
-      "stamp": "2026-12-10 06:43 UTC+01:00"
+      "stamp": "2026-12-10 07:06 UTC+01:00"
     },
     "en/08-a-test-read-as-a-tour": {
       "blocks": [
@@ -350,7 +350,7 @@
       "runs": 2,
       "kept": 2,
       "ran": "10 December 2026",
-      "stamp": "2026-12-10 06:43 UTC+01:00"
+      "stamp": "2026-12-10 07:06 UTC+01:00"
     },
     "en/09-your-first-test": {
       "blocks": [
@@ -409,7 +409,7 @@
       "runs": 3,
       "kept": 3,
       "ran": "10 December 2026",
-      "stamp": "2026-12-10 06:43 UTC+01:00"
+      "stamp": "2026-12-10 07:06 UTC+01:00"
     },
     "en/10-three-ways-of-writing-a-test": {
       "blocks": [
@@ -442,7 +442,7 @@
       "runs": 1,
       "kept": 1,
       "ran": "10 December 2026",
-      "stamp": "2026-12-10 06:43 UTC+01:00"
+      "stamp": "2026-12-10 07:06 UTC+01:00"
     },
     "en/11-expected-results-in-the-code": {
       "blocks": [
@@ -476,7 +476,7 @@
       "runs": 2,
       "kept": 2,
       "ran": "10 December 2026",
-      "stamp": "2026-12-10 06:43 UTC+01:00"
+      "stamp": "2026-12-10 07:06 UTC+01:00"
     },
     "en/12-the-librarys-tests-on-a-version": {
       "blocks": [
@@ -536,7 +536,7 @@
       "runs": 4,
       "kept": 4,
       "ran": "10 December 2026",
-      "stamp": "2026-12-10 06:43 UTC+01:00"
+      "stamp": "2026-12-10 07:06 UTC+01:00"
     },
     "en/13-five-verdicts-on-one-claim": {
       "blocks": [
@@ -576,7 +576,7 @@
       "runs": 2,
       "kept": 2,
       "ran": "10 December 2026",
-      "stamp": "2026-12-10 06:43 UTC+01:00"
+      "stamp": "2026-12-10 07:06 UTC+01:00"
     },
     "en/14-when-a-claim-is-false": {
       "blocks": [
@@ -629,7 +629,7 @@
       "runs": 3,
       "kept": 3,
       "ran": "10 December 2026",
-      "stamp": "2026-12-10 06:43 UTC+01:00"
+      "stamp": "2026-12-10 07:06 UTC+01:00"
     },
     "en/15-what-a-passing-tour-tells-you": {
       "blocks": [
@@ -687,7 +687,7 @@
       "runs": 2,
       "kept": 2,
       "ran": "10 December 2026",
-      "stamp": "2026-12-10 06:43 UTC+01:00"
+      "stamp": "2026-12-10 07:06 UTC+01:00"
     },
     "en/16-a-record-of-every-run": {
       "blocks": [
@@ -748,7 +748,7 @@
       "runs": 5,
       "kept": 5,
       "ran": "10 December 2026",
-      "stamp": "2026-12-10 06:43 UTC+01:00"
+      "stamp": "2026-12-10 07:06 UTC+01:00"
     },
     "en/17-the-same-verdicts-for-everyone": {
       "blocks": [
@@ -820,7 +820,7 @@
       "runs": 4,
       "kept": 4,
       "ran": "10 December 2026",
-      "stamp": "2026-12-10 06:43 UTC+01:00"
+      "stamp": "2026-12-10 07:06 UTC+01:00"
     },
     "en/18-functions-as-dots-calls-as-lines": {
       "blocks": [
@@ -854,7 +854,7 @@
       "runs": 2,
       "kept": 2,
       "ran": "10 December 2026",
-      "stamp": "2026-12-10 06:43 UTC+01:00"
+      "stamp": "2026-12-10 07:06 UTC+01:00"
     },
     "en/19-the-paths-that-a-tour-takes": {
       "blocks": [
@@ -921,7 +921,7 @@
       "runs": 5,
       "kept": 5,
       "ran": "10 December 2026",
-      "stamp": "2026-12-10 06:43 UTC+01:00"
+      "stamp": "2026-12-10 07:06 UTC+01:00"
     },
     "en/20-checking-the-graph-against-a-run": {
       "blocks": [
@@ -989,7 +989,7 @@
       "runs": 6,
       "kept": 6,
       "ran": "10 December 2026",
-      "stamp": "2026-12-10 06:43 UTC+01:00"
+      "stamp": "2026-12-10 07:06 UTC+01:00"
     },
     "en/21-which-tours-to-run-after-a-change": {
       "blocks": [
@@ -1044,7 +1044,7 @@
       "runs": 5,
       "kept": 5,
       "ran": "10 December 2026",
-      "stamp": "2026-12-10 06:43 UTC+01:00"
+      "stamp": "2026-12-10 07:06 UTC+01:00"
     },
     "en/22-what-can-make-two-runs-differ": {
       "blocks": [
@@ -1072,7 +1072,7 @@
       "runs": 2,
       "kept": 2,
       "ran": "10 December 2026",
-      "stamp": "2026-12-10 06:43 UTC+01:00"
+      "stamp": "2026-12-10 07:06 UTC+01:00"
     },
     "en/23-a-clock-that-the-test-sets": {
       "blocks": [
@@ -1132,7 +1132,7 @@
       "runs": 4,
       "kept": 4,
       "ran": "10 December 2026",
-      "stamp": "2026-12-10 06:43 UTC+01:00"
+      "stamp": "2026-12-10 07:06 UTC+01:00"
     },
     "en/24-a-seed-for-every-random-choice": {
       "blocks": [
@@ -1186,7 +1186,7 @@
       "runs": 4,
       "kept": 4,
       "ran": "10 December 2026",
-      "stamp": "2026-12-10 06:43 UTC+01:00"
+      "stamp": "2026-12-10 07:06 UTC+01:00"
     },
     "en/25-interruptions-of-a-run": {
       "blocks": [
@@ -1233,7 +1233,7 @@
       "runs": 3,
       "kept": 3,
       "ran": "10 December 2026",
-      "stamp": "2026-12-10 06:43 UTC+01:00"
+      "stamp": "2026-12-10 07:06 UTC+01:00"
     },
     "en/26-a-tour-that-does-not-set-what-it-depends-on": {
       "blocks": [
@@ -1287,7 +1287,7 @@
       "runs": 4,
       "kept": 4,
       "ran": "10 December 2026",
-      "stamp": "2026-12-10 06:43 UTC+01:00"
+      "stamp": "2026-12-10 07:06 UTC+01:00"
     },
     "en/27-six-grades-of-evidence": {
       "blocks": [
@@ -1349,7 +1349,7 @@
       "runs": 6,
       "kept": 6,
       "ran": "10 December 2026",
-      "stamp": "2026-12-10 06:43 UTC+01:00"
+      "stamp": "2026-12-10 07:06 UTC+01:00"
     },
     "en/28-true-for-many-inputs": {
       "blocks": [
@@ -1408,7 +1408,7 @@
       "runs": 3,
       "kept": 3,
       "ran": "10 December 2026",
-      "stamp": "2026-12-10 06:43 UTC+01:00"
+      "stamp": "2026-12-10 07:06 UTC+01:00"
     },
     "en/29-true-for-every-input-inside-a-limit": {
       "blocks": [
@@ -1480,7 +1480,7 @@
       "runs": 4,
       "kept": 4,
       "ran": "10 December 2026",
-      "stamp": "2026-12-10 06:43 UTC+01:00"
+      "stamp": "2026-12-10 07:06 UTC+01:00"
     },
     "en/30-proved-by-a-checker": {
       "blocks": [
@@ -1528,7 +1528,7 @@
       "runs": 4,
       "kept": 4,
       "ran": "10 December 2026",
-      "stamp": "2026-12-10 06:43 UTC+01:00"
+      "stamp": "2026-12-10 07:06 UTC+01:00"
     },
     "en/31-would-the-tours-find-a-mistake": {
       "blocks": [
@@ -1610,7 +1610,7 @@
       "runs": 8,
       "kept": 8,
       "ran": "10 December 2026",
-      "stamp": "2026-12-10 06:43 UTC+01:00"
+      "stamp": "2026-12-10 07:06 UTC+01:00"
     },
     "en/32-a-check-that-needs-no-expected-result": {
       "blocks": [
@@ -1703,7 +1703,7 @@
       "runs": 7,
       "kept": 7,
       "ran": "10 December 2026",
-      "stamp": "2026-12-10 06:43 UTC+01:00"
+      "stamp": "2026-12-10 07:06 UTC+01:00"
     },
     "en/33-how-testoors-verdicts-are-checked": {
       "blocks": [
@@ -1749,7 +1749,7 @@
       "runs": 2,
       "kept": 2,
       "ran": "10 December 2026",
-      "stamp": "2026-12-10 06:43 UTC+01:00"
+      "stamp": "2026-12-10 07:06 UTC+01:00"
     },
     "en/34-this-book-run-by-testoor": {
       "blocks": [
@@ -1763,7 +1763,7 @@
       "runs": 0,
       "kept": 0,
       "ran": "10 December 2026",
-      "stamp": "2026-12-10 06:43 UTC+01:00"
+      "stamp": "2026-12-10 07:06 UTC+01:00"
     },
     "en/35-a-persons-verdict-recorded": {
       "blocks": [
@@ -1844,7 +1844,7 @@
       "runs": 7,
       "kept": 7,
       "ran": "10 December 2026",
-      "stamp": "2026-12-10 06:43 UTC+01:00"
+      "stamp": "2026-12-10 07:06 UTC+01:00"
     },
     "en/36-four-mistakes-found-by-listening": {
       "blocks": [
@@ -1878,7 +1878,7 @@
       "runs": 2,
       "kept": 2,
       "ran": "10 December 2026",
-      "stamp": "2026-12-10 06:43 UTC+01:00"
+      "stamp": "2026-12-10 07:06 UTC+01:00"
     },
     "en/37-a-language-declared-in-haro-and-its-court": {
       "blocks": [
@@ -1931,7 +1931,7 @@
       "runs": 3,
       "kept": 3,
       "ran": "10 December 2026",
-      "stamp": "2026-12-10 06:43 UTC+01:00"
+      "stamp": "2026-12-10 07:06 UTC+01:00"
     },
     "en/38-a-languages-cases-read-as-tours": {
       "blocks": [
@@ -1972,7 +1972,7 @@
       "runs": 3,
       "kept": 3,
       "ran": "10 December 2026",
-      "stamp": "2026-12-10 06:43 UTC+01:00"
+      "stamp": "2026-12-10 07:06 UTC+01:00"
     },
     "en/39-a-refusal-expected-by-its-name": {
       "blocks": [
@@ -1999,7 +1999,7 @@
       "runs": 1,
       "kept": 1,
       "ran": "10 December 2026",
-      "stamp": "2026-12-10 06:43 UTC+01:00"
+      "stamp": "2026-12-10 07:06 UTC+01:00"
     },
     "en/40-two-versions-of-haro-one-verdict": {
       "blocks": [
@@ -2021,7 +2021,7 @@
       "runs": 2,
       "kept": 2,
       "ran": "10 December 2026",
-      "stamp": "2026-12-10 06:43 UTC+01:00"
+      "stamp": "2026-12-10 07:06 UTC+01:00"
     },
     "en/41-a-refinement-checked-by-haro-run-as-a-tour": {
       "blocks": [
@@ -2032,7 +2032,7 @@
           "verdict": "kept"
         },
         {
-          "hash": "9e7199faa758",
+          "hash": "1db275bea861",
           "kind": "run",
           "what": "haro ledger_court.haro refine ledger/bank.ledger ledger/ceiling_llm.rfn",
           "verdict": "kept",
@@ -2068,88 +2068,106 @@
       "runs": 3,
       "kept": 3,
       "ran": "10 December 2026",
-      "stamp": "2026-12-10 06:43 UTC+01:00"
+      "stamp": "2026-12-10 07:06 UTC+01:00"
     },
     "en/42-the-tours-that-a-refinement-concerns": {
       "blocks": [
         {
-          "hash": "cffa71eb6941",
+          "hash": "c9e594dfa2ee",
           "kind": "file",
-          "what": "gate/bank.haro",
+          "what": "ledger/bank.ledger",
           "verdict": "kept"
         },
         {
-          "hash": "8c32d5b7598d",
+          "hash": "d4d10ea02c4c",
           "kind": "file",
-          "what": "gate/bank.haro",
+          "what": "branch/bank.haro",
           "verdict": "kept"
         },
         {
-          "hash": "1d85bb81941b",
+          "hash": "ad99170c5fb6",
           "kind": "file",
-          "what": "gate/day_narrated.haro",
+          "what": "branch/bank.haro",
           "verdict": "kept"
         },
         {
-          "hash": "2cfa87358f86",
+          "hash": "fd89603789c9",
           "kind": "file",
-          "what": "gate/points.json",
+          "what": "branch/day_narrated.haro",
           "verdict": "kept"
         },
         {
-          "hash": "def14536f20b",
+          "hash": "225bd0d2f3de",
+          "kind": "file",
+          "what": "branch/points.json",
+          "verdict": "kept"
+        },
+        {
+          "hash": "4ea2dc12f2d3",
           "kind": "run",
-          "what": "testoor graph gate/bank.haro --out gate.graph.json",
+          "what": "testoor graph branch/bank.haro --out branch.graph.json",
           "verdict": "kept",
           "exit": 0
         },
         {
-          "hash": "ff18f5831c2f",
+          "hash": "fcb076c99434",
           "kind": "graph",
-          "what": "gate.graph.json",
+          "what": "branch.graph.json",
           "verdict": "kept"
         },
         {
-          "hash": "6e909f84a4ff",
+          "hash": "2651235299b4",
           "kind": "run",
-          "what": "testoor impact gate.graph.json --changed Ceiling --tours gate",
+          "what": "testoor impact branch.graph.json --changed Ceiling --tours branch",
           "verdict": "kept",
           "exit": 0
         },
         {
-          "hash": "75f86d000c7c",
+          "hash": "90ce4fd4da30",
           "kind": "run",
-          "what": "testoor gate ledger_court.haro ledger/bank.ledger ledger/ceiling_external.rfn --tours gate --graph gate.graph.json --points gate/points.json",
+          "what": "testoor gate ledger_court.haro ledger/bank.ledger ledger/ceiling_external.rfn --tours branch --graph branch.graph.json --points branch/points.json",
           "verdict": "kept",
           "exit": 0
         },
         {
-          "hash": "6e0982bac662",
+          "hash": "deeeb5c2370c",
           "kind": "file",
-          "what": "gate/bank.haro",
+          "what": "branch/bank.haro",
           "verdict": "kept"
         }
       ],
       "runs": 3,
       "kept": 3,
       "ran": "10 December 2026",
-      "stamp": "2026-12-10 06:43 UTC+01:00"
+      "stamp": "2026-12-10 07:06 UTC+01:00"
     },
     "en/43-a-refinement-kept-on-its-evidence": {
       "blocks": [
         {
-          "hash": "def14536f20b",
+          "hash": "4ea2dc12f2d3",
           "kind": "run",
-          "what": "testoor graph gate/bank.haro --out gate.graph.json",
+          "what": "testoor graph branch/bank.haro --out branch.graph.json",
           "verdict": "kept",
           "exit": 0
         },
         {
-          "hash": "75f86d000c7c",
+          "hash": "110f0d91764d",
+          "kind": "file",
+          "what": "branch/day_narrated.haro",
+          "verdict": "kept"
+        },
+        {
+          "hash": "90ce4fd4da30",
           "kind": "run",
-          "what": "testoor gate ledger_court.haro ledger/bank.ledger ledger/ceiling_external.rfn --tours gate --graph gate.graph.json --points gate/points.json",
+          "what": "testoor gate ledger_court.haro ledger/bank.ledger ledger/ceiling_external.rfn --tours branch --graph branch.graph.json --points branch/points.json",
           "verdict": "kept",
           "exit": 0
+        },
+        {
+          "hash": "85e5aa1ebd60",
+          "kind": "file",
+          "what": "ledger/bank.ledger.evidence.json",
+          "verdict": "kept"
         },
         {
           "hash": "9b2191fb8eb1",
@@ -2165,9 +2183,9 @@
           "verdict": "kept"
         },
         {
-          "hash": "e2ad58de411d",
+          "hash": "cabcb71296f4",
           "kind": "run",
-          "what": "testoor gate ledger_court.haro ledger/bank.ledger ledger/ceiling_low.rfn --tours gate --graph gate.graph.json --points gate/points.json",
+          "what": "testoor gate ledger_court.haro ledger/bank.ledger ledger/ceiling_low.rfn --tours branch --graph branch.graph.json --points branch/points.json",
           "verdict": "kept",
           "exit": 1
         },
@@ -2184,21 +2202,40 @@
           "what": "haro ledger_court.haro refine ledger/bank.ledger.refined ledger/bank.ledger.revert.rfn",
           "verdict": "kept",
           "exit": 0
+        },
+        {
+          "hash": "c1b1ca41f7ed",
+          "kind": "run",
+          "what": "haro ledger_court.haro check ledger/bank.ledger.refined.refined",
+          "verdict": "kept",
+          "exit": 0
         }
       ],
-      "runs": 6,
-      "kept": 6,
+      "runs": 7,
+      "kept": 7,
       "ran": "10 December 2026",
-      "stamp": "2026-12-10 06:43 UTC+01:00"
+      "stamp": "2026-12-10 07:06 UTC+01:00"
     },
     "en/44-stronger-evidence-for-an-agents-refinement": {
       "blocks": [
         {
-          "hash": "def14536f20b",
+          "hash": "4ea2dc12f2d3",
           "kind": "run",
-          "what": "testoor graph gate/bank.haro --out gate.graph.json",
+          "what": "testoor graph branch/bank.haro --out branch.graph.json",
           "verdict": "kept",
           "exit": 0
+        },
+        {
+          "hash": "225bd0d2f3de",
+          "kind": "file",
+          "what": "branch/points.json",
+          "verdict": "kept"
+        },
+        {
+          "hash": "4b8443e1af0d",
+          "kind": "file",
+          "what": "evidence_v1.haro",
+          "verdict": "kept"
         },
         {
           "hash": "e7e334096848",
@@ -2220,22 +2257,22 @@
           "exit": 0
         },
         {
-          "hash": "87a364a8bd93",
+          "hash": "394090a1814a",
           "kind": "file",
-          "what": "gate/team.evidence",
+          "what": "policy/team.evidence",
           "verdict": "kept"
         },
         {
-          "hash": "4e97be0d2ef0",
+          "hash": "8586f7074e56",
           "kind": "run",
-          "what": "haro evidence_court.haro check gate/team.evidence",
+          "what": "haro evidence_court.haro check policy/team.evidence",
           "verdict": "kept",
           "exit": 0
         },
         {
-          "hash": "a2a776585920",
+          "hash": "bad5330589c1",
           "kind": "file",
-          "what": "gate/message_narrated.haro",
+          "what": "branch/message_narrated.haro",
           "verdict": "kept"
         },
         {
@@ -2245,9 +2282,9 @@
           "verdict": "kept"
         },
         {
-          "hash": "838a5b2d1dbd",
+          "hash": "bfb0b305d659",
           "kind": "run",
-          "what": "testoor gate ledger_court.haro ledger/bank.ledger ledger/message_llm.rfn --tours gate --graph gate.graph.json --points gate/points.json --policy gate/team.evidence --policy-court evidence_court.haro",
+          "what": "testoor gate ledger_court.haro ledger/bank.ledger ledger/message_llm.rfn --tours branch --graph branch.graph.json --points branch/points.json --policy policy/team.evidence --policy-court evidence_court.haro",
           "verdict": "kept",
           "exit": 1
         },
@@ -2258,29 +2295,29 @@
           "verdict": "kept"
         },
         {
-          "hash": "0fdbde798980",
+          "hash": "949df5663408",
           "kind": "run",
-          "what": "testoor gate ledger_court.haro ledger/bank.ledger ledger/message_trusted.rfn --tours gate --graph gate.graph.json --points gate/points.json --policy gate/team.evidence --policy-court evidence_court.haro",
+          "what": "testoor gate ledger_court.haro ledger/bank.ledger ledger/message_trusted.rfn --tours branch --graph branch.graph.json --points branch/points.json --policy policy/team.evidence --policy-court evidence_court.haro",
           "verdict": "kept",
           "exit": 0
         },
         {
-          "hash": "5a8c7d90e698",
+          "hash": "f91c5ee3e4b8",
           "kind": "file",
-          "what": "gate/weaker_llm.rfn",
+          "what": "policy/weaker_llm.rfn",
           "verdict": "kept"
         },
         {
-          "hash": "0c379977865d",
+          "hash": "716888dd15f1",
           "kind": "run",
-          "what": "haro evidence_court.haro refine gate/team.evidence gate/weaker_llm.rfn",
+          "what": "haro evidence_court.haro refine policy/team.evidence policy/weaker_llm.rfn",
           "verdict": "kept",
           "exit": 0
         },
         {
-          "hash": "aa7111fd5861",
+          "hash": "4af3ff718db2",
           "kind": "run",
-          "what": "testoor cases gate/evidence_cases.json",
+          "what": "testoor cases policy/evidence_cases.json",
           "verdict": "kept",
           "exit": 0
         }
@@ -2288,21 +2325,27 @@
       "runs": 7,
       "kept": 7,
       "ran": "10 December 2026",
-      "stamp": "2026-12-10 06:43 UTC+01:00"
+      "stamp": "2026-12-10 07:06 UTC+01:00"
     },
     "en/45-several-options-for-one-task-checked-to-agree": {
       "blocks": [
         {
-          "hash": "def14536f20b",
+          "hash": "4ea2dc12f2d3",
           "kind": "run",
-          "what": "testoor graph gate/bank.haro --out gate.graph.json",
+          "what": "testoor graph branch/bank.haro --out branch.graph.json",
           "verdict": "kept",
           "exit": 0
         },
         {
-          "hash": "0219d0176f20",
+          "hash": "0473417cc556",
           "kind": "file",
-          "what": "gate/bank.haro",
+          "what": "branch/bank.haro",
+          "verdict": "kept"
+        },
+        {
+          "hash": "110f0d91764d",
+          "kind": "file",
+          "what": "branch/day_narrated.haro",
           "verdict": "kept"
         },
         {
@@ -2312,16 +2355,16 @@
           "verdict": "kept"
         },
         {
-          "hash": "4917fb163364",
+          "hash": "bb2a6f487919",
           "kind": "run",
-          "what": "testoor gate ledger_court.haro ledger/bank.ledger ledger/rule_trusted.rfn --tours gate --graph gate.graph.json --points gate/points.json --option \"amount <= daily\" --option \"daily >= amount\" --option \"amount < daily\"",
+          "what": "testoor gate ledger_court.haro ledger/bank.ledger ledger/rule_trusted.rfn --tours branch --graph branch.graph.json --points branch/points.json --option \"amount <= daily\" --option \"daily >= amount\" --option \"amount < daily\"",
           "verdict": "kept",
           "exit": 1
         },
         {
-          "hash": "4310ca3e122f",
+          "hash": "79873d3c739e",
           "kind": "run",
-          "what": "testoor gate ledger_court.haro ledger/bank.ledger ledger/rule_trusted.rfn --tours gate --graph gate.graph.json --points gate/points.json --option \"amount <= daily\" --option \"daily >= amount\"",
+          "what": "testoor gate ledger_court.haro ledger/bank.ledger ledger/rule_trusted.rfn --tours branch --graph branch.graph.json --points branch/points.json --option \"amount <= daily\" --option \"daily >= amount\"",
           "verdict": "kept",
           "exit": 0
         }
@@ -2329,54 +2372,54 @@
       "runs": 3,
       "kept": 3,
       "ran": "10 December 2026",
-      "stamp": "2026-12-10 06:43 UTC+01:00"
+      "stamp": "2026-12-10 07:06 UTC+01:00"
     },
     "en/46-a-claim-that-an-agent-removed-or-rewrote": {
       "blocks": [
         {
-          "hash": "def14536f20b",
+          "hash": "4ea2dc12f2d3",
           "kind": "run",
-          "what": "testoor graph gate/bank.haro --out gate.graph.json",
+          "what": "testoor graph branch/bank.haro --out branch.graph.json",
           "verdict": "kept",
           "exit": 0
         },
         {
-          "hash": "10cfc81abd04",
+          "hash": "2b639a2652fd",
           "kind": "run",
-          "what": "testoor gate ledger_court.haro ledger/bank.ledger ledger/ceiling_low.rfn --tours gate --graph gate.graph.json --points gate/points.json",
+          "what": "testoor gate ledger_court.haro ledger/bank.ledger ledger/ceiling_low.rfn --tours branch --graph branch.graph.json --points branch/points.json",
           "verdict": "kept",
           "exit": 1
         },
         {
-          "hash": "1d85bb81941b",
+          "hash": "fd89603789c9",
           "kind": "file",
-          "what": "gate/day_narrated.haro",
+          "what": "branch/day_narrated.haro",
           "verdict": "kept"
         },
         {
-          "hash": "175b33c6046d",
+          "hash": "8e8cac61989b",
           "kind": "save",
-          "what": "gate-agent/day_narrated.haro",
+          "what": "branch-agent/day_narrated.haro",
           "verdict": "kept"
         },
         {
-          "hash": "cd932fc2578e",
+          "hash": "d449713b8dad",
           "kind": "run",
-          "what": "testoor gate ledger_court.haro ledger/bank.ledger ledger/ceiling_low.rfn --tours gate-agent --graph gate.graph.json --points gate/points.json",
+          "what": "testoor gate ledger_court.haro ledger/bank.ledger ledger/ceiling_low.rfn --tours branch-agent --graph branch.graph.json --points branch/points.json",
           "verdict": "kept",
           "exit": 0
         },
         {
-          "hash": "c70ac8a283f8",
+          "hash": "3e14ff0127f8",
           "kind": "run",
-          "what": "testoor walk gate --suffix day_narrated.haro > before.json",
+          "what": "testoor walk branch --suffix day_narrated.haro > before.json",
           "verdict": "kept",
           "exit": 0
         },
         {
-          "hash": "ef9b324c7c4a",
+          "hash": "120814ef6612",
           "kind": "run",
-          "what": "testoor walk gate-agent --suffix day_narrated.haro > after.json",
+          "what": "testoor walk branch-agent --suffix day_narrated.haro > after.json",
           "verdict": "kept",
           "exit": 0
         },
@@ -2391,62 +2434,68 @@
       "runs": 6,
       "kept": 6,
       "ran": "10 December 2026",
-      "stamp": "2026-12-10 06:43 UTC+01:00"
+      "stamp": "2026-12-10 07:06 UTC+01:00"
     },
     "en/47-what-testoor-proposes-and-a-person-decides": {
       "blocks": [
         {
-          "hash": "33f7a9043aa2",
+          "hash": "88f5bfa36bcd",
           "kind": "run",
-          "what": "testoor probe gate --into gate-probed --out gate-probed.graph.json",
+          "what": "testoor probe branch --into branch-probed --out branch-probed.graph.json",
           "verdict": "kept",
           "exit": 0
         },
         {
-          "hash": "069bc4490586",
+          "hash": "110f0d91764d",
+          "kind": "file",
+          "what": "branch/day_narrated.haro",
+          "verdict": "kept"
+        },
+        {
+          "hash": "223134ecd94d",
           "kind": "run",
-          "what": "testoor gate ledger_court.haro ledger/bank.ledger ledger/ceiling_low.rfn --tours gate-probed --graph gate-probed.graph.json --points gate/points.json --logbook low.walk.json",
+          "what": "testoor gate ledger_court.haro ledger/bank.ledger ledger/ceiling_low.rfn --tours branch-probed --graph branch-probed.graph.json --points branch/points.json --logbook low.walk.json",
           "verdict": "kept",
           "exit": 1
         },
         {
-          "hash": "e993c2fc4918",
+          "hash": "955b17805fc3",
           "kind": "run",
-          "what": "testoor explain low.walk.json --graph gate-probed.graph.json --root gate-probed",
+          "what": "testoor explain low.walk.json --graph branch-probed.graph.json --root branch-probed",
           "verdict": "kept",
           "exit": 0
         },
         {
-          "hash": "3aefaa15eda7",
+          "hash": "a86da8b29eb2",
           "kind": "run",
-          "what": "testoor walk gate-probed --graph gate-probed.graph.json --ladder --json > gate-probed.run.json",
+          "what": "testoor walk branch-probed --graph branch-probed.graph.json --ladder --json > branch-probed.run.json",
           "verdict": "kept",
           "exit": 0
         },
         {
-          "hash": "5dd408b36a70",
+          "hash": "01bc12acf6a0",
           "kind": "run",
-          "what": "testoor report gate-probed.run.json --graph gate-probed.graph.json",
+          "what": "testoor report branch-probed.run.json --graph branch-probed.graph.json",
           "verdict": "kept",
           "exit": 0
         },
         {
-          "hash": "68ae88b72c91",
+          "hash": "630e341b2c47",
           "kind": "run",
-          "what": "testoor draft gate-probed.graph.json --node Holder --root gate --load bank.haro --out gate/holder_draft.haro",
+          "what": "testoor draft branch-probed.graph.json --node Holder --root branch --load bank.haro --out branch/holder_draft.haro",
           "verdict": "kept",
           "exit": 0
         },
         {
-          "hash": "2a56a09c4d75",
+          "hash": "06e6e9f63b29",
           "kind": "file",
-          "what": "gate/holder_draft.haro",
+          "what": "branch/holder_draft.haro",
           "verdict": "kept"
         },
         {
-          "hash": "e1e2526be10f",
+          "hash": "f67bd51fb69a",
           "kind": "run",
-          "what": "testoor walk gate --suffix holder_draft.haro --prose",
+          "what": "testoor walk branch --suffix holder_draft.haro --prose",
           "verdict": "kept",
           "exit": 0
         }
@@ -2454,7 +2503,7 @@
       "runs": 7,
       "kept": 7,
       "ran": "10 December 2026",
-      "stamp": "2026-12-10 06:43 UTC+01:00"
+      "stamp": "2026-12-10 07:06 UTC+01:00"
     }
   }
 }

@@ -5,7 +5,7 @@
 DEFINE LANGUAGE evidence AS (
   VERSION "0.1",
   GRAMMAR "0.23",
-  COURT "gate/evidence_cases.json",
+  COURT "policy/evidence_cases.json",
   EXTENSION ".evidence"
 ) RATIONALE "What a team asks of its tests before a refinement is kept, by who proposes it and by what a mistake would cost"
 
@@ -22,7 +22,7 @@ DEFINE MENU answers AS (
 DEFINE DECLARATION policy AS (
   VERB "POLICY",
   SEATS [agent_from_tier: number, trusted_unjudged: answers]
-) RATIONALE "A policy: the tier from which a proposal below trusted needs every claim true, and whether a trusted author's may hold a claim that could not be judged"
+) RATIONALE "A policy: the tier from which a proposal below trusted needs every claim true, and whether a trusted author's refinement may be kept with a claim that could not be judged"
 
 -- ---- the refusal -----------------------------------------------------------------------------
 
