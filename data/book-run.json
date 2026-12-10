@@ -1,7 +1,7 @@
 {
   "run": {
     "date": "10 December 2026",
-    "stamp": "2026-12-10 07:13 UTC+01:00",
+    "stamp": "2026-12-10 08:07 UTC+01:00",
     "pin": "854f02b25790fce771cbc65bf1da2a80b91c16c3",
     "programs": {
       "haro": "bcc85b6242ff192a",
@@ -2289,7 +2289,7 @@
           "exit": 1
         },
         {
-          "hash": "6219effdd135",
+          "hash": "a8cf4892e2bd",
           "kind": "save",
           "what": "ledger/message_trusted.rfn",
           "verdict": "kept"
@@ -2325,7 +2325,7 @@
       "runs": 7,
       "kept": 7,
       "ran": "10 December 2026",
-      "stamp": "2026-12-10 07:06 UTC+01:00"
+      "stamp": "2026-12-10 08:07 UTC+01:00"
     },
     "en/45-several-options-for-one-task-checked-to-agree": {
       "blocks": [
@@ -2337,13 +2337,19 @@
           "exit": 0
         },
         {
+          "hash": "39225f3d8876",
+          "kind": "file",
+          "what": "ledger/bank.ledger",
+          "verdict": "kept"
+        },
+        {
           "hash": "0473417cc556",
           "kind": "file",
           "what": "branch/bank.haro",
           "verdict": "kept"
         },
         {
-          "hash": "110f0d91764d",
+          "hash": "fd89603789c9",
           "kind": "file",
           "what": "branch/day_narrated.haro",
           "verdict": "kept"
@@ -2367,12 +2373,19 @@
           "what": "testoor gate ledger_court.haro ledger/bank.ledger ledger/rule_trusted.rfn --tours branch --graph branch.graph.json --points branch/points.json --option \"amount <= daily\" --option \"daily >= amount\"",
           "verdict": "kept",
           "exit": 0
+        },
+        {
+          "hash": "24a29e3f1b40",
+          "kind": "run",
+          "what": "testoor gate ledger_court.haro ledger/bank.ledger ledger/rule_trusted.rfn --tours branch --graph branch.graph.json --points branch/points.json",
+          "verdict": "kept",
+          "exit": 0
         }
       ],
-      "runs": 3,
-      "kept": 3,
+      "runs": 4,
+      "kept": 4,
       "ran": "10 December 2026",
-      "stamp": "2026-12-10 07:06 UTC+01:00"
+      "stamp": "2026-12-10 08:07 UTC+01:00"
     },
     "en/46-a-claim-that-an-agent-removed-or-rewrote": {
       "blocks": [
@@ -2493,6 +2506,12 @@
           "verdict": "kept"
         },
         {
+          "hash": "06e6e9f63b29",
+          "kind": "file",
+          "what": "branch/holder_draft.haro",
+          "verdict": "kept"
+        },
+        {
           "hash": "f67bd51fb69a",
           "kind": "run",
           "what": "testoor walk branch --suffix holder_draft.haro --prose",
@@ -2503,7 +2522,7 @@
       "runs": 7,
       "kept": 7,
       "ran": "10 December 2026",
-      "stamp": "2026-12-10 07:06 UTC+01:00"
+      "stamp": "2026-12-10 08:07 UTC+01:00"
     }
   }
 }

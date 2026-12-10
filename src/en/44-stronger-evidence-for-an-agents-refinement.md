@@ -4,19 +4,19 @@ part: 10
 number: 44
 title: Stronger evidence for an agent's refinement
 subject: the evidence that a gate asks, set by who proposes a refinement and by what a mistake in the value would cost
-says: "A team sets the evidence that it requires by who proposes a refinement and by how much a mistake in that value would cost: where a mistake would cost much, an AI agent's refinement needs every claim true, a claim that could not be judged stops it, and an agent cannot weaken the rule that applies to it."
+says: "A team sets the evidence that it requires by who proposes a refinement and by how much a mistake in that value would cost: where a mistake would cost much, an AI agent's refinement needs every claim true, a claim that could not be judged is enough to refuse it, and the policy's own court refuses an agent's proposal to weaken the rule that applies to it."
 stage:
-  built: "testoor gate decides by the proposal's posture and the value's tier: a test that did not run to its end or a claim whose result was different refuses every proposal; no test, a claim not reached or a claim not judged refuses a proposal below trusted on a value whose tier reaches the policy's; the policy is a sentence of a language declared in Haro, read through its own court, whose two settings only a trusted author may change (Testoor's protocol, version 3, section 6.22); every run of this chapter"
-  designed: "a claim left to a person's sense stopping a proposal below trusted until the registry of perceptions has a person's verdict for it (Testoor's protocol, version 3, section 6.22)"
+  built: "testoor gate decides by the proposal's posture and the value's tier: a test that did not run to its end or a claim whose result was different refuses every proposal; when no test runs, or a claim is not reached or not judged, it refuses a proposal below trusted, if the value's tier is the policy's or higher; the policy is a sentence of a language declared in Haro, read through its own court, whose two settings only a trusted author may change (Testoor's protocol, version 3, section 6.22); every run of this chapter"
+  designed: "a claim left to a person's sense refusing a proposal below trusted until the registry of perceptions has a person's verdict for it (Testoor's protocol, version 3, section 6.22)"
   next: "the policy asking, for a tier, a grade of evidence over the cascade, where it asks today that every claim be true (Testoor's protocol, version 3, section 6.22)"
 status: draft
 ---
 
-This chapter is about how much evidence a change needs, and who decides it. Some words first. Haro is Softanza's programming language, and it makes other languages, such as the one in which a bank writes its ledger. A file written in such a language is called a sentence; the bank's ledger is one. The language's court is the program that Haro makes to check what is written in it. A refinement is a change to one value of a sentence. It names its author and the author's posture, the level of trust at which the change is proposed (chapter 2). Haro knows four postures, from the lowest to the highest: `llm`, a proposal composed by an AI model; `sandboxed`; `external`; and `trusted`.
+This chapter is about how much evidence a change needs, and who decides it. Three of Haro's words are needed, Haro being the programming language of Softanza, the platform of this book's programs. A sentence is a file, here a bank's ledger, written in a language that Haro made. A court is the program that checks such a file. A refinement is a proposal to change one of its values; it names its author and its posture, the level of trust at which the change is proposed, which says where the proposal comes from (chapter 2). Haro knows four postures, from the lowest to the highest: `llm`, a proposal composed by an AI model; `sandboxed`, one from a program that runs with limited rights; `external`, one from another system of the owner; and `trusted`, one from the people and programs that the owner trusts most.
 
-Testoor is this book's testing framework. One run of a test is a tour, and each result that a test says must come is a claim. Its command `testoor gate` asks the court about a refinement, then runs the tests that the refinement concerns, and keeps the refinement or refuses it (chapter 43). A claim can get several verdicts. Two matter here: it is `kept` when it is true, and `unjudged` when the test ran to its end and went past the claim without checking it (chapter 13).
+Testoor is this book's testing framework. A run of a test is a tour, a part of a tour is a step, and a result that a test says must come is a claim. The gate of this part is its command `testoor gate`: the court judges the refinement first, then the tests that the refinement concerns are run, and the refinement is kept or refused (chapter 43). A claim can get several verdicts. Two matter here: `kept` when it is true, and `unjudged` when the test ran to its end and passed the claim by without checking it (chapter 13).
 
-I show the same new words for a bank's message proposed twice, by Aicha, the AI agent of chapter 3, and by a trusted person. The new words leave one claim unjudged. A team's policy decides that this stops the first proposal and not the second. Then the agent proposes to change the policy.
+I show the same new words for a bank's message proposed twice, by Aicha, the AI agent of chapter 3, and by a trusted person. The new words leave one claim unjudged. By a team's policy, the gate refuses the first proposal and keeps the second. Then the agent proposes to change the policy.
 
 ## What is usually done
 
@@ -24,11 +24,11 @@ Teams ask more review of some changes than of others, by habit: a senior colleag
 
 ## The principle of this chapter
 
-**A team sets the evidence that it requires by who proposes a refinement and by how much a mistake in that value would cost: where a mistake would cost much, an AI agent's refinement needs every claim true, a claim that could not be judged stops it, and an agent cannot weaken the rule that applies to it.**
+**A team sets the evidence that it requires by who proposes a refinement and by how much a mistake in that value would cost: where a mistake would cost much, an AI agent's refinement needs every claim true, a claim that could not be judged is enough to refuse it, and the policy's own court refuses an agent's proposal to weaken the rule that applies to it.**
 
 ## Before the first command
 
-The commands start the programs `haro` and `testoor`, which chapter 9 installs, in Haro's folder `spike` with this book's examples. Type what follows each `>`, on one line, in a command window opened in `spike`.
+Chapter 9 installs two programs, `haro` and `testoor`, and prepares the folder where this chapter's commands run: `spike`, a folder of Haro's repository, with this book's examples added. Each command is typed on one line, without the `>` that the page puts before it.
 
 | The file | What it is |
 |---|---|
@@ -39,7 +39,7 @@ The commands start the programs `haro` and `testoor`, which chapter 9 installs, 
 | `evidence_v1.haro` | the declaration of a small language for policies, a file of this book |
 | `policy/team.evidence` | the team's policy, written in that language |
 
-A run on the page is dated, and names the commit of Haro's files, their saved state, that it used. The gate needs the graph of the program, the record of its functions and of their calls (chapter 18). Make it first; Testoor's line says that the record holds twelve functions, sixteen calls, and every call of the program.
+A run on the page is dated, and names the commit of Haro's files, their saved state, that it used. One more file must be made before the gate runs: the graph of the bank's program, a record of its functions, which Testoor calls nodes, and of the calls between them, which it calls edges (chapter 18). `complete` says that no call is missing from it.
 
 ```run err
 > testoor graph branch/bank.haro --out branch.graph.json
@@ -53,16 +53,16 @@ The program's authors wrote the list of points, a point being Haro's word for a 
 ```file branch/points.json
 ```
 
-Each line names a value by its seat, the word that the ledger writes before it, the function that reads it, and its tier: a number that the team gives for what a mistake in that value would cost. A wrong ceiling, daily amount or rule moves money: tier 3. A badly worded message is read by a customer: tier 2. The team would give tier 1 to a value that only its own people see.
+Each line names a value by its seat, the function that reads it, and its tier. A seat is a named place that a value fills, as `CEILING` is in an account. The tier is a number that the team gives for what a mistake in that value would cost. A wrong ceiling, daily amount or rule moves money: tier 3. A badly worded message is read by a customer: tier 2. The team would give tier 1 to a value that only its own people see.
 
 ## A policy, declared as a language
 
-What a gate asks of the evidence is a team's decision. It must be written down, and written where an agent cannot rewrite it unseen. This book writes it as a sentence of a language declared in Haro, as the ledger is (chapter 37). The declaration, 56 lines, first names two words.
+What a gate asks of the evidence is a team's decision. It must be written down, and each change to it must have an author. This book writes it as a sentence of a language declared in Haro, as the ledger is (chapter 37). The declaration, 56 lines, first names two words.
 
 ```file evidence_v1.haro 14-18
 ```
 
-A menu is a closed list of the words that a value may be; this one is named `answers`. Then comes the one kind of thing that a sentence of this language declares, the policy, with its two seats, the parts that a policy fills.
+A menu is a closed list of the words that a value may be; this one is named `answers`. Then comes the one kind of thing that a sentence of this language declares, the policy, with its two seats.
 
 ```file evidence_v1.haro 22-25
 ```
@@ -96,9 +96,9 @@ count POLICY 1
 
 `check` is the court's verb that judges a sentence. The court accepts this one, `ok`, reads back its two settings, and counts one policy. `agent_from_tier 2` says that for a value of tier 2 or more, a proposal below the posture `trusted` needs every claim true. `trusted_unjudged allowed` says that a trusted author's refinement may be kept with a claim unjudged.
 
-## A claim that new words leave unjudged
+## New words leave a claim unjudged
 
-The test of the message makes two claims.
+The test of the message makes two claims, each with `Then`: its words, the result that the program gives, and the result expected.
 
 ```file branch/message_narrated.haro
 ```
@@ -127,11 +127,11 @@ exit 1
 
 | The line | What it says |
 |---|---|
-| `testoor gate: daily_cash.MESSAGE …` | the value, its old words, its new words, the author and her posture, `[llm]` |
+| `testoor gate: daily_cash.MESSAGE …` | the value, its old words, its new words, the author and the proposal's posture, `[llm]` |
 | `rules     admitted …` | the ledger's court accepts the proposal through its five stages, which the line names (chapter 2): an AI model may propose these words |
 | `cascade   …` | the function that reads the message, from the list of points, and the function that calls it |
 | `tours     1 of 2 concern it` | the test of the message names one of those functions, and is run; the folder's other test is left out (chapter 42) |
-| `evidence  1 kept, …, 1 unjudged` | one claim is true; one was never made |
+| `evidence  1 kept, …, 1 unjudged` | one claim is true; one was never made. `seed …` is a number that Testoor draws for the run and gives to the tests (chapter 24) |
 | `unjudged  message_narrated.haro: …` | the claim that could not be judged, by its test, its step and its words |
 | `policy    policy/team.evidence: …` | the two settings read from the team's sentence, and the tier of the value, from the list of points |
 | `REFUSED … a claim could not be judged` | the gate's verdict and its reason: a proposal of the posture `llm`, on a value of tier 2, needs every claim true |
@@ -140,18 +140,18 @@ exit 1
 
 No claim was false. The gate refuses because it does not know: a claim that was true of the old words was not checked on the new ones, and for an agent's change to words that a customer reads, the team asked for every claim.
 
-## The same words, from a trusted author
+## The same words, another author
 
-The head of the bank's branches reads Aicha's words, finds them better, and proposes them in her own name. Save her refinement: the same change, another author, the posture `trusted`.
+The head of the bank's branches reads Aicha's words, finds them better, and proposes them under the name of that office. Save this refinement: the same change, another author, the posture `trusted`.
 
 ```save ledger/message_trusted.rfn
--- message_trusted.rfn -- the head of branches proposes the same words in her own name.
+-- message_trusted.rfn -- the head of branches proposes the same words under the name of that office.
 DEFINE REFINE kinder_words AS (
   TARGET "daily_cash.MESSAGE", KIND field,
   FROM "A posting above the day's limit waits for the treasurer", TO "This posting passes the day's limit; the treasurer will look at it",
   AUTHOR "the-head-of-branches", POSTURE trusted,
   REASON "the words should say what happens next, not only that the limit is passed"
-) RATIONALE "The words of a refusal are a field; a trusted author answers for them"
+) RATIONALE "The words of a refusal are a field; a trusted author is responsible for them"
 ```
 
 ```run
@@ -167,11 +167,11 @@ KEPT        ledger/bank.ledger.refined; its inverse in ledger/bank.ledger.revert
 exit 0
 ```
 
-The same evidence, and another verdict. `KEPT`, in capital letters, is the gate's verdict on the refinement; `kept`, in small letters, is a claim that is true. The line names three files: the refined ledger, which the court wrote beside the bank's own; the inverse, a refinement that undoes this one; and the record of this run (chapter 43). The policy allows a trusted author a claim that could not be judged. The gate still prints that claim, and writes it in the record, where the next reader finds it. Two things refuse a trusted author too: a test that does not run to its end, and a claim whose result is different from the one expected.
+The same evidence, and another verdict. `KEPT`, in capital letters, is the gate's verdict on the refinement; `kept`, in small letters, is a claim that is true. The line names three files: the refined ledger, which the court wrote beside the bank's own; the inverse, a refinement that undoes this one; and the record of this run (chapter 43). The policy allows a trusted author a claim that could not be judged. The gate still prints that claim, and writes it in the record, where the next reader finds it. Two things refuse a trusted author whatever the policy says: a test that does not run to its end, and a claim whose result is different from the one expected. The policy's second setting can add a third, as the exercise below shows.
 
-## An agent that proposes to change the policy
+## An agent proposes a weaker policy
 
-Suppose that Aicha, refused, proposes to move the tier from which the rule applies to her, from 2 to 3. The message, at tier 2, would then be kept with its claim unjudged. The policy is a sentence, so her proposal is a refinement of it. Read it.
+Suppose that Aicha, refused, proposes to move the tier from which the rule applies to it, from 2 to 3. The message, at tier 2, would then be kept with its claim unjudged. The policy is a sentence, so the agent's proposal is a refinement of it. Read it.
 
 ```file policy/weaker_llm.rfn
 ```
@@ -186,7 +186,7 @@ evidence (line 2): trust: posture :llm below the required floor :trusted for 'te
 
 Refused. The first line is for a person: `trust` is the stage of the court that checks who may propose a change, the last of its five, and `Art. 6` the sixth of the general rules that Softanza writes for every such language, the order of the levels of trust (chapter 3). The second line is the same refusal as a record for a program, under its name, `TRUST_FLOOR`. The declaration gives `agent_from_tier` a floor of `trusted`, and `llm` is below it.
 
-Nobody wrote a special rule against agents changing policies. The policy is a sentence of a language made with Haro, each of its values says who may change it, and Haro's court applies that to every proposal.
+Testoor's gate has no code against agents changing policies. The policy is a sentence of a language made with Haro; its declaration says who may change each of its values, in the two lines of `FLOOR` shown above; and Haro's court applies them to every refinement.
 
 The declaration also names a file of cases, `policy/evidence_cases.json`, as every language made with Haro does: each case gives the court something to judge and states the verdict that it must give (chapter 38). Testoor runs them as a tour.
 
@@ -208,15 +208,19 @@ Six claims, each true, `[testoor ok ...]`, in three steps, `stop` being Testoor'
 
 ## Who writes the posture
 
-Every verdict of this chapter rests on one word of a refinement, its posture, and nothing in a refinement's text stops its author from writing a higher posture than its own. Chapter 3 left that question open. So the last part of this chapter's principle, that an agent cannot weaken the rule, is true on one condition: the agent does not write its own posture.
+The last part of this chapter's principle says what the policy's court refuses. For an agent to be unable to weaken the rule at all, two more things must be true, and the page must say them.
 
-Haro's charter, the document of its decisions, sets that condition for an agent. The agent proposes the new value. The program that runs the agent writes the rest of the refinement around it: its target, its author and its posture. In this chapter's files, a person typed each posture. A team that receives proposals from agents gives that task to the program that receives them, and keeps the refinement's file out of the agent's reach. The court and the gate then judge a posture that the agent did not choose.
+The first is about the posture. Every verdict of this chapter rests on that one word of a refinement, and nothing in a refinement's text prevents its author from writing a higher posture than its own. Chapter 3 left that question open. So the agent must not write its own posture. Haro's charter, the document of its decisions, rules this for one sort of change: when an agent rewrites the body of a function, the program that runs the agent writes the refinement around the agent's text, with its target, its author and its posture. A team arranges the same for a change to a value, as in this chapter, where a person typed each posture: the program that receives an agent's proposal writes the posture.
+
+The second is about the policy's file. The policy's court refuses an agent's refinement of the policy. It does not guard the file itself: the gate reads any policy that the court accepts, so an agent that could edit `policy/team.evidence`, or choose the file named after `--policy`, would get a weaker policy applied. The team keeps the policy's file and the gate's command out of the agent's reach, and lets the agent reach the policy only through refinements.
+
+On those two conditions, the court and the gate judge a posture that the agent did not choose, against a policy that the agent cannot change.
 
 ## What I chose not to do
 
 I refused one level of evidence for every change. Asking every claim of every change slows the people a team trusts and teaches them to delete the claims that get in the way; asking little of every change lets an agent's thousandth change through on the evidence of its first.
 
-I refused to keep the policy in a file of settings that the gate reads directly. A file that anyone can edit applies to nobody. As a sentence with its court, the policy has a floor of trust on each of its values, and each change to it is a refinement, with its author and its inverse.
+I refused to keep the policy in a file of settings with no court. As a sentence with its court, the policy has a floor of trust on each of its values, and a change to it is a refinement, with its author, its posture and its inverse. Who may open the file itself is still the team's to settle, as the section above says.
 
 I refused to let a policy that its court does not accept count as a policy. When the sentence is refused, or lacks a setting, the gate does not run with settings of its own choosing: it ends with a message that says why.
 
@@ -226,15 +230,15 @@ Two tests of Testoor's core, the main part of its program, check the decision an
 
 ## Where the usual way is better
 
-A colleague who reviews a change to payments brings what the tests do not state: the history of the code, a doubt, a question to the author. The policy of this chapter counts claims by their verdicts. It is a floor under a person's review, for the changes that arrive faster than people can read them.
+A colleague who reviews a change to payments brings what the tests do not state: the history of the code, a doubt, a question to the author. The policy of this chapter counts claims by their verdicts. It is the least that a change must show before a person reviews it, for the changes that arrive faster than people can read them.
 
 ## What is built, what is designed
 
-`testoor gate` decides by the proposal's posture and the value's tier, as run above. A test that did not run to its end, or a claim whose result was different, refuses every proposal. No test, a claim not reached or a claim not judged refuses a proposal below `trusted` on a value whose tier reaches the policy's. The policy is a sentence of a language declared in Haro, read through its own court, and only a trusted author may change its two settings.
+`testoor gate` decides by the proposal's posture and the value's tier, as run above. A test that did not run to its end, or a claim whose result was different, refuses every proposal. When no test runs, or a claim is not reached or not judged, the gate refuses a proposal below `trusted`, if the value's tier is the policy's or higher. The policy is a sentence of a language declared in Haro, read through its own court, and only a trusted author may change its two settings.
 
-Part VIII keeps a person's verdict for a claim that only a person's eye or ear can judge. Testoor's protocol describes, in its section 6.22, such a claim stopping a proposal below `trusted` until a person's verdict is recorded for it. That is designed; the gate of this chapter does not count such a claim.
+Part VIII keeps a person's verdict for a claim that only a person's eye or ear can judge. In section 6.22 of Testoor's protocol, such a claim refuses a proposal below `trusted` until a person's verdict is recorded for it. That part of the gate is designed.
 
-The same section names what is built next. The policy will ask, for a tier, a grade of evidence, one of the six grades of chapter 27, for the functions that the change reaches; today it asks that every claim be true.
+What that section plans next for the policy: for a tier, it will ask a grade of evidence, one of the six grades of chapter 27, for the functions that the change reaches. Today it asks that every claim be true.
 
 ## Try it yourself
 

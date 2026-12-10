@@ -12,7 +12,7 @@ stage:
 status: draft
 ---
 
-This chapter is about a change to a file as the subject of a test. Haro is Softanza's programming language, and it makes other languages: it declares one, such as the language in which a bank writes its ledger, and makes from the declaration the language's court, the program that accepts or refuses what is written in that language (chapter 37). A whole file written in such a language is called a sentence; the bank's ledger, `ledger/bank.ledger`, is one. A refinement is a change to one value of a sentence, written down with its author and with the author's posture, the level of trust at which the change is proposed. The court checks a refinement in five stages, and that whole check is called the gate (chapter 2). Haro keeps, beside the ledger's language, a file of cases: each case gives the court something to judge, and states the verdict that the court must give. Some of these cases are refinements. I show two of them: the proposal of Aicha, the AI agent of chapter 3, which the court refuses, and the same change by an author whom the rule allows, which the court accepts and can undo. Then I show how Testoor, this book's testing framework, runs them. One run of a test is a tour. Each part of a tour is a step. Each result that a test says must come is a claim.
+This chapter is about a change to a file as the subject of a test. Haro is the programming language of Softanza, the platform of this book's programs, and it makes other languages: it declares one, such as the language in which a bank writes its ledger, and makes from the declaration the language's court, the program that accepts or refuses what is written in that language (chapter 37). A whole file written in such a language is called a sentence; the bank's ledger, `ledger/bank.ledger`, is one. A refinement is a change to one value of a sentence, written down with its author and with its posture, the level of trust at which the change is proposed. The court checks a refinement in five stages, and that whole check is called the gate (chapter 2). Haro keeps, beside the ledger's language, a file of cases: each case gives the court something to judge, and states the verdict that the court must give. Some of these cases are refinements. I show two of them: the proposal of Aicha, the AI agent of chapter 3, which the court refuses, and the same change by an author whom the rule allows, which the court accepts and can undo. Then I show how Testoor, this book's testing framework, runs them. One run of a test is a tour. Each part of a tour is a step. Each result that a test says must come is a claim.
 
 ## What is usually done
 
@@ -37,12 +37,12 @@ A command is typed in a command window opened in `spike`, after the sign `>`, wh
 
 ## The proposal of an agent
 
-Aicha proposes to raise the ceiling of the account `main`, the most that its balance may hold. Read her refinement.
+Aicha proposes to raise the ceiling of the account `main`, the most that its balance may hold. Read the agent's refinement.
 
 ```file ledger/ceiling_llm.rfn 3-8
 ```
 
-`TARGET` names the value, the ceiling of `main`. `KIND` says what sort of value it is: a knob, Haro's word for a number that is turned up or down. `FROM` and `TO` give its old and new amounts. `AUTHOR` says who proposes the change. `POSTURE` gives the author's level of trust. Haro knows four, from the lowest to the highest: `llm`, a proposal composed by an AI model, of the kind called a large language model; `sandboxed`; `external`; and `trusted` (chapter 2). `REASON` is why the author wants this change, and `RATIONALE`, which every declaration in Haro ends with, is why a change of this sort makes sense at all. Aicha writes there that a model may propose a ceiling. The court will decide whether that is so.
+`TARGET` names the value, the ceiling of `main`. `KIND` says what sort of value it is: a knob, Haro's word for a number that is turned up or down. `FROM` and `TO` give its old and new amounts. `AUTHOR` says who proposes the change. `POSTURE` gives the proposal's level of trust, which says where it comes from. Haro knows four, from the lowest to the highest (chapter 2): `llm`, a proposal composed by an AI model, of the kind called a large language model; `sandboxed`, one from a program that runs with limited rights; `external`, one from another system of the bank; and `trusted`, one from the people and programs that the bank trusts most. `REASON` is why the author wants this change, and `RATIONALE`, which every declaration in Haro ends with, is why a change of this sort makes sense at all. Aicha writes there that a model may propose a ceiling. The court will decide whether that is so.
 
 Give the refinement to the court, with the ledger: `refine` is the court's verb that judges a refinement.
 
@@ -52,7 +52,7 @@ ledger (line 3): trust: posture :llm below the required floor :external for 'mai
 {"code": "TRUST_FLOOR", "severity": "error", "message": "trust: …", "span": {"file": "ledger/ceiling_llm.rfn", "line": 3}, "cites": ["rule:trust-floor", "article:6"], "language": "ledger", …
 ```
 
-The first line is for a person. `line 3` is the line of the refinement's file where the refinement begins. `trust` is the stage that refused, the last of the court's five: structural, constraint, derivation, governance and trust (chapter 2). It is the stage that checks who may propose the change. The ledger's declaration gives each value that may change a lowest posture, which Haro calls the value's floor; the floor of a ceiling is `external`, the posture of a proposal that comes from another system of the bank, and `llm` is below it. `Art. 6` names the rule: the sixth of the general rules that Softanza writes for every such language, the order of the levels of trust (chapter 3).
+The first line is for a person. `line 3` is the line of the refinement's file where the refinement begins. `trust` is the stage that refused, the last of the court's five: structural, constraint, derivation, governance and trust (chapter 2). It is the stage that checks who may propose the change. The ledger's declaration gives each value that may change a lowest posture, which Haro calls the value's floor; the floor of a ceiling is `external`, and `llm` is below it. `Art. 6` names the rule: the sixth of the general rules that Softanza writes for every such language, the order of the levels of trust (chapter 3).
 
 The second line is the same refusal as a record, for a program, written in JSON, a format of text for data. It has six parts, and others after them: its `code`, the name of the refusal, `TRUST_FLOOR`; its `severity`; its `message`, the words of the first line; its `span`, the file and the line; its `cites`, the rules that it names; and its `language`.
 
@@ -63,7 +63,7 @@ Haro states both outcomes of this change as cases of the ledger. Read the case o
 ```file v23/court_cases.json 50-58
 ```
 
-Case L7 gives the court the ledger and Aicha's refinement, `args`, with the verb `refine`. It states three things. The court refuses: `refused`. The court's first line contains the words after `first`. And the record on the second line names the refusal `TRUST_FLOOR` and cites the two rules: `record`. Its `name` is a sentence of Haro's authors, who call a proposal by an AI model "model-composed".
+Case L7 gives the court the ledger and Aicha's refinement, `args`, with the verb `refine`. It states three things. The court refuses: `refused`. The court's first line contains the words after `first`. And the record on the second line names the refusal `TRUST_FLOOR` and cites the two rules: `record`. Its `name` is a line written by Haro's authors, who call a proposal by an AI model "model-composed".
 
 Now the case of the same change proposed by the bank's core banking system, the program that runs its accounts, at the posture `external`, in the file `ledger/ceiling_external.rfn`.
 
@@ -95,7 +95,7 @@ Case L9 states that the court's first line contains `admitted: main.CEILING 5000
 |---|---|
 | `[testoor plan 26]` | the tour has 26 claims, in the ledger's ten cases |
 | `[testoor stop L7 …]` | case L7, as a step, under the name that Haro gave it |
-| `the first line holds 'trust: …'` | the court's first line contains the words that the case gives; Testoor shortens a long text with three points when it prints it |
+| `the first line holds 'trust: …'` | the court's first line contains the words that the case gives; Testoor shortens a long text with three dots when it prints it |
 | `the sentence is refused` | the court's first line is no acceptance: it begins neither with `ok` nor with `admitted:` |
 | `refused as TRUST_FLOOR, citing rule:trust-floor, article:6` | the name of the refusal and what it cites, read from the record on the court's second line |
 | `in a record with its six parts` | the record has the six parts listed above, each in its form |
@@ -103,7 +103,7 @@ Case L9 states that the court's first line contains `admitted: main.CEILING 5000
 | `the first line holds 'admitted: …'` | the court accepted the change |
 | `the inverse restores the sentence byte for byte` | Testoor gave the court's inverse to the court, and compared the ledger that came back with the first one, byte by byte |
 
-For the last claim, Testoor does not take the court's word that the change is undone. It runs the inverse and compares the two files.
+For the last claim, Testoor does not rely on the court saying that the change can be undone. It runs the inverse and compares the two files.
 
 ## On a copy of the ledger
 
@@ -131,7 +131,7 @@ I refused a claim of refusal that an acceptance could satisfy. An accepted refin
 
 ## The tests behind this chapter
 
-The claims of this chapter are Haro's own cases, which Haro's guard, its own test program, runs at each new version of Haro. On Testoor's side, two tests of its core, the main part of its program, check what this chapter shows: "a refused refinement's record: its name, its cites, and its six parts", with records that lack a part or carry a cite in the wrong form; and "refused is no acceptance: neither ok nor, for a refinement, admitted". The core's 205 tests passed on 10 December 2026, at commit a69cdfbb3 of Softanza's library, the collection of ready-made code that holds Testoor's own code. Section 6.18 of Testoor's protocol, in its version 3, tells how a refinement is made on a copy.
+The claims of this chapter are Haro's own cases, which Haro's guard, its own test program, runs at each new version of Haro. On Testoor's side, two tests of its core, the main part of its program, check what this chapter shows: "a refused refinement's record: its name, its cites, and its six parts", with a record that lacks parts, a record that carries a bare `true`, and names and cites in a wrong form; and "refused is no acceptance: neither ok nor, for a refinement, admitted". The core's 205 tests passed on 10 December 2026, at commit a69cdfbb3 of Softanza's library, the collection of ready-made code that holds Testoor's own code. Section 6.18 of Testoor's protocol, in its version 3, tells how a refinement is made on a copy.
 
 ## Where the usual way is better
 

@@ -6,13 +6,13 @@ title: A refinement kept on its evidence
 subject: the gate's verdict on a refinement, from the tours that concern it, and the record that a kept refinement carries
 says: "The gate keeps a refinement when the tours that concern it pass, and refuses it, with the false claim named, when one does not; each refinement that is kept carries the record of its run and the seed of that run, so the same evidence can be run again and the refinement can be undone."
 stage:
-  built: "testoor gate keeps a refinement that the court accepts when its tours ran to their end and no claim's result was different, and writes its record, with the tours run, each claim's verdict and the run's seed, beside the sentence; it refuses the refinement at a sixth stage, evidence, naming each claim that is not kept, and removes what the court wrote, a refined sentence kept before staying in place; testoor gate --again runs a record's tours again with its seed and compares each claim (Testoor's protocol, version 3, section 6.22); every run of this chapter"
+  built: "testoor gate keeps a refinement that the court accepts when its tours ran to their end and no claim's result was different, and, for a proposal below trusted on a value of tier 2 or more, when a tour concerns it and no claim was left unreached or unjudged; it writes its record, with the tours run, each claim's verdict and the run's seed, beside the sentence; it refuses the refinement at a sixth stage, evidence, naming each claim that is not true, removes what the court wrote, and puts back the refined sentence of an earlier refinement; testoor gate --again chooses and runs the tours again from the files that a record names, gives them the record's seed, and compares each claim (Testoor's protocol, version 3, section 6.22); every run of this chapter"
   designed: "the gate's record named by the court's own history of refinements, beside each refinement's inverse (Testoor's protocol, version 3, section 6.22)"
-  next: "at each refinement of a value, the claims run compared with those of the last record kept for that value, and each claim that is no longer there listed (Testoor's protocol, version 3, section 6.22)"
+  next: "at each refinement of a value, the claims run compared with those of the last record written for that value, and each claim that is no longer there listed (Testoor's protocol, version 3, section 6.22)"
 status: draft
 ---
 
-This chapter is about the verdict of a gate that runs the program. Some words first. Haro is Softanza's programming language, and it makes other languages, such as the one in which a bank writes its ledger. A file written in such a language is called a sentence, and the bank's ledger, `ledger/bank.ledger`, is one. The language's court is the program that Haro makes to check what is written in it. A refinement is a change to one value of a sentence, with its author; the court accepts or refuses it on the language's rules, in five stages (chapter 2). Testoor is this book's testing framework: one run of a test is a tour, and each result that a test says must come is a claim. Its command `testoor gate` asks the court, then runs the tests that the refinement concerns (chapter 42).
+This chapter is about the verdict of a gate that runs the program. A bank's ledger is one file, `ledger/bank.ledger`. Haro, the programming language of Softanza, the platform of this book's programs, made the language in which it is written. Haro calls the file a sentence, and the program that checks it a court. A new amount proposed for one of its values is a refinement, and the court accepts or refuses it on the language's rules, in five stages (chapter 2). A test states results that must come, and each is a claim. Testoor, this book's testing framework, runs the test: that run is a tour, and each part of it is a step. The seed of a run is the number from which a program's random choices start (chapter 24). The gate of this part is Testoor's command `testoor gate`, which asks the court, then runs the tests that the refinement concerns (chapter 42).
 
 Here I read what the gate decides from those tests. One refinement is kept, and I show the record that it leaves. The same tests are run again from that record. One refinement that every rule accepts is refused by one claim. And a kept refinement is undone.
 
@@ -35,9 +35,9 @@ The commands start the programs `haro` and `testoor` in Haro's folder `spike`, w
 | `ledger/ceiling_external.rfn`, `ledger/ceiling_low.rfn` | two refinements of the ceiling of `main` |
 | `branch/bank.haro` | the program that the bank's branches run, which reads the ledger (chapter 42) |
 | `branch/day_narrated.haro` | a test of that program, about a day of payments |
-| `branch/points.json` | a list, by the program's authors, of which function of the program reads which value of the ledger |
+| `branch/points.json` | a list, by the program's authors, of which function of the program reads which value of the ledger. Haro calls a value that a refinement may change a point, and this file the list of points |
 
-Each run on the page carries its day and the commit of Haro's files that it used, a commit being one saved state of them. The gate needs the graph of the program, the record of its functions and of their calls (chapter 18). Make it first; the line that Testoor prints says that the record holds twelve functions, sixteen calls, and every call of the program.
+Each run on the page carries its day and the commit of Haro's files that it used, a commit being one saved state of them. The gate needs the graph of the program, the record of its functions and of their calls (chapter 18). Make it first. Testoor's line says that the record has twelve functions, which it calls nodes, and sixteen calls, which it calls edges, and that it is complete: no call of the program is missing.
 
 ```run err
 > testoor graph branch/bank.haro --out branch.graph.json
@@ -49,7 +49,7 @@ The test of a day makes two claims, each with `Then`: its words, the result that
 ```file branch/day_narrated.haro 7-8
 ```
 
-`BalanceAfterOneDay(100000)` posts payments of 100,000 to an empty account while the daily limit allows, to post a payment being to write it into an account; `RoomLeft(100000)` is the ceiling less that balance.
+To post a payment is to write it into an account. `BalanceAfterOneDay(100000)` posts payments of 100,000 to an empty account while the daily limit allows, and `RoomLeft(100000)` is the ceiling minus that balance.
 
 ## A refinement kept
 
@@ -69,16 +69,16 @@ exit 0
 
 | The line | What it says |
 |---|---|
-| `testoor gate: main.CEILING …` | what is proposed, and by whom; `[external]` is the author's level of trust, the one of a proposal that comes from another system of the bank |
+| `testoor gate: main.CEILING …` | what is proposed, and by whom; `[external]` is the proposal's level of trust, the one of a proposal that comes from another system of the bank |
 | `rules     admitted …` | the court accepted, in Haro's word admitted, and names its five stages, the five checks of chapter 2 |
 | `cascade   …` | the list of points says that the function `Ceiling` reads this value, and the graph that `RoomLeft` calls `Ceiling`: these are the functions that the change reaches |
 | `tours     1 of 2 concern it` | the test of a day names one of those functions, and is run; the folder's other test does not, and is left out |
 | `evidence  2 kept, 0 diverged, 0 unreached, 0 unjudged` | the test's two claims are true, `kept`; none had a result different from the one expected, `diverged`; none was left unreached by a test that halted before it; none went unjudged, passed by without being checked (chapter 13) |
-| `seed …` | the seed of the run, the starting number of its random choices (chapter 24), which Testoor drew and wrote down |
-| `policy    …` | what the gate asks of the evidence. For this value and this author it asks that every claim be true; chapter 44 explains the line |
+| `seed …` | the seed of the run, a number that Testoor drew and wrote down. Testoor gives it to each test in a variable, `TESTOOR_SEED`, and a test that makes random choices starts them from it (chapter 24). The tests of this chapter make none |
+| `policy    …` | what the gate asks of the evidence. For this value and a proposal at this level of trust, it asks that a test concern the change and that every claim be true; chapter 44 explains the line |
 | `KEPT` | the gate's verdict on the refinement, in capital letters: it is kept. In small letters, `kept` is the verdict of a claim |
 | `ledger/bank.ledger.refined` | the ledger as the refinement leaves it, which the court wrote to a new file; `ledger/bank.ledger` itself is never changed |
-| `its inverse in …` | the refinement that undoes this one, which the court wrote in the same step |
+| `its inverse in …` | the refinement that undoes this one, which the court wrote at the same time |
 | `its evidence in …` | the record of this run, which Testoor wrote |
 | `exit 0` | the exit code, the number that the command gives back when it ends: 0, kept |
 
@@ -93,16 +93,16 @@ Read the record that the gate wrote, in JSON, a format of text for data, one par
 |---|---|
 | `verdict`, `stage`, `why` | `kept`; a refused refinement has here the stage that refused and the reason |
 | `court`, `sentence`, `refinement` | the three files given to the gate |
-| `target`, `from`, `to`, `author`, `posture` | what the refinement states: the value, its old and new amounts, who proposes it, and at which level of trust |
+| `target`, `from`, `to`, `author`, `posture` | what the refinement states: the value, its old and new amounts, who proposes it, and the proposal's level of trust |
 | `rules` | the court's verdict, and the stages that the refinement passed |
-| `point`, `cascade` | the value's name in the ledger, the function that reads it, the tier of the value (chapter 44), and the functions that the change reaches |
+| `point`, `cascade`, `complete` | the value's name in the ledger, the function that reads it, the tier of the value (chapter 44), the functions that the change reaches, and whether the graph holds every call of the program |
 | `tours`, `graph`, `points` | the folder of the tests, the tests run and left out, and the two files that chose them |
 | `policy` | what the gate asked of the evidence |
 | `seed` | the seed of the run |
 | `counts`, `claims` | how many claims had each verdict, and every claim by its test, its step, which the record calls a `stop`, and its verdict, which it calls a `state` |
 | `refined`, `inverse` | the two files that the court wrote |
 
-The record names everything that the same run needs. Ask Testoor to make that run again: `--again` reads a record, asks the court once more, runs the same tests with the record's seed, and compares each claim with the record's.
+The record names everything that the same run needs. Ask Testoor to make that run again: `--again` reads a record, asks the court once more, chooses the tests again from the files that the record names, runs them with the record's seed, and compares each claim with the record's.
 
 ```run
 > testoor gate --again ledger/bank.ledger.evidence.json
@@ -115,7 +115,7 @@ THE SAME    2 claim(s), each in the state that ledger/bank.ledger.evidence.json 
 exit 0
 ```
 
-`THE SAME`: each claim has today the verdict that the record gives it. When the program or a test has changed since, and a claim gets another verdict, the line says `DIFFERS`, each such claim is listed, and the command gives back 1.
+`THE SAME`: each claim has today the verdict that the record gives it. When a claim gets another verdict today, or is no longer made, or is new, the line says `DIFFERS`, each such claim is listed, and the command gives back 1.
 
 ## A refinement that the tests refuse
 
@@ -165,9 +165,9 @@ count LIMIT 1
 
 9,000,000: the refused refinement left the folder as it found it.
 
-## The way back
+## Undoing a kept refinement
 
-A kept refinement can be undone. Its record names its inverse, the file that the court wrote for it; give that file to the court with the refined ledger, as in chapter 2.
+A kept refinement can be undone. Its record names its inverse, the file that the court wrote for it. The next refinement that the gate keeps for the same ledger replaces these files, so a team that keeps one refinement after another gives each one the ledger that the last one left. Here, give the inverse to the court with the refined ledger, as in chapter 2.
 
 ```run
 > haro ledger_court.haro refine ledger/bank.ledger.refined ledger/bank.ledger.revert.rfn
@@ -186,13 +186,13 @@ count ACCOUNT 2
 count LIMIT 1
 ```
 
-5,000,000 again. A team that wants its tests run on the way back as well gives the inverse to `testoor gate`, with the refined ledger, in place of the court alone.
+5,000,000 again. A team that wants its tests run when a refinement is undone gives the inverse to `testoor gate`, with the refined ledger, in place of the court alone.
 
 ## What I chose not to do
 
 I refused a gate that says only yes or no. A refused refinement names the claim that refused it, in the words of the test, so the person or the agent that proposed the change knows what it broke.
 
-I refused to keep a refinement without the means to check it again. A verdict that cannot be made again is a memory; the record holds the files, the tests and the seed, and `--again` uses them.
+I refused to keep a refinement without the means to check it again. A verdict that cannot be made again cannot be checked later; the record names the files, the tests and the seed, and `--again` uses them.
 
 I refused to let a refused refinement leave a trace. The court writes its files before the tests run, since the tests must read the refined ledger; when the tests refuse, Testoor removes those files and puts back what stood there.
 
@@ -206,11 +206,11 @@ A person who approves a change can weigh what no test states: a promise made to 
 
 ## What is built, what is designed
 
-Built, and run above: `testoor gate` keeps a refinement that the court accepts when its tests ran to their end and no claim's result was different, and writes its record beside the sentence. It refuses at a sixth stage, evidence, naming each claim that is not kept, and removes what the court wrote, a refined sentence kept before staying in place. `testoor gate --again` runs a record's tests again with its seed and compares each claim.
+Built, and run above: `testoor gate` keeps a refinement that the court accepts when its tests ran to their end and no claim's result was different, and writes its record beside the sentence. For a proposal below `trusted` on a value of tier 2 or more, as in this chapter, it also asks that a test concern the change and that no claim be left unreached or unjudged (chapter 44). It refuses at a sixth stage, evidence, naming each claim that is not true; it then removes what the court wrote, and puts back the refined sentence of an earlier refinement. `testoor gate --again` chooses and runs the tests again from the files that a record names, with its seed, and compares each claim.
 
-Haro's court keeps its own history of the refinements of a sentence. Testoor's protocol describes, in its section 6.22, the court's history naming the gate's record beside each refinement's inverse. That link is designed: the protocol describes it.
+A court made by Haro writes a history of the refinements of a sentence when the language's declaration asks for one; this ledger's does not. Such a history naming the gate's record, beside each refinement's inverse, is described in section 6.22 of Testoor's protocol. That link is designed.
 
-The same section names what is built next. At each refinement of a value, the gate will compare the claims that it ran with those of the last record kept for that value, and list each claim that is no longer there. Chapter 46 makes that comparison with a command of its own.
+The gate's next addition, by that section: at each refinement of a value, it will compare the claims that it ran with those of the last record written for that value, and list each claim that is no longer there. Chapter 46 makes that comparison with a command of its own.
 
 ## Try it yourself
 
