@@ -12,9 +12,9 @@ stage:
 status: draft
 ---
 
-This chapter is about how much evidence a change needs, and who decides it. Three of Haro's words are needed, Haro being the programming language of Softanza, the platform of this book's programs. A sentence is a file, here a bank's ledger, written in a language that Haro made. A court is the program that checks such a file. A refinement is a proposal to change one of its values; it names its author and its posture, the level of trust at which the change is proposed, which says where the proposal comes from (chapter 2). Haro knows four postures, from the lowest to the highest: `llm`, a proposal composed by an AI model; `sandboxed`, one from a program that runs with limited rights; `external`, one from another system of the owner; and `trusted`, one from the people and programs that the owner trusts most.
+This chapter is about how much evidence a change needs, and who decides it. Three of Haro's words are needed, Haro being the programming language of Softanza, the platform of this book's programs. A sentence is a file, here a bank's ledger, written in a language that Haro made. A court is the program that checks such a file. A refinement is a proposal to change one of its values; it names its author and its posture, the level of trust at which the change is proposed, which says where the proposal comes from (chapter 2). Haro knows four postures, from the lowest to the highest: `llm`, a proposal composed by an AI model; `sandboxed`, one from a program that runs with limited rights; `external`, one from another system of the organisation that owns the file; and `trusted`, one from the people and programs that it trusts most.
 
-Testoor is this book's testing framework. A run of a test is a tour, a part of a tour is a step, and a result that a test says must come is a claim. The gate of this part is its command `testoor gate`: the court judges the refinement first, then the tests that the refinement concerns are run, and the refinement is kept or refused (chapter 43). A claim can get several verdicts. Two matter here: `kept` when it is true, and `unjudged` when the test ran to its end and passed the claim by without checking it (chapter 13).
+Testoor is this book's testing framework. A run of a test is a tour, a part of a tour is a step, and a result that a test says must come is a claim. In this part of the book, the gate is Testoor's command `testoor gate`: the court judges the refinement first, in five stages; then the tests that the refinement concerns are run, a sixth stage that the gate calls evidence; and the refinement is kept or refused (chapter 43). A claim can get several verdicts. Two matter here: `kept` when it is true, and `unjudged` when the test ran to its end and went past the claim without checking it (chapter 13).
 
 I show the same new words for a bank's message proposed twice, by Aicha, the AI agent of chapter 3, and by a trusted person. The new words leave one claim unjudged. By a team's policy, the gate refuses the first proposal and keeps the second. Then the agent proposes to change the policy.
 
@@ -28,16 +28,20 @@ Teams ask more review of some changes than of others, by habit: a senior colleag
 
 ## Before the first command
 
-Chapter 9 installs two programs, `haro` and `testoor`, and prepares the folder where this chapter's commands run: `spike`, a folder of Haro's repository, with this book's examples added. Each command is typed on one line, without the `>` that the page puts before it.
+Chapter 9 installs two programs, `haro` and `testoor`, and prepares the folder where this chapter's commands run: `spike`, a folder of Haro's repository, with this book's examples added. Each command is typed on one line, without the `>` that the page puts before it. Every file below is already in `spike`; the one file that you write is given in full.
 
 | The file | What it is |
 |---|---|
-| `ledger/bank.ledger`, `ledger_court.haro` | the bank's ledger and its court, which Haro keeps in `spike` |
+| `ledger/bank.ledger`, `ledger_court.haro` | the bank's ledger, the list of its accounts and of the limits on them, and its court |
 | `ledger/message_llm.rfn` | a refinement of the ledger: Aicha's new words for a message |
-| `branch/bank.haro`, `branch/message_narrated.haro` | the program that the bank's branches run, and a test of it (chapter 42) |
+| `branch/bank.haro` | the program that the bank's branches run, which reads the ledger (chapter 42) |
+| `branch/message_narrated.haro`, `branch/day_narrated.haro` | two tests of that program: one about the words of a message, one about a day of payments |
 | `branch/points.json` | a list, by the program's authors, of which function reads which value of the ledger, and of what a mistake in each would cost |
 | `evidence_v1.haro` | the declaration of a small language for policies, a file of this book |
+| `forge.haro` | Haro's forge, the program that makes a court from a declaration (chapter 4) |
 | `policy/team.evidence` | the team's policy, written in that language |
+| `policy/weaker_llm.rfn` | a refinement of the policy, proposed by Aicha |
+| `policy/evidence_cases.json` | the cases of the policy's language |
 
 A run on the page is dated, and names the commit of Haro's files, their saved state, that it used. One more file must be made before the gate runs: the graph of the bank's program, a record of its functions, which Testoor calls nodes, and of the calls between them, which it calls edges (chapter 18). `complete` says that no call is missing from it.
 
@@ -72,14 +76,14 @@ A menu is a closed list of the words that a value may be; this one is named `ans
 ```file evidence_v1.haro 36-39
 ```
 
-`POINTS` names the two values that a refinement may change, with the sort of each: a `knob` is a number turned up or down, a `field` a text. `FLOOR` gives each the lowest posture that may change it: `trusted`, the highest, for both. Make the court of this language with Haro's forge, as chapter 4 does for the ledger. The dot at the end of the command is the folder where the forge writes, the current one.
+`POINTS` names the two values that a refinement may change, with the sort of each: a `knob` is a number turned up or down, a `field` a text. `FLOOR` gives each the lowest posture that may change it: `trusted`, the highest, for both. The first setting is named for agents, and it applies to every proposal below `trusted`: `llm`, `sandboxed` and `external`. Make the court of this language with Haro's forge, as chapter 4 does for the ledger. The dot at the end of the command is the folder where the forge writes, the current one.
 
 ```run
 > haro forge.haro evidence_v1.haro .
 forged evidence: 1 kinds, 0 forms, 1 refusals -> evidence_court.haro, evidence.gbnf
 ```
 
-The forge counts what the declaration holds, one kind among other things, and writes two files: the court, `evidence_court.haro`, and the language's grammar. Now the team's policy, a sentence of that language.
+The forge counts what it read in the declaration: one kind, the policy; no form, a sort of declaration that this language does not use; and one refusal, the name under which the court refuses a word that it does not know. It writes two files: the court, `evidence_court.haro`, and the language's grammar, `evidence.gbnf`, the rules of how its sentences are written. Now the team's policy, a sentence of that language.
 
 ```file policy/team.evidence
 ```
@@ -98,19 +102,26 @@ count POLICY 1
 
 ## New words leave a claim unjudged
 
-The test of the message makes two claims, each with `Then`: its words, the result that the program gives, and the result expected.
+The words in question are the message of the daily limit, in the bank's ledger.
+
+```file ledger/bank.ledger 11-15
+```
+
+The limit is named `daily_cash`, and `MESSAGE` holds the words that the bank says when a payment passes the day's limit. The test of the message makes two claims, each with `Then`: its words, the result that the program gives, and the result expected.
 
 ```file branch/message_narrated.haro
 ```
 
-`Refusal()` gives the words that the bank says when a payment passes the day's limit, read from the ledger. The first claim is about their length. The second is inside a condition: `if` runs the lines up to its `end` only when what follows it is true, and `SubStr()` gives the place of one text in another, or 0 when it is not there. So the second claim is made only when the words say "waits": words that promise a wait must say for whom. Today's message is "A posting above the day's limit waits for the treasurer". The test makes both claims, and both are true.
+`Refusal()` gives those words, read from the ledger. The first claim is about their length. The second is inside a condition: `if` runs the lines up to its `end` only when what follows it is true, and `SubStr()` gives the place of one text in another, or 0 when it is not there. So the second claim is made only when the words say "waits": words that promise a wait must say for whom. Today's message says "waits for the treasurer". The test makes both claims, and both are true.
 
 Now read Aicha's proposal, which Haro keeps beside the ledger.
 
 ```file ledger/message_llm.rfn 3-8
 ```
 
-The ledger lets an AI model propose the words of this message: the floor of that value, the lowest posture that may change it, is `llm`. The new words no longer say "waits". So the test goes past its second claim without making it. Testoor read the claim in the test's file before the run, and gives it the verdict `unjudged`. Give the proposal to the gate. After the word `gate` come the ledger's court, the ledger and the refinement; then the folder of the tests, the graph and the list of points; then the policy, `--policy`, and the court that reads it, `--policy-court`.
+`TARGET` names the value: the message of the limit `daily_cash`. `FROM` and `TO` give the old words and the new ones. The ledger's declaration lets an AI model propose the words of this message: the floor of that value, the lowest posture that may change it, is `llm` (chapter 2). The new words no longer say "waits". So the test goes past its second claim without making it. Testoor read the claim in the test's file before the run, and gives it the verdict `unjudged`.
+
+Give the proposal to the gate. After the word `gate` come the ledger's court, the ledger and the refinement; then the folder of the tests, the graph and the list of points; then the policy, `--policy`, and the court that reads it, `--policy-court`. The gate takes the posture as the refinement writes it; the section "Who writes the posture" comes back to that.
 
 ```run
 > testoor gate ledger_court.haro ledger/bank.ledger ledger/message_llm.rfn --tours branch --graph branch.graph.json --points branch/points.json --policy policy/team.evidence --policy-court evidence_court.haro
@@ -131,10 +142,10 @@ exit 1
 | `rules     admitted …` | the ledger's court accepts the proposal through its five stages, which the line names (chapter 2): an AI model may propose these words |
 | `cascade   …` | the function that reads the message, from the list of points, and the function that calls it |
 | `tours     1 of 2 concern it` | the test of the message names one of those functions, and is run; the folder's other test is left out (chapter 42) |
-| `evidence  1 kept, …, 1 unjudged` | one claim is true; one was never made. `seed …` is a number that Testoor draws for the run and gives to the tests (chapter 24) |
+| `evidence  1 kept, 0 diverged, 0 unreached, 1 unjudged` | one claim is true. None had a result different from the one expected, `diverged`, and none was left unreached by a test that halted before it. One was never made, `unjudged`. `seed …` is a number that Testoor draws for the run and gives to the tests (chapter 24) |
 | `unjudged  message_narrated.haro: …` | the claim that could not be judged, by its test, its step and its words |
 | `policy    policy/team.evidence: …` | the two settings read from the team's sentence, and the tier of the value, from the list of points |
-| `REFUSED … a claim could not be judged` | the gate's verdict and its reason: a proposal of the posture `llm`, on a value of tier 2, needs every claim true |
+| `REFUSED     at the stage of evidence` | the gate's verdict, at its own stage, after the court's five. The reason follows: a proposal of the posture `llm`, on a value of tier 2, needs every claim true |
 | `what the court wrote for it is removed` | the court had written the refined ledger to a new file; Testoor deletes it, and the bank's ledger is as it was |
 | `exit 1` | the exit code, the number that the command gives back when it ends: 1, refused |
 
@@ -167,7 +178,7 @@ KEPT        ledger/bank.ledger.refined; its inverse in ledger/bank.ledger.revert
 exit 0
 ```
 
-The same evidence, and another verdict. `KEPT`, in capital letters, is the gate's verdict on the refinement; `kept`, in small letters, is a claim that is true. The line names three files: the refined ledger, which the court wrote beside the bank's own; the inverse, a refinement that undoes this one; and the record of this run (chapter 43). The policy allows a trusted author a claim that could not be judged. The gate still prints that claim, and writes it in the record, where the next reader finds it. Two things refuse a trusted author whatever the policy says: a test that does not run to its end, and a claim whose result is different from the one expected. The policy's second setting can add a third, as the exercise below shows.
+The same evidence, and another verdict. `KEPT`, in capital letters, is the gate's verdict on the refinement; `kept`, in small letters, is a claim that is true. The line names three files: the refined ledger, which the court wrote beside the bank's own; the inverse, a refinement that undoes this one; and the record of this run (chapter 43). The bank's own file is unchanged: the new words are in the refined ledger, the file to use from now on. The policy allows a trusted author a claim that could not be judged. The gate still prints that claim, and writes it in the record, where the next reader finds it. Two things refuse a trusted author whatever the policy says: a test that does not run to its end, and a claim whose result is different from the one expected. The policy's second setting can add a third, as the exercise below shows.
 
 ## An agent proposes a weaker policy
 
@@ -184,7 +195,7 @@ evidence (line 2): trust: posture :llm below the required floor :trusted for 'te
 {"code": "TRUST_FLOOR", "severity": "error", …"cites": ["rule:trust-floor", "article:6"], "language": "evidence", …
 ```
 
-Refused. The first line is for a person: `trust` is the stage of the court that checks who may propose a change, the last of its five, and `Art. 6` the sixth of the general rules that Softanza writes for every such language, the order of the levels of trust (chapter 3). The second line is the same refusal as a record for a program, under its name, `TRUST_FLOOR`. The declaration gives `agent_from_tier` a floor of `trusted`, and `llm` is below it.
+Refused. The first line is for a person: `trust` is the stage of the court that checks who may propose a change, the last of the court's five, and `Art. 6` the sixth of the general rules that Softanza writes for every such language, the order of the levels of trust (chapter 3). The second line is the same refusal as a record for a program, under its name, `TRUST_FLOOR`. The declaration gives `agent_from_tier` a floor of `trusted`, and `llm` is below it.
 
 Testoor's gate has no code against agents changing policies. The policy is a sentence of a language made with Haro; its declaration says who may change each of its values, in the two lines of `FLOOR` shown above; and Haro's court applies them to every refinement.
 
@@ -204,7 +215,7 @@ The declaration also names a file of cases, `policy/evidence_cases.json`, as eve
 [testoor ok the refinement is refused as TRUST_FLOOR, citing rule:trust-floor, article:6, in a record with its six parts]
 ```
 
-Six claims, each true, `[testoor ok ...]`, in three steps, `stop` being Testoor's printed word for a step. The refusal of an agent's proposal to weaken the policy is itself a case, run whenever the policy's language is tested.
+`plan 6` says that the tour has six claims. Each is true, `[testoor ok ...]`, in three steps, `stop` being Testoor's printed word for a step. "The sentence is refused" is Testoor's wording for any refusal; here the refinement is what the court refuses. The "six parts" are those that Haro requires of every refusal's record, of which the page above shows four (chapter 41). The refusal of an agent's proposal to weaken the policy is itself a case, run whenever the policy's language is tested.
 
 ## Who writes the posture
 
@@ -242,7 +253,19 @@ What that section plans next for the policy: for a tier, it will ask a grade of 
 
 ## Try it yourself
 
-The policy's second setting can refuse a trusted author too. Write a refinement of the policy in a new file, `policy/stricter.rfn`, on the model of `policy/weaker_llm.rfn`: its `TARGET` is `"team.TRUSTED_UNJUDGED"`, its `KIND` is `field`, its `FROM` is `"allowed"` and its `TO` is `"refused"`, with yourself as its author and the posture `trusted`. Give it to the policy's court. The court writes the refined policy to `policy/team.evidence.refined`. Give the gate that file after `--policy`, with the head of branches' refinement again. Which verdict do you expect now, and which word of the gate's line `policy` changes?
+The policy's second setting can refuse a trusted author too. Save this refinement of the policy as `policy/stricter.rfn`.
+
+```text
+-- stricter.rfn -- the team lead proposes that a trusted author's refinement, too, need every claim judged.
+DEFINE REFINE every_claim_judged AS (
+  TARGET "team.TRUSTED_UNJUDGED", KIND field,
+  FROM "allowed", TO "refused",
+  AUTHOR "the-team-lead", POSTURE trusted,
+  REASON "a claim that was not judged tells us nothing, whoever proposes the change"
+) RATIONALE "What the gate asks is the team's to set"
+```
+
+Give it to the policy's court: `haro evidence_court.haro refine policy/team.evidence policy/stricter.rfn`. The court's line begins with `admitted: team.TRUSTED_UNJUDGED allowed -> refused [trusted]`, and the refined policy is in `policy/team.evidence.refined`. Now run this chapter's second gate command again, the one with `ledger/message_trusted.rfn`, with `policy/team.evidence.refined` after `--policy`; nothing needs to be deleted first. Before you run it, say which verdict you expect, and which word of the gate's line `policy` changes.
 
 Then a question for you: the policy applies to every proposal "below trusted". The bank's core banking system proposes at the posture `external`. Which of this chapter's two verdicts would its proposal of the same words get, and is that what you would want for a program that the bank runs itself?
 

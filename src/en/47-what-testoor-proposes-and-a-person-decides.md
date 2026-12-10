@@ -71,7 +71,7 @@ REFUSED     at the stage of evidence: a claim's result was different; what the c
 exit 1
 ```
 
-The first line says what is proposed, by whom, and at which level of trust, `external`, that of another system of the bank. The court accepted the change, in the lines left out, and the gate ran the test of a day on the ledger with the lower ceiling. One claim is true, `kept`. One had a result different from the one expected, `diverged`: with a ceiling of 500,000 and a day of 1,000,000, the room left is negative. The two other counts are for a claim that a test halted before, and for a claim that a test passed by without checking (chapter 13); `seed …` is a number that Testoor draws for the run (chapter 24). The tests are the gate's own stage, which it calls evidence, after the court's: there the gate refuses the change. It removes the changed ledger that the court had written, and gives back the exit code 1, the number that a command returns when it ends.
+The first line says what is proposed, by whom, and at which level of trust, `external`, that of another system of the bank. The court accepted the change, in the lines left out, and the gate ran the test of a day on the ledger with the lower ceiling. One claim is true, `kept`. One had a result different from the one expected, `diverged`: with a ceiling of 500,000 and a day of 1,000,000, the room left is negative. The two other counts are for a claim that a test halted before, and for a claim that a test went past without checking (chapter 13); `seed …` is a number that Testoor draws for the run (chapter 24). The tests are the gate's own stage, which it calls evidence, after the court's: there the gate refuses the change. It removes the changed ledger that the court had written, and gives back the exit code 1, the number that a command returns when it ends.
 
 Nothing in the bank's program is wrong here. The mistake is in the proposal: a ceiling below one day of payments. Whoever proposed it must now decide what to correct, the ceiling or the daily limit, and to decide must see how the changed value reaches the false claim.
 
@@ -171,7 +171,7 @@ exit 0
 | `UNJUDGED    branch/holder_draft.haro  1 stops: 0 kept` | the verdict of the whole test: it ran, with one step, and judged nothing |
 | `unjudged  Holder` | its one step, which judged nothing either |
 | `owned 1 tours, run 1` | one test found and one test run, two numbers that Testoor asks its reader never to add (chapter 13) |
-| `claims: 0 kept, 0 diverged, 0 unreached, 0 unjudged` | no claim at all: the last zero counts claims that a test passed by without checking, and the draft has no claim to pass by |
+| `claims: 0 kept, 0 diverged, 0 unreached, 0 unjudged` | no claim at all: the last zero counts claims that a test went past without checking, and the draft has no claim to go past |
 | `exit 0` | no claim was false, so the command gives back 0 |
 
 When it ran, the draft's fifth line printed `answered: the treasury`, which this report does not show: the report shows steps and claims. The draft proved nothing. The gate reads only the files whose names end in `_narrated.haro`, and the command wrote the draft where `--out` said, under another name: writing it added no test to the team's. It becomes a test when a person, who knows who the holder of the bank's first account should be, writes the claim and gives the file such a name.

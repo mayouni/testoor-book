@@ -62,7 +62,7 @@ exit 1
 | The line | What it says |
 |---|---|
 | `testoor gate: main.CEILING …` | the change, and who proposes it: the bank's core banking system, the program that runs its accounts, at the level of trust `external`, that of another system of the bank |
-| `evidence  1 kept, 1 diverged, …` | the gate ran the test of a day on the ledger as the change would leave it. One claim is true, `kept`. One had a result different from the one expected, `diverged`. The two other counts are for a claim that a test halted before, and for a claim that a test passed by without checking (chapter 13). `seed …` is a number that Testoor draws for the run (chapter 24) |
+| `evidence  1 kept, 1 diverged, …` | the gate ran the test of a day on the ledger as the change would leave it. One claim is true, `kept`. One had a result different from the one expected, `diverged`. The two other counts are for a claim that a test halted before, and for a claim that a test went past without checking (chapter 13). `seed …` is a number that Testoor draws for the run (chapter 24) |
 | `diverged  day_narrated.haro: …` | the claim whose result was different, by its test, its step and its words |
 | `REFUSED     at the stage of evidence` | the gate's verdict. The court accepted the change, in the lines left out: every rule of the ledger's language allows it. The tests are the gate's own stage, after the court's, and they refuse it |
 | `what the court wrote for it is removed` | the court had written the ledger with the new ceiling to a new file; Testoor deletes that file |

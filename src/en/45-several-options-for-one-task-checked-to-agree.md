@@ -101,7 +101,7 @@ exit 1
 |---|---|
 | `cascade   RULE is read by Rule; …` | the list of points says that the function `Rule` reads this value; the graph gives the three functions that call it, directly or through others (chapter 42) |
 | `tours     1 of 2 concern it` | the test of a day names one of those functions, and is run on each option; the folder's other test, about the limit's message, names none of them and is left out |
-| `option 1  "amount <= daily"  2 kept, …` | the first option is today's rule: with it, the refinement changes the rule into itself, which the court accepts. The test's two claims are true, `kept`; none had a result different from the one expected, `diverged`; none was left unreached by a test that halted before it; none went unjudged, passed by without being checked (chapter 13). The other options are compared with this one |
+| `option 1  "amount <= daily"  2 kept, …` | the first option is today's rule: with it, the refinement changes the rule into itself, which the court accepts. The test's two claims are true, `kept`; none had a result different from the one expected, `diverged`; none was left unreached by a test that halted before it; none went unjudged, a test having gone past it without checking it (chapter 13). The other options are compared with this one |
 | `option 2  …: the same as option 1` | each claim has the verdict that it had on the first option |
 | `option 3  …: DIFFERS from option 1` | a claim has another verdict |
 | `day_narrated.haro: … kept with option 1, diverged with option 3` | that claim, by its test, its step and its words: on the third option its result is different from the one expected, `diverged` |

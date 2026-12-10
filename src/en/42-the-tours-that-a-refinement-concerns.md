@@ -4,7 +4,7 @@ part: 10
 number: 42
 title: The tours that a refinement concerns
 subject: the cascade of a refinement, and the tours that the gate runs for it
-says: "The functions that read the value that a refinement changes, which the program's authors list, and the functions that call them, which the program's graph gives, are called the refinement's cascade; the tests that name a function of the cascade are the tours to run, as chapter 21 shows for any change, and the gate runs them on the program as the refinement would leave it."
+says: "A refinement's cascade is the functions that read the value it changes, which the program's authors list, and the functions that call them, which the program's graph gives; the tests that name a function of the cascade are the tours to run, and the gate runs them on the program as the refinement would leave it."
 stage:
   built: "testoor gate asks the court first and, when the court accepts, finds the refinement's cascade, the functions that a points file lists as reading the value and their callers in the program's graph, selects the tours whose text names a function of the cascade, and runs them on the sentence as the refinement leaves it, whose path it gives each tour in TESTOOR_SUBJECT; a graph that is not complete selects every tour (Testoor's protocol, version 3, section 6.22); every run of this chapter"
   designed: "a refinement that states its cascade in its own text, as Haro's design allows, with the gate comparing the stated cascade with the graph's (Testoor's protocol, version 3, section 6.22)"
@@ -14,7 +14,9 @@ status: draft
 
 This chapter is about which tests to run for one change. Chapter 5 showed a change that respects every rule of its language and breaks the program: no rule runs the program, only its tests do.
 
-Haro is the programming language of Softanza, the platform of this book's programs, and it makes other languages, such as the one in which a bank writes its ledger. A file written in such a language is called a sentence; the bank's ledger is one. The language's court is the program that Haro makes to check what is written in it. A refinement is a change to one value of a sentence, with its author and its level of trust. Chapter 2 calls the court's check of a refinement a gate. This part adds the program's tests to that check: from here on, the gate is the command `testoor gate` of Testoor, this book's testing framework. Testoor calls one run of a test a tour, and each part of a tour a step. Each result that a test says must come is a claim. The graph of a program is the record of its functions and of the calls between them (chapter 18).
+Haro is the programming language of Softanza, the platform of this book's programs. Haro makes other languages, such as the one in which a bank writes its ledger. A whole file written in such a language is called a sentence: the bank's ledger is one. For each language, Haro also makes a program that checks what is written in it, the language's court.
+
+A refinement is a change to one value of a sentence, with its author and its level of trust. Chapter 2 calls the court's check of a refinement a gate. This part adds the program's tests to that check: from here on, the gate is the command `testoor gate` of Testoor, this book's testing framework. Testoor calls one run of a test a tour, and each result that a test says must come is a claim. The graph of a program is the record of its functions and of the calls between them (chapter 18).
 
 I show four things: a bank's program, which reads the ledger; the list in which the program's authors say which function reads which value; the graph of the program; and the command `testoor gate`, which asks the court and then runs the tests that the refinement concerns, and only those.
 
@@ -24,7 +26,7 @@ Before a setting is changed, a careful team asks who uses it. Someone searches t
 
 ## The principle of this chapter
 
-**The functions that read the value that a refinement changes, which the program's authors list, and the functions that call them, which the program's graph gives, are called the refinement's cascade; the tests that name a function of the cascade are the tours to run, as chapter 21 shows for any change, and the gate runs them on the program as the refinement would leave it.**
+**A refinement's cascade is the functions that read the value it changes, which the program's authors list, and the functions that call them, which the program's graph gives; the tests that name a function of the cascade are the tours to run, and the gate runs them on the program as the refinement would leave it.**
 
 ## Before the first command
 
@@ -33,7 +35,7 @@ The commands of this chapter start two programs, `haro` and `testoor`, in Haro's
 | The file | What it is |
 |---|---|
 | `ledger/bank.ledger` | the bank's ledger, a file of Haro's |
-| `ledger_court.haro` | the ledger's court |
+| `ledger_court.haro` | the ledger's court, which Haro made from the declaration of the ledger's language, `ledger_v23.haro` |
 | `ledger/ceiling_external.rfn` | a refinement: the ceiling of the first account raised to 9,000,000 (chapter 2) |
 | `branch/bank.haro` | the program that the bank's branches run, an example of this book |
 | `branch/day_narrated.haro`, `branch/message_narrated.haro` | two tests of that program |
@@ -48,7 +50,7 @@ Read the bank's ledger.
 ```file ledger/bank.ledger
 ```
 
-Two accounts, `main` and `petty`, each with its holder, its currency and its ceiling, the most that its balance may hold; and one daily limit on `main`, with its amount, `DAILY`, its rule and the words of its message. The bank's program reads five of these values. A refinement may change four of them: the ceiling of the first account, and the limit's daily amount, its rule and its message. Each of the four is read by one function.
+Two accounts, `main` and `petty`, each with its holder, its currency and its ceiling, the most that its balance may hold; and one daily limit on `main`, with its amount, `DAILY`, its rule and the words of its message. The bank's program reads five of these values. A refinement may change four of them: the ceiling of the first account, and the limit's daily amount, its rule and its message. Each of the four is read by one function. The fifth is the holder of the first account, which the function `Holder()` reads.
 
 ```file branch/bank.haro 45-60
 ```
@@ -58,14 +60,14 @@ Two accounts, `main` and `petty`, each with its holder, its currency and its cei
 ```file branch/bank.haro 78-90
 ```
 
-`BalanceAfterOneDay()` posts payments of one amount to an empty account, one after the other, while the limit's rule allows the day's total; to post a payment is to write it into an account. `RoomLeft()` gives the room that such a day leaves under the ceiling. So `RoomLeft()` depends on the ceiling without reading it itself: it calls `Ceiling()`.
+To post a payment is to write it into an account. `BalanceAfterOneDay()` posts payments of one amount to an empty account, one after the other, while the limit's rule allows the day's total; a function `Allowed()`, which chapter 45 shows, applies the rule. `RoomLeft()` gives the room that such a day leaves under the ceiling. So `RoomLeft()` depends on the ceiling without reading it itself: it calls `Ceiling()`.
 
 The folder holds two tests, each written with the functions `Scenario`, `Given`, `When` and `Then` of chapter 9. One is about a day of payments.
 
 ```file branch/day_narrated.haro
 ```
 
-`Then` makes a claim: its words, the result that the program gives, and the result expected. The first claim says that payments of 100,000, posted up to the daily limit of 1,000,000, come to 1,000,000. The second says that the room left under the ceiling is not negative. The other test, `message_narrated.haro`, is about the words of the limit's message, and calls a function named `Refusal()`.
+`Then` makes a claim: its words, the result that the program gives, and the result expected. The first claim says that payments of 100,000, posted up to the daily limit of 1,000,000, come to 1,000,000: ten payments, which the claim checks by their total. The second says that the room left under the ceiling is not negative. The other test, `message_narrated.haro`, is about the words of the limit's message, and calls a function named `Refusal()`.
 
 ## Which function reads which value
 
@@ -74,7 +76,7 @@ Which function reads the ceiling? The program's authors say so, in a file of poi
 ```file branch/points.json
 ```
 
-Each line names a value by its seat, the word that the ledger writes before it; the functions that read it, `read_by`; and its tier, a number for what a mistake in that value would cost, which chapter 44 uses. Testoor does not guess this list. It is four lines that the people who wrote the four functions can write and check.
+Each line names a value by its seat, the word that the ledger writes before it; the functions that read it, `read_by`; and its tier, a number for what a mistake in that value would cost, which chapter 44 uses. A refinement names its value by the account or the limit, a dot and the seat, as in `main.CEILING`; that name is its target. The list goes by the seat alone: for the gate, a change to the ceiling of either account concerns the functions that read a ceiling. Testoor does not guess this list. It is four lines that the people who wrote the four functions can write and check.
 
 ## From the readers to the tours
 
@@ -100,11 +102,11 @@ testoor impact: selected 1 of 2 tours; the change reaches 2 node(s) by calls the
 
 | The part | What it says |
 |---|---|
-| `"changed":["Ceiling"]` | the function that reads the value changed |
+| `"changed":["Ceiling"]` | the function named after `--changed`: the one that reads the value |
 | `"reach":["Ceiling","RoomLeft"]` | that function and every function that calls it, directly or through others: the cascade |
 | `"selected":["day_narrated.haro"]` | the tests whose text names a function of the cascade: the test of a day calls `RoomLeft()` |
 | `"skipped":["message_narrated.haro"]` | the test of the message names no function of the cascade, and is left out |
-| `the change reaches 2 node(s)` | the size of the cascade; "calls the compiler bound" are the calls that Haro's compiler, the part of Haro that reads a program before it runs, tied to one function each |
+| `the change reaches 2 node(s)` | the size of the cascade. In "calls the compiler bound", bound is a verb: these are the calls that Haro's compiler, the part of Haro that reads a program before it runs, tied to one function each |
 
 ## The court first, then the tours
 
@@ -130,14 +132,14 @@ exit 0
 | `tours     1 of 2 concern it …` | the test selected, and the test left out |
 | `evidence  2 kept, …` | the two claims of the test are true, `kept` being Testoor's word for a claim that is true; the three other counts are the other verdicts that a claim can get (chapter 13). `seed …` is a number that Testoor draws for the run and gives to the tests (chapter 24) |
 
-The lines `policy` and `KEPT` are the subject of chapters 43 and 44, and `exit 0` is the exit code, the number that a command gives back when it ends. Stay with the line `evidence`. On which ledger did the test run?
+The line `policy` says how much evidence the gate asks for this value and this proposal (chapter 44). `KEPT`, in capital letters, is the gate's verdict on the refinement: it leaves the refined ledger in place, with a record of this run (chapter 43). `exit 0` is the exit code, the number that a command gives back when it ends. Stay with the line `evidence`. On which ledger did the test run?
 
 The court never changes the ledger that it is given. It writes the refined ledger to a new file beside it, `ledger/bank.ledger.refined`, the file that the line `KEPT` names. Testoor gives each test the place of that file, in a variable named `TESTOOR_SUBJECT`, and the program reads it.
 
 ```file branch/bank.haro 3-11
 ```
 
-`SysGet()` reads a variable that the program which started this one has set. Under the gate, the bank's program reads the ledger as the refinement would leave it, with a ceiling of 9,000,000; run alone, it reads the bank's own ledger, with 5,000,000. Both claims of the test are true with either ceiling, so this run does not show which ledger was read. Chapter 43 does, with a refinement that makes one claim false on the refined ledger only.
+`SysGet()` reads a variable that the program which started this one has set. Under the gate, the bank's program reads the ledger as the refinement would leave it, with a ceiling of 9,000,000. Run alone, it reads the bank's own ledger, with 5,000,000: a test is run from its own folder, `branch`, from which `../ledger/bank.ledger` is that ledger. Both claims of the test are true with either ceiling, so this run alone does not show which ledger was read. Chapter 43 shows it, with a refinement that makes one claim false on the refined ledger only.
 
 A graph that says it is not complete cannot say which tests a change leaves alone (chapter 21): the gate then runs every test of the folder.
 
@@ -165,8 +167,8 @@ Next on that section's list: when the tests refuse a refinement, Testoor will li
 
 ## Try it yourself
 
-Ask Testoor which tests a change to the limit's rule concerns: `testoor impact branch.graph.json --changed Rule --tours branch`. Before you run it, find in the graph the functions that call `Rule`, then the functions that call those, and write down the reach that you expect. Then do the same for `Message`.
+Ask Testoor which tests a change to the limit's rule concerns, with the graph made above: `testoor impact branch.graph.json --changed Rule --tours branch`. Before you run it, find in the graph the functions that call `Rule`, then the functions that call those, and write down the reach that you expect. Then do the same for `Message`.
 
-Then a question for you: suppose a new function, `Fee()`, reads the ceiling directly, a new test of fees calls it, and nobody adds `Fee` to the file of points. Would the gate run the test of fees for a change to the ceiling? Say why, from the table of the `impact` record above.
+Then a question for you: suppose a new function, `Fee()`, finds the ceiling in the ledger's text by itself, without calling `Ceiling()`; a new test of fees calls it; and nobody adds `Fee` to the list of points. Would the gate run the test of fees for a change to the ceiling? Say why, from the list of points and from the graph.
 
 The next chapter reads the gate's verdict, and shows a refinement that the tests refuse.

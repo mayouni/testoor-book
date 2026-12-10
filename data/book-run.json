@@ -1,7 +1,7 @@
 {
   "run": {
     "date": "10 December 2026",
-    "stamp": "2026-12-10 08:07 UTC+01:00",
+    "stamp": "2026-12-10 08:15 UTC+01:00",
     "pin": "854f02b25790fce771cbc65bf1da2a80b91c16c3",
     "programs": {
       "haro": "bcc85b6242ff192a",
@@ -2045,6 +2045,12 @@
           "verdict": "kept"
         },
         {
+          "hash": "ce5f474c3957",
+          "kind": "file",
+          "what": "ledger/ceiling_external.rfn",
+          "verdict": "kept"
+        },
+        {
           "hash": "9ed677b5f0e3",
           "kind": "file",
           "what": "v23/court_cases.json",
@@ -2058,9 +2064,9 @@
           "exit": 0
         },
         {
-          "hash": "b98c381f5e6e",
+          "hash": "4ab120cbffc4",
           "kind": "run",
-          "what": "haro ledger_court.haro check ledger/bank.ledger",
+          "what": "testoor walk v23 --cases --prose",
           "verdict": "kept",
           "exit": 0
         }
@@ -2068,7 +2074,7 @@
       "runs": 3,
       "kept": 3,
       "ran": "10 December 2026",
-      "stamp": "2026-12-10 07:06 UTC+01:00"
+      "stamp": "2026-12-10 08:15 UTC+01:00"
     },
     "en/42-the-tours-that-a-refinement-concerns": {
       "blocks": [
@@ -2157,9 +2163,9 @@
           "verdict": "kept"
         },
         {
-          "hash": "90ce4fd4da30",
+          "hash": "43ddf65f331d",
           "kind": "run",
-          "what": "testoor gate ledger_court.haro ledger/bank.ledger ledger/ceiling_external.rfn --tours branch --graph branch.graph.json --points branch/points.json",
+          "what": "testoor gate ledger_court.haro ledger/bank.ledger ledger/ceiling_external.rfn --tours branch --graph branch.graph.json --points branch/points.json --seed 5",
           "verdict": "kept",
           "exit": 0
         },
@@ -2170,7 +2176,7 @@
           "verdict": "kept"
         },
         {
-          "hash": "9b2191fb8eb1",
+          "hash": "ce1c66eec091",
           "kind": "run",
           "what": "testoor gate --again ledger/bank.ledger.evidence.json",
           "verdict": "kept",
@@ -2197,9 +2203,9 @@
           "exit": 0
         },
         {
-          "hash": "28aadfe1105c",
+          "hash": "d7ac555bd32e",
           "kind": "run",
-          "what": "haro ledger_court.haro refine ledger/bank.ledger.refined ledger/bank.ledger.revert.rfn",
+          "what": "testoor gate ledger_court.haro ledger/bank.ledger.refined ledger/bank.ledger.revert.rfn --tours branch --graph branch.graph.json --points branch/points.json",
           "verdict": "kept",
           "exit": 0
         },
@@ -2214,7 +2220,7 @@
       "runs": 7,
       "kept": 7,
       "ran": "10 December 2026",
-      "stamp": "2026-12-10 07:06 UTC+01:00"
+      "stamp": "2026-12-10 08:15 UTC+01:00"
     },
     "en/44-stronger-evidence-for-an-agents-refinement": {
       "blocks": [
@@ -2268,6 +2274,12 @@
           "what": "haro evidence_court.haro check policy/team.evidence",
           "verdict": "kept",
           "exit": 0
+        },
+        {
+          "hash": "39225f3d8876",
+          "kind": "file",
+          "what": "ledger/bank.ledger",
+          "verdict": "kept"
         },
         {
           "hash": "bad5330589c1",
@@ -2325,7 +2337,7 @@
       "runs": 7,
       "kept": 7,
       "ran": "10 December 2026",
-      "stamp": "2026-12-10 08:07 UTC+01:00"
+      "stamp": "2026-12-10 08:15 UTC+01:00"
     },
     "en/45-several-options-for-one-task-checked-to-agree": {
       "blocks": [
