@@ -156,7 +156,7 @@ I refused to find a claim by its place in the file. A claim placed three lines l
 
 ## The tests behind this chapter
 
-A test of Testoor's core, the main part of its program, checks the comparison: "the library's verdicts beside the subject's: held, broken, gained, same, moved and missing". It is one of the core's 205 tests, which passed on 10 December 2026, at commit a69cdfbb3 of Softanza's library, the collection of ready-made code that holds Testoor's own code. Section 6.14 of Testoor's protocol, in its version 3, gives the comparison.
+A test of Testoor's core, the main part of its program, checks the comparison: "the library's verdicts beside the subject's: held, broken, gained, same, moved and missing". It is one of the core's 205 tests, which passed on 10 December 2026, at commit 0d2f46e9d of Softanza's library, the collection of ready-made code that holds Testoor's own code. Section 6.14 of Testoor's protocol, in its version 3, gives the comparison.
 
 ## Where the usual way is better
 

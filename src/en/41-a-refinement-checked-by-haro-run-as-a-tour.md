@@ -150,7 +150,7 @@ I refused a claim of refusal that an acceptance could satisfy. An accepted refin
 
 ## The tests behind this chapter
 
-The claims of this chapter are Haro's own cases, which Haro's guard, its own test program, runs at each new version of Haro. On Testoor's side, two tests of its core, the main part of its program, check what this chapter shows: "a refused refinement's record: its name, its cites, and its six parts", with a record that lacks parts, a record one of whose parts is only the word `true`, and names and cites in a wrong form; and "refused is no acceptance: neither ok nor, for a refinement, admitted". The core's 205 tests passed on 10 December 2026, at commit a69cdfbb3 of Softanza's library, the collection of ready-made code that holds Testoor's own code. Section 6.18 of Testoor's protocol, in its version 3, tells how a refinement is made on a copy.
+The claims of this chapter are Haro's own cases, which Haro's guard, its own test program, runs at each new version of Haro. On Testoor's side, two tests of its core, the main part of its program, check what this chapter shows: "a refused refinement's record: its name, its cites, and its six parts", with a record that lacks parts, a record one of whose parts is only the word `true`, and names and cites in a wrong form; and "refused is no acceptance: neither ok nor, for a refinement, admitted". The core's 205 tests passed on 10 December 2026, at commit 0d2f46e9d of Softanza's library, the collection of ready-made code that holds Testoor's own code. Section 6.18 of Testoor's protocol, in its version 3, tells how a refinement is made on a copy.
 
 ## Where the usual way is better
 

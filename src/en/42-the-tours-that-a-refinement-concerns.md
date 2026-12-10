@@ -151,7 +151,7 @@ I refused to run every test for every refinement. A gate that takes minutes for 
 
 ## The tests behind this chapter
 
-What the gate does with files, the court and the tests is measured by the runs of this part, made on 4 and 10 December 2026, which Testoor's protocol, the document of Softanza's library that describes Testoor's records, gives in its version 3, section 6.22. The parts of the gate that decide without running anything are checked by tests of Testoor's core, the main part of its program. One of them is "the points: a target is found by its seat, without regard to case", a target being the value that a refinement names. The choice of the tests is the one of chapter 21, with its own tests. All 205 tests of the core passed on 10 December 2026, at commit a69cdfbb3 of Softanza's library, the collection of ready-made code that holds Testoor's own code.
+What the gate does with files, the court and the tests is measured by the runs of this part, made on 4 and 10 December 2026, which Testoor's protocol, the document of Softanza's library that describes Testoor's records, gives in its version 3, section 6.22. The parts of the gate that decide without running anything are checked by tests of Testoor's core, the main part of its program. One of them is "the points: a target is found by its seat, without regard to case", a target being the value that a refinement names. The choice of the tests is the one of chapter 21, with its own tests. All 205 tests of the core passed on 10 December 2026, at commit 0d2f46e9d of Softanza's library, the collection of ready-made code that holds Testoor's own code.
 
 ## Where the usual way is better
 
