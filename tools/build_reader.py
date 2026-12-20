@@ -194,7 +194,7 @@ main{{max-width:760px;margin:0 auto;padding:24px 16px 80px}}
 h1{{font-size:34px;line-height:1.2;margin:8px 0 10px;text-wrap:balance}}h2{{font:600 21px/1.3 system-ui,sans-serif;margin:34px 0 8px;text-wrap:balance}}
 .kicker{{font:600 13px system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin:56px 0 0}}
 .says{{border-left:3px solid var(--accent);padding:4px 0 4px 14px;color:var(--soft);font-style:italic}}
-.banner{{font:14px system-ui,sans-serif;color:var(--soft);border-bottom:1px solid var(--line);padding-bottom:10px}}
+.banner{{font:14px system-ui,sans-serif;color:var(--soft);border-bottom:1px solid var(--line);padding-bottom:10px}}.banner a{{color:var(--accent)}}
 pre{{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px;overflow-x:auto;font:14px/1.45 Consolas,monospace}}
 code{{font-family:Consolas,monospace;font-size:.88em}}
 table{{border-collapse:collapse;width:100%;font-size:16px;margin:12px 0}}td,th{{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}}
@@ -204,7 +204,7 @@ figure.graph figcaption{{font:15px/1.5 system-ui,sans-serif;color:var(--soft);te
 .status-banner+.kicker{{margin-top:10px}}.colophon{{font:14px system-ui,sans-serif;color:var(--soft);border-top:1px solid var(--line);margin-top:56px;padding-top:12px}}
 .toc{{list-style:none;padding-left:0}}.toc li{{margin:4px 0}}.toc a{{color:var(--accent);text-decoration:none}}p,li{{text-wrap:pretty}}
 </style></head><body><main>
-<p class="banner">Draft · {title}: {subtitle}<br>Every command on these pages was run on {when}, in Haro's spike folder at commit {pin}: {kept} of {runs} answered as printed.</p>
+<p class="banner">Draft · {title}: {subtitle}<br>Every command on these pages was run on {when}, in Haro's spike folder at commit {pin}: {kept} of {runs} answered as printed.<br><a href="../book.pdf">The book as a PDF to print, with its covers</a></p>
 {nav}{body}<p class="colophon">{colophon}</p></main></body></html>
 """
 

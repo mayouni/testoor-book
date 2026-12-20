@@ -26,9 +26,9 @@ cover_ground: white
 back_blurb:
   - "**Testoor is the testing framework of Softanza, made for Refinement-Oriented Programming, which Softanza holds to be what the agentic era needs, and which Haro, Softanza's programming language, makes a rule of the language.** When AI agents write the code, every change must pass a gate before it is kept, and Testoor gives that gate its evidence."
   - "## Seven principles"
-  - "**Read the tests, do not rewrite them. Say exactly what happened. See the program as a graph. Write down what varies. Grade the evidence. Test the tests. Keep a person's verdict.** Each one questions a habit of testing."
-  - "## The proof of the design"
-  - "Born in Softanza's own code, among thousands of tests, Testoor serves any software: it runs the tests of any program, beside the testing tools that a team keeps."
+  - "**Read the tests, do not rewrite them. Say exactly what happened. See the program as a graph. Write down what changes between two runs. Grade the evidence. Test the tests. Keep a person's verdict.** Each one questions a habit of testing."
+  - "## Beyond Softanza"
+  - "Born in Softanza's own code, among thousands of tests, Testoor serves programs in any language: it runs their tests beside the testing tools that a team keeps."
   - "## Who it is for"
   - "A person who writes programs, who checks them, or who decides about them, and the AI agent that reads the book as data."
 back_runs: "Every example in this book is a tour, run by Testoor when the book was made."
@@ -105,6 +105,7 @@ parts:
     title: "Test the tests"
     says: "The sixth principle: a test that passes has shown little if it would also pass on a wrong program, so the tests are tested too, and so is Testoor; Haro follows the same rule, that a check which cannot fail checks nothing, and a gate is wrong wherever its tests are wrong."
     chapters:
+      - [31, "Would the tours find a mistake?"]
       - [32, "A check that needs no expected result"]
       - [33, "How Testoor's verdicts are checked"]
       - [34, "This book, run by Testoor"]

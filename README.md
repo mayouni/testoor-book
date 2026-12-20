@@ -22,23 +22,25 @@ Every page is a **draft** until its author has read it; the reader says so on ea
 | `src/structure.yaml` | the title block, the introduction, the eleven parts with the sentence each one says, the chapters, the conclusion |
 | `src/en/` | the introduction, the 52 chapters and the conclusion, in Markdown, in the fixed shape `CLAUDE.md` describes |
 | `en/index.html` | the reader, built and committed: one self-contained page |
+| `print/release.json` | the press edition, a PDF to print with its covers: its size and its SHA-256; the PDF itself is attached to the repository's releases |
 | `examples/` | the programs and the tests that the chapters run; chapter 9 says how to copy them into the working folder |
 | `assets/cover/` | the front and the back cover, and the illustration of Testour that they are drawn from |
 | `data/` | what the last build ran: each command's verdict, and Testoor's record of its run of the book |
-| `tools/` | the build: the runs, the book run by Testoor, the reader, the covers |
+| `tools/` | the build: the runs, the book run by Testoor, the reader, the PDF, the covers |
 | `research/` | what the readers of each part found, and what each finding became |
 | `DECISIONS.md` | the decisions on the book, each with the choices it was made between |
 | `RULINGS.md` | the author's rulings, each with his words |
 
 ## Building it
 
-The build needs Python 3 with `markdown` and `PyYAML`, Haro, and Testoor, named by three variables: `HARO_REPO`, the folder of
+The build needs Python 3 with `markdown`, `PyYAML` and, for the PDF, `pypdf` and Chrome; Haro; and Testoor, named by three variables: `HARO_REPO`, the folder of
 Haro's repository; `HARO`, the Haro program; `TESTOOR`, the Testoor program. Chapter 9 shows how to get each.
 
 ```text
 python tools/book_run.py --all     # every command of every chapter, in a fresh copy of the working folder
 python tools/book_testoor.py       # the book run by Testoor, one tour for each chapter
 python tools/build_reader.py       # the reader, en/index.html
+python tools/print_book.py        # the PDF to print, print/testoor-en.pdf, laid out by Chrome (headless)
 ```
 
 ## Licence

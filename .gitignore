@@ -2,3 +2,6 @@ __pycache__/
 *.pyc
 .cache/
 build/
+# the press edition: the PDF is published as a release asset, never committed; print/release.json is kept
+print/*.pdf
+print/*.html
