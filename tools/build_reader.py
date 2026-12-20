@@ -173,7 +173,7 @@ def main():
         banner = f'<div class="status-banner st-{meta["status"]}" title="{html.escape(why, quote=True)}">{word}</div>'
         parts.append(f'<article id="{meta["id"]}">{banner}<p class="kicker">{label}</p><h1>{html.escape(meta["title"])}</h1>{says}'
                      + conv.convert(md) + "</article>")
-    page = PAGE.format(colophon=html.escape(COLOPHON), title=html.escape(st["title"]), subtitle=html.escape(st["subtitle"]), nav="".join(nav),
+    page = PAGE.format(colophon=html.escape(COLOPHON), tagline=html.escape(st["tagline"]), title=html.escape(st["title"]), subtitle=html.escape(st["subtitle"]), nav="".join(nav),
                        body="".join(parts), when=html.escape(record["run"]["date"]),
                        runs=sum(c["runs"] for c in record["chapters"].values()),
                        kept=sum(c["kept"] for c in record["chapters"].values()), pin=record["run"]["pin"][:7])
@@ -185,6 +185,7 @@ def main():
 
 PAGE = """<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title} · draft</title>
+<meta name="description" content="{title}: {subtitle}. {tagline}">
 <style>
 :root{{--bg:#fbfaf7;--ink:#1d1b18;--soft:#6b655c;--line:#e4dfd6;--accent:#1f5fa8;--card:#f3f0ea}}
 @media (prefers-color-scheme:dark){{:root:not([data-theme="light"]){{--bg:#16150f;--ink:#ece6da;--soft:#a99f90;--line:#38332b;--accent:#7fb2ec;--card:#211f19}}}}
