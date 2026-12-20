@@ -7,7 +7,7 @@ subject: an interruption that a test writes before its run
 says: "A program often starts a second program to do part of its work, and that second program can stop without warning; a test can say in advance that it stops at the third step, and Testoor's clock tells the program so at that step in every run; a test can also say that the clock jumps forward."
 stage:
   built: "Testoor's clock file gives a test written in Haro the function Weather(), which writes an interruption before the run, a second program that stops at a step or a clock that jumps forward, and ClockTick(), which gives it back to the program at its step, once; Testoor keeps each interruption in its record of the run (base/testoor/testoor_clock.haro); in Softanza's library, a function, WeatherKill, written to stop a real second program through the library's supervisor of programs; every run of this chapter"
-  designed: "in Testoor, a model's reply written in the test before the run, as an interruption is (Testoor on Haro, rung 8)"
+  designed: "in Testoor, a model's reply written in the test before the run, as an interruption is (the plan for Testoor on Haro, phase 8)"
   next: "the step chosen from the seed the same on every system, as Testoor's core chooses it for the library, where the clock file chooses it with Haro's Random()"
 status: draft
 ---

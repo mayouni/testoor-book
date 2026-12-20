@@ -7,7 +7,7 @@ subject: a mistake put into a copy of the program on purpose, to test the tests
 says: "Testoor puts a mistake into a copy of the program on purpose, by changing one result at a time, and runs the tours again; a tour that still passes would not have found that mistake."
 stage:
   built: "testoor mutants chooses, among the functions that few tours ran, those that most other functions call, and writes into a copy a call around each of their results that gives another value of the same kind when its number is switched on; testoor mutate runs again the tours that ran each function, once for each mistake, and lists each mistake that no tour found (Testoor's protocol, version 3, section 6.11); every run of this chapter"
-  designed: "for Testoor on Haro, the near misses of a language declared in Haro: sentences one change away from the language's right sentences, each judged by the language's court (Testoor on Haro, rung 3)"
+  designed: "for Testoor on Haro, the near misses of a language declared in Haro: sentences one change away from the language's right sentences, each judged by the language's court (the plan for Testoor on Haro, phase 3)"
   next: "the record of a mutation read beside the grades of a walk, in Testoor's report: a function whose mistake no tour found, named beside its grade 2 (Testoor's protocol, version 3, section 6.11)"
 status: draft
 ---

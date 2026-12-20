@@ -7,7 +7,7 @@ subject: three ways of one operation checked against each other, with no expecte
 says: "To sort a list is to put its items in order, and Softanza's library gives three ways to sort one: change the list itself, get a new list and keep the old one, or sort it as one step in a chain of steps written on one line; the three must give the same order, so Testoor can check them on hundreds of lists that it makes, and no person writes one expected result; the same check covers every operation written in these three ways whose methods take no parameter and whose results do not change by chance."
 stage:
   built: "testoor excursions finds, in a program's graph, each operation written in three ways and writes a test of the three relations between them; with --input, the test takes its input from testoor property, which runs it on the lists of a domain and shrinks a list on which a relation fails; on Softanza's library, the test of its own triples runs on the inputs that Testoor holds for each class, and a refinement point's options are walked with the same tours (Testoor's protocol, version 3, sections 6.12 and 6.15); every run of this chapter"
-  designed: "for Testoor on Haro, a claim that says how closely its two results must agree: exactly, exactly but for a named loss, or within a stated tolerance (Testoor on Haro, rung 5)"
+  designed: "for Testoor on Haro, a claim that says how closely its two results must agree: exactly, exactly but for a named loss, or within a stated tolerance (the plan for Testoor on Haro, phase 5)"
   next: "the test of the library's own triples run by testoor property on inputs that Testoor makes, as this chapter runs the test of a class of the book (Testoor's protocol, version 3, section 6.12)"
 status: draft
 ---

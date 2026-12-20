@@ -7,7 +7,7 @@ subject: the seed of a test
 says: "A program that chooses at random computes each choice from a starting number, called a seed; a test that gives the same seed gets the same choices on the same system, and so the same run."
 stage:
   built: "Testoor's clock file gives a test written in Haro the function Seed(), which seeds Haro's random choices and prints the line that Testoor keeps as the test's seed in its record of the run (base/testoor/testoor_clock.haro); in Softanza's library, Seed() seeds the library's generators and the engine's together; every run of this chapter"
-  designed: "in Testoor, a model's reply written in the test as the seed is (Testoor on Haro, rung 8)"
+  designed: "in Testoor, a model's reply written in the test as the seed is (the plan for Testoor on Haro, phase 8)"
   next: "the same choices from the same seed on every system, as Testoor's core gives Softanza's library with a generator of its own, where the clock file uses Haro's Random()"
 status: draft
 ---

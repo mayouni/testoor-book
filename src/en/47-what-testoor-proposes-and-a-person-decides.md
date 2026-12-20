@@ -7,7 +7,7 @@ subject: what Testoor prepares for whoever repairs a mistake, and what it leaves
 says: "Testoor prepares the work of whoever repairs a mistake, a person or an AI agent: for a claim that was false it lists the functions to suspect, and for a function that no tour runs it drafts a test of six lines, which holds no claim until a person writes one."
 stage:
   built: "testoor explain lists, for each test with a claim whose result was different or that the run did not reach, the claim, the command that runs the test again with its seed, and the functions to suspect, those that the test's text names and its run reached, the least called first, each with the promise written above it; testoor draft writes six lines for a function, in plain Haro for a program that loads a .haro file: the load, a step, the promise, a call, the result printed, and the line where a person writes the claim; neither changes a verdict (Testoor's protocol, version 3, section 6.16); every run of this chapter"
-  designed: "an AI agent that drafts such a test, its claim included, for a person to accept or refuse (Testoor's roadmap, phase P7)"
+  designed: "an AI agent that drafts such a test, its claim included, for a person to accept or refuse (the plan for Testoor, phase 7)"
   next: "for a refinement refused on its tours, the functions of the refinement's cascade listed first among the functions to suspect (Testoor's protocol, version 3, section 6.22)"
 status: draft
 ---

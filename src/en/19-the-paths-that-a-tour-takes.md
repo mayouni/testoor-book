@@ -8,7 +8,7 @@ says: "Each step of a tour calls functions, which call others: these calls make 
 stage:
   built: "Testoor makes a copy of a program with a probe in each function (testoor probe --into), runs the tours on the copy, lists for each tour the functions that it ran, and names each function that no tour ran, with the functions that call it (testoor walk --graph, testoor report); every run of this chapter"
   designed: "in Haro, one gate over every change of a program (Haro's tenth principle)"
-  next: "each path written call by call, from the function that calls to the function called: the probe writes the first call to each function; in Haro, the gate's stage of evidence fed by Testoor's record (chapter 2; Testoor on Haro, rung 6)"
+  next: "each path written call by call, from the function that calls to the function called: the probe writes the first call to each function; in Haro, the gate's stage of evidence fed by Testoor's record (chapter 2; the plan for Testoor on Haro, phase 6)"
 status: draft
 ---
 

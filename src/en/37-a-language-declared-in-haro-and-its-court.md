@@ -7,8 +7,8 @@ subject: a language declared in Haro, its court, and the verdicts that a test of
 says: "The ledger of a bank is declared in 88 lines of Haro: an account says who holds it, its currency and its ceiling, a daily limit applies to one account, and an account may have one limit only; Haro makes from this declaration the ledger's court, which accepts a ledger of two accounts and one limit, and refuses a ledger with two limits on one account, naming the rule it breaks."
 stage:
   built: "Haro declares a language in its own text, its kinds, menus, constraints and refusals, and makes from the declaration the language's court, a program that accepts or refuses its sentences: check gives the first line ok and the counts of an accepted sentence, or the refusal's words; diagnose gives a refusal in a machine form, its code and what it cites; the declaration names the language's file of cases (Haro, chapter 4); every run of this chapter"
-  designed: "a graph record given by a declaration, as a program gives one, named by the plan for Testoor on Haro as its seventh phase (Testoor on Haro, rung 7)"
-  next: "sentences made from a language's declaration, up to a given length, and sentences one change away from each, judged by its court: grade 4 for a whole language (Testoor on Haro, rung 3)"
+  designed: "a graph record given by a declaration, as a program gives one, named by the plan for Testoor on Haro as its seventh phase (the plan for Testoor on Haro, phase 7)"
+  next: "sentences made from a language's declaration, up to a given length, and sentences one change away from each, judged by its court: grade 4 for a whole language (the plan for Testoor on Haro, phase 3)"
 status: draft
 ---
 

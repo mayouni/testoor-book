@@ -7,8 +7,8 @@ subject: a test that expects a sentence to be refused, and the name of the rule 
 says: "A case can expect a sentence to be refused, and a refusal is right only when the right rule makes it; Testoor reads the rule's name from the court's machine form, so a sentence refused under another name is a claim whose result was different."
 stage:
   built: "a case's diagnose states the refusal by its code and its cites, which Testoor reads from the court's machine form, never from the words of its message; a sentence refused under another name, or with the same cites in another order, is a claim whose result was different, and testoor cases prints under it the name expected and the name the court gave, which --values shows (Testoor's protocol, version 3, section 6.18); every run of this chapter"
-  designed: "one word beside each claim, such as exact, or near with its tolerance, saying how closely the claim compares (Testoor on Haro, rung 5)"
-  next: "each case's expected refusal checked, before any run, against the codes that the language's declaration names, so a case that expects a name the language cannot give is named as such (Testoor on Haro, rung 2)"
+  designed: "one word beside each claim, such as exact, or near with its tolerance, saying how closely the claim compares (the plan for Testoor on Haro, phase 5)"
+  next: "each case's expected refusal checked, before any run, against the codes that the language's declaration names, so a case that expects a name the language cannot give is named as such (the plan for Testoor on Haro, phase 2)"
 status: draft
 ---
 

@@ -8,7 +8,7 @@ says: "When a programmer or an AI agent changes a function, the graph gives the 
 stage:
   built: "Testoor lists the tours that a change to a function concerns: each tour whose code names that function or a function that calls it, directly or through others, and every tour when the graph is not complete (testoor impact), from the functions named or from a change as Git prints it; every run of this chapter"
   designed: "in Haro, one gate over every change of a program (Haro's tenth principle)"
-  next: "a walk that runs only the tours of Testoor's list, given the record of a change; in Haro, the gate's stage of evidence fed by Testoor's record (chapter 2; Testoor on Haro, rung 6)"
+  next: "a walk that runs only the tours of Testoor's list, given the record of a change; in Haro, the gate's stage of evidence fed by Testoor's record (chapter 2; the plan for Testoor on Haro, phase 6)"
 status: draft
 ---
 

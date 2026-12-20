@@ -7,7 +7,7 @@ subject: a claim tried on every input inside a limit
 says: "When each item is one of two values, there are only fifteen lists of up to three items: one empty list, two of one item, four of two and eight of three; Testoor tries all fifteen, and a claim that is true for each of them is true for every input inside that limit; it does the same for every pair of steps at which two interruptions can happen."
 stage:
   built: "testoor property tries every value of a domain no larger than the inputs it is asked for, and gives grade 4 when the claim held on each; testoor exhaust runs a test once for every schedule of its interruptions up to a depth, and gives grade 4 when every run kept its claims; every run of this chapter"
-  designed: "in Haro, a whole language declared in Haro tried inside a limit: every sentence up to a length, made from its declaration (Testoor on Haro, rung 3)"
+  designed: "in Haro, a whole language declared in Haro tried inside a limit, every sentence up to a length, made from its declaration (the plan for Testoor on Haro, phase 3)"
   next: "testoor walk taking the grades of testoor property and testoor exhaust into its list of grades, beside the functions that each claim is about"
 status: draft
 ---

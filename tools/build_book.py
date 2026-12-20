@@ -611,11 +611,12 @@ def type_css_px():
 # ============================================================================ Markdown, as the Refine build reads it
 def inline(text):
     text = html.escape(text, quote=False)
-    text = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2" target="_blank" rel="noopener">\1</a>', text)
     codes = []
     def _stash(m):
         codes.append(m.group(1)); return f"\x00C{len(codes)-1}\x00"
+    # code first: a piece of code such as globals()[name](prices) is never read as a link
     text = re.sub(r"`([^`]+)`", _stash, text)
+    text = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2" target="_blank" rel="noopener">\1</a>', text)
     text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
     text = re.sub(r"\*(.+?)\*", r"<em>\1</em>", text)
     text = re.sub(r"\x00C(\d+)\x00", lambda m: "<code>" + codes[int(m.group(1))] + "</code>", text)

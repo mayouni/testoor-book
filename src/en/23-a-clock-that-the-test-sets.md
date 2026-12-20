@@ -7,7 +7,7 @@ subject: the time that a test gives a program
 says: "A program asks the computer for the time; a test can supply the time itself, hold it still or move it forward by steps, and the program then reads the same time at every run."
 stage:
   built: "Testoor's clock file, a file of Haro that a program and its tests load: a test holds the clock still, moves it by steps or gives it back to Haro's clock, and each choice prints a line that Testoor reads (base/testoor/testoor_clock.haro); in Softanza's library, the same functions also hold still the library's own clock of dates and times; every run of this chapter"
-  designed: "in Testoor, a model's reply written in the test as the clock is (Testoor on Haro, rung 8)"
+  designed: "in Testoor, a model's reply written in the test as the clock is (the plan for Testoor on Haro, phase 8)"
   next: "what a test set, kept in Testoor's record of every run, where Testoor keeps it today in a run made with the program's graph (chapter 26)"
 status: draft
 ---

@@ -7,7 +7,7 @@ subject: the functions whose result can change from one run to the next
 says: "Haro's checker marks each function that, in its own lines, reads the time, chooses at random, reads a file, reads what a person types with Input(), starts another program or loads more code while it runs; Testoor follows the calls on the graph and lists every function that can make two runs differ, by what, and through which calls: in Aicha, Softanza's AI agent, a program of 189 functions written in Haro, 52 can."
 stage:
   built: "Haro's checker marks each function that, in its own lines, reads the time, chooses at random, reads a file, reads what a person types with Input(), starts another program or loads more code while it runs (haro check --facts); Testoor follows the calls on the graph and lists every function that can make two runs differ, by what and through which calls (testoor varies); every run of this chapter"
-  designed: "in Testoor, a model's reply, the text that an AI model gives back to a program, as one more thing that can make two runs differ, written in the test as the clock and the seed are (Testoor on Haro, rung 8)"
+  designed: "in Testoor, a model's reply, the text that an AI model gives back to a program, as one more thing that can make two runs differ, written in the test as the clock and the seed are (the plan for Testoor on Haro, phase 8)"
   next: "every fact of a function in Haro's checker, where the checker gives only the first one that it meets"
 status: draft
 ---

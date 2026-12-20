@@ -7,7 +7,7 @@ subject: the graph of a program
 says: "Haro reads a program without running it and lists each function and each call that it makes; Testoor writes down each function as a dot and each call as a line from one dot to another."
 stage:
   built: "Haro lists each function of a program and each call that it makes, without running it (haro graph); Testoor writes them down as the dots and lines of its record of the graph, and says whether the record holds every call (testoor graph); every run of this chapter"
-  designed: "a line for each call that a program makes when it creates an object (Haro's design of the code graph lists it, and Testoor's record has a kind of line for it); in Haro, a graph for each level of a program: a language declared in Haro and each sentence written in it give their own dots and lines (Testoor on Haro, rung 7)"
+  designed: "a line for each call that a program makes when it creates an object (Haro's design of the code graph lists it, and Testoor's record has a kind of line for it); in Haro, a graph for each level of a program: a language declared in Haro and each sentence written in it give their own dots and lines (the plan for Testoor on Haro, phase 7)"
   next: "a picture of the graph drawn by Testoor itself, each dot coloured by what the tests that ran it found, as testoor map colours the files of a program"
 status: draft
 ---

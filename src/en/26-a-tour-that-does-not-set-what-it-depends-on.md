@@ -7,7 +7,7 @@ subject: a test that reaches the time or chance and sets neither
 says: "When a tour runs a function that can make two runs differ and does not set what that function depends on, the time or the seed, Testoor lists the tour, the functions and what it did not set: a test of a program that imitates two dice thrown at random and reads the time, and that sets neither, is listed twice, and the same test with a seed and a clock moved by steps is not listed."
 stage:
   built: "Testoor reads, in the record of a run of a copy with its probes, the functions that each tour ran, and the clock and the seed that the tour set, and lists each tour that reached a function that can vary by chance or by the clock without setting the seed or the clock (testoor varies --logbook); a tour that reaches a file, a person's input, another program or code loaded while running is always listed; every run of this chapter"
-  designed: "in Testoor, a model's reply, set by the test as the seed is, and a tour that reaches a model without setting its reply listed in the same way (Testoor on Haro, rung 8)"
+  designed: "in Testoor, a model's reply, set by the test as the seed is, and a tour that reaches a model without setting its reply listed in the same way (the plan for Testoor on Haro, phase 8)"
   next: "a line of Testoor's own for each of the other things that can vary, a file, a person's input, another program, code loaded while running, so that a tour can set them and leave the list"
 status: draft
 ---

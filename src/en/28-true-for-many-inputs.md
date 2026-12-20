@@ -7,7 +7,7 @@ subject: a claim checked on many inputs of one kind
 says: "A claim can be written for every input of one kind, such as every list of up to ten numbers; Testoor makes hundreds of such lists, and when the claim is false for one of them, it shrinks that list, step by step, to a smaller list for which the claim is still false, because a small one is easier for a person to understand."
 stage:
   built: "testoor property runs a test once for each input of a domain, which it makes from a seed, and shrinks the first input on which the claim did not hold, step by step, to an input none of whose simpler candidates fails, keeping both in its record; a test written in Haro reads its input with TestoorInput() (base/testoor/testoor_input.haro); in Softanza's library, a test that loads the library checks a claim over many inputs in a single run (TestoorProperty); every run of this chapter"
-  designed: "in Haro, the inputs of a claim made from a language declared in Haro: its sentences, and texts that differ from one of them by a little (Testoor on Haro, rung 3)"
+  designed: "in Haro, the inputs of a claim made from a language declared in Haro: its sentences, and texts that differ from one of them by a little (the plan for Testoor on Haro, phase 3)"
   next: "testoor walk taking the grade of testoor property into its list of grades, beside the functions that the claim is about"
 status: draft
 ---

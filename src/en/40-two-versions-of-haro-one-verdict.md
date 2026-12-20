@@ -8,7 +8,7 @@ says: "Haro's program exists in two builds, one made to run fast and one that ch
 stage:
   built: "with --twin, testoor cases and testoor walk --cases run each case on Haro's program and on its checked build, and add to each case one claim, that the checked build printed the same bytes on its standard output (Testoor's protocol, version 3, section 6.18); Haro's own guard runs every court on both builds at each new version of Haro (Haro's folder, spike/haro_forge.py); every run of this chapter"
   designed: "the same files of cases walked on Haro's builds for two operating systems, Windows and Linux, and their records compared claim by claim (Testoor's protocol, version 3, section 6.18)"
-  next: "the gate's evidence stage reading the evidence of a language's cases at the language's refinement points, when a change to the language is proposed (Testoor on Haro, rung 6)"
+  next: "the gate's evidence stage reading the evidence of a language's cases at the language's refinement points, when a change to the language is proposed (the plan for Testoor on Haro, phase 6)"
 status: draft
 ---
 
