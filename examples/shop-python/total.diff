@@ -1,6 +1,13 @@
+diff --git a/shop-python/shop.py b/shop-python/shop.py
+index a34c5de..54bd14f 100644
 --- a/shop-python/shop.py
 +++ b/shop-python/shop.py
-@@ -3,2 +3,2 @@
+@@ -1,7 +1,7 @@
+ # A shop's prices: four functions on a list of prices.
+ 
  def total(prices):
 -    return sum(prices)
 +    return sum(price for price in prices)
+ 
+ def largest(prices):
+     return max(prices)

@@ -6,13 +6,13 @@ title: Testoor beside other testing tools
 subject: what Testoor does for each part of a usual testing tool, and how it works beside a tool that a team keeps
 says: "Testing tools that programmers use every day, such as JUnit for programs written in Java and pytest for programs written in Python, Java and Python being two programming languages, have the same few parts: one runs the tests, one compares results, one measures how much of the code ran; this chapter says what Testoor does for each part, and shows Testoor working beside a tool that a team keeps."
 stage:
-  built: "testoor run starts a team's own testing tool as one test of a manifest, and judges the lines that 25 lines of the team print from that tool's results: each test of the tool becomes a claim, kept or not, in the same record as tests written for Testoor; a function run only by a test whose claim is false gets the grade observed, not exemplified (Testoor's protocol, version 1, sections 2 to 6, and version 3, section 2); every run of this chapter, on unittest, the testing tool that comes with Python"
-  designed: "the same lines printed from the results of pytest and of JUnit, in the place that each tool gives for code of the team that receives each test's result"
-  next: "for a test of the team's tool that fails, the two values that its comparison found, kept in Testoor's record beside the claim (chapter 14 shows it for a test written in Haro)"
+  built: "testoor run starts a team's own testing tool as one test of a manifest, and judges the lines that a file of the team prints from that tool's results: each test of the tool that passed or failed becomes a claim, true or not, in the same record as tests written for Testoor; under a claim that is false, the record keeps what was expected and what the tool found (--values); a function run only by tours that hold a false claim gets the grade observed, not exemplified (Testoor's protocol, version 1, sections 2 to 6, version 2, section 3, and version 3, sections 2, 6.20 and 6.23); every run of this chapter, on unittest, the testing tool that comes with Python"
+  designed: "the same lines printed from the results of pytest and of JUnit, in the place that each tool gives for code of the team that receives each test's result (Testoor's protocol, version 3, section 6.23)"
+  next: "a line by which a test says that its tool skipped one of its planned claims, so that the record names it, where Testoor counts today a claim that it could not judge (Testoor's protocol, version 3, section 6.23)"
 status: draft
 ---
 
-This chapter puts Testoor beside the testing tools that a team already uses. Testoor is the testing framework of this book, made for Softanza, the platform of this book's programs; this part of the book uses it on programs written in other languages than Haro, Softanza's programming language. Testoor calls one run of a test a tour, a part of a tour a step, and a result that a test says must come a claim.
+This chapter puts Testoor beside the testing tools that a team already uses. Testoor is the testing framework of this book, made for Softanza, the platform of this book's programs; this part of the book uses it on programs written in other languages than Haro, Softanza's programming language. Testoor calls one run of a test a tour. This book calls a part of a tour a step, and Testoor's records print the word `stop` for it. A claim is a result that a test says must come.
 
 A team that writes Python has a testing tool before it has Testoor. Chapter 50 ran such a team's oldest tests, which used no tool at all. This chapter takes a team whose tests are written for unittest, the testing tool that comes with Python, and keeps every one of them.
 
@@ -23,10 +23,10 @@ The testing tools that programmers use every day are alike. JUnit serves program
 | The part | What it does |
 |---|---|
 | A runner | finds the tests of a folder, starts each one, and counts those that passed and those that failed |
-| Comparisons | functions that a test calls to compare a result with the one expected, such as `assertEqual` |
+| Comparisons | what a test writes to compare a result with the one expected: a function such as unittest's `assertEqual`, or Python's word `assert`, which pytest reads |
 | A measure of the code that ran | often a second tool, which marks each line of the program that a test ran and gives a percentage |
 
-A team that changes its tool rewrites its tests for the new one. And each tool reports in its own words, so a team with two tools reads two reports.
+Some of these tools run each other's tests: pytest runs tests written for unittest. Their reports stay apart. Each says in its own words how many tests passed and failed, and a team with a Java program and a Python program reads two.
 
 ## The principle of this chapter
 
@@ -34,7 +34,7 @@ A team that changes its tool rewrites its tests for the new one. And each tool r
 
 ## Before the first command
 
-This chapter needs Testoor, which chapter 9 builds, and Python 3, which brings unittest with it; it needs nothing of Haro. Its files are in the folder `shop-python` of this book's examples, in the working folder of the book that chapter 9 makes. Type each command in a command window opened in that working folder, without the sign `>` that the page puts before it. In what a command prints, `…` stands for a part that changes from one run to the next or that the page leaves out, and, alone on a line, for lines left out.
+The commands of this chapter run in the working folder that chapter 9 prepares: the folder `spike` of Haro's repository, with this book's examples copied into it, among them the folder `shop-python`. The chapter needs Testoor, which chapter 9 builds, and Python 3, which brings unittest with it. It uses nothing of Haro: any folder that holds `shop-python` serves as well. Type each command in a command window opened in the working folder, without the sign `>` that the page puts before it; a sign `>` inside a command is typed, and sends what the command prints into the file named after it. In what a command prints, `…` stands for a part that changes from one run to the next or that the page leaves out, and, alone on a line, for lines left out.
 
 ## The team's tests, in the team's tool
 
@@ -43,9 +43,9 @@ The program is the shop of chapter 49: `total`, `largest`, `average` and `receip
 ```file shop-python/shop_test.py
 ```
 
-In unittest, a test is a function whose name begins with `test_`, written inside a class, a group of functions with a name. `assertEqual` is one of unittest's comparisons: it compares two values, and the test fails when they are different. There are four tests in two classes, `Totals` and `Largest`.
+In unittest, a test is a function whose name begins with `test`, written inside a class, a group of functions with a name, that is made from unittest's `TestCase`. `assertEqual` is one of unittest's comparisons: it compares two values, and the test fails when they are different. There are four tests in two classes, `Totals` and `Largest`.
 
-Run them with the tool that they were written for. `-m unittest` asks Python to run unittest, `discover` asks unittest to find the tests, `-s` names the folder and `-p` the file of tests.
+Run them with the tool that they were written for. `-m unittest` asks Python to run unittest, `discover` asks unittest to find the tests, `-s` names the folder, and `-p` says which file names to take, here one name.
 
 ```run err
 > python -m unittest discover -s shop-python -p "shop_test.py"
@@ -60,7 +60,7 @@ FAILED (errors=1)
 exit: 1
 ```
 
-Four tests ran, and one ended with an error: the largest price of an empty list, the same mistake as in chapters 48 and 50. This is unittest's report, in unittest's words, and the team reads it every day.
+Four tests ran, and one ended with an error: the program's `largest` halts with an error on an empty list, the mistake that the team's oldest tests found in chapter 50. This is unittest's report, in unittest's words, and the team reads it every day. The command gives back 1; the number that a command gives back when it ends is its exit code, 0 when all went well.
 
 ## What Testoor does for each part
 
@@ -68,16 +68,24 @@ Four tests ran, and one ended with an error: the largest price of an empty list,
 
 **The comparisons.** Testoor has no comparison functions for Python. It reads lines: a claim, with its words, was true or was not. The team's tool goes on comparing, and each of its results becomes one such line.
 
-**The measure of the code that ran.** Testoor does not count lines. It counts functions, on the program's graph, and gives each one a grade (chapter 49): no test ran it, a test ran it, or a test that kept its claims ran it. A percentage of lines says how much of the program ran. A grade says, function by function, whether the test that ran it checked anything and found it right.
+**The measure of the code that ran.** Testoor does not count lines. It counts functions, on the program's graph, the record of the program's functions and of the calls between them, and it gives each function a grade (chapter 49). A percentage of lines says how much of the program ran. A grade says, for each function, whether a test ran it, and whether that test went well.
 
-## Twenty-five lines between the two
+## A small file between the two
 
-To make each result of unittest a line of Testoor, the team writes one small file. unittest gives a place for it: a class of the team's, which unittest calls at the start of each test and with each test's result.
+To make each result of unittest a line of Testoor, the team writes one small file. unittest gives a place for it, which it names `TestResult`: a class that unittest calls at the start of each test and with each test's result. The team writes its own.
 
 ```file shop-python/testoor_unittest.py
 ```
 
-The file uses the three functions of chapter 49's `testoor_lines.py`, which print Testoor's lines: `plan` for the number of claims, `stop` for a step, `check` for a claim that is true or not. Each class of tests becomes a step, and each test a claim whose words are the test's name. A test that unittest found right is a claim that is true. A test whose comparison failed, or that stopped with an error, is a claim that is not. Bringing in `testoor_lines.py` also starts its watcher, which prints the name of each function of the program that a test runs.
+You do not need to read every line. The file uses the three functions of `testoor_lines.py`, the file of the team that chapter 49 prints: `plan` prints the number of claims that the test will make, `stop` opens a step, and `check` prints a claim, with its words, as true or not. Loading `testoor_lines.py` also starts its watcher, which prints the name of each function of the program that a test runs.
+
+| What unittest reports | What the file prints for Testoor |
+|---|---|
+| a class of tests begins | a step, with the class's name |
+| a test passed | a claim that is true, with the test's name |
+| a comparison failed, or the test halted with an error | a claim that is false, and under it two lines: what was expected, and what unittest found |
+| a test that its author marked as expected to fail did fail | a claim that is true |
+| a test was skipped | nothing: the plan announced the claim, so Testoor counts a claim that it could not judge |
 
 The manifest lists one test: the team's tool, started through this file.
 
@@ -99,13 +107,17 @@ First the graph of the program, in the two commands of chapter 49: a tool of the
 testoor graph: 4 nodes, 3 edges, complete: the tool that wrote the lines says that it looked for calls by a name built at run time (python)
 ```
 
-Then the run. `--graph` gives it the graph, `--ladder` asks for the grades, and `--prose` asks for the record as text for a person.
+Four functions, which Testoor calls nodes, and three calls, which it calls edges; `complete` means that the graph holds every call of the program, on the statement of the team's tool (chapter 49).
+
+Then the run. `--graph` gives it the graph, `--ladder` asks for the grades, `--values` asks for what was expected and what was found under a false claim, and `--prose` asks for the record as text for a person.
 
 ```run
-> testoor run shop-python/unittest.json --graph shop-python.graph.json --ladder --prose
+> testoor run shop-python/unittest.json --graph shop-python.graph.json --ladder --values --prose
 DIVERGED    shop-python/shop_test.py  2 stops: 3 kept, 1 diverged  seed …  (… s)
     diverged  Largest  (… s)
         diverged  test_largest_of_no_price
+            expected: no error
+            got:      ValueError: max() iterable argument is empty
 owned 1 tours, run 1 (two figures, never summed)
   claims: 3 kept, 1 diverged, 0 unreached, 0 unjudged
   graph: 4 owned, 0 mentioned, 3 reached (three figures, never summed)
@@ -117,19 +129,25 @@ exit 1
 | The line | What it says |
 |---|---|
 | `DIVERGED` | the tour ran to its end, and one of its claims is false |
-| `2 stops: 3 kept, 1 diverged` | two steps, the two classes; three claims true and one false: the four tests of unittest |
+| `2 stops: 3 kept, 1 diverged` | two steps, the two classes; three claims true, `kept`, and one false, `diverged`: the four tests of unittest |
+| `seed …` and `(… s)` | a number that Testoor draws for each run, for tests that make random choices, printed when a tour did not go well; and a time in seconds |
 | `diverged  Largest` and `diverged  test_largest_of_no_price` | the step and the claim that is false, by the names that the team gave them |
-| `graph: … 3 reached` | the tests ran three of the program's four functions |
-| `ladder: 0 exemplified, 3 observed, 1 named` | the grades: three functions were run, by a tour with a false claim, so none is `exemplified`; `receipt` was run by no test |
-| `exit 1` | the number that the command gives back: 1, since a claim is false |
+| `expected:` and `got:` | the two lines that the team's file printed under the claim: the error that unittest reported |
+| `owned 1 tours, run 1` | one test in the manifest, one test started; Testoor prints the two numbers apart |
+| `claims: 3 kept, 1 diverged, 0 unreached, 0 unjudged` | the claims by verdict; `unreached` counts claims that a run ended before, `unjudged` claims that Testoor could not judge |
+| `graph: 4 owned, 0 mentioned, 3 reached` | the graph has four functions, and the tests ran three; `mentioned` counts functions that a test's text names and no test runs |
+| `ladder: 0 exemplified, 3 observed, 1 named` | the grades, which the next paragraphs read |
+| `exit 1` | the exit code, which Testoor prints as the last line of this text: 1, since a claim is false |
 
 In chapter 48, the same mistake ended the test, and Testoor recorded the tour as broken with a claim not reached. Here unittest caught the error and went on to the next test, so the tour ran to its end, and the test with the error is a claim that is false. The verdict follows what happened in the run.
 
-Read the line `ladder` once more. Three functions ran, and a tool that counts lines would mark them as run. Testoor gives them `observed` and not `exemplified`: the tour that ran them holds a false claim, and a function is `exemplified` only by a tour that kept every claim and ran to its end.
+Read the line `ladder`. Testoor gives a function one of three grades here (chapter 49). `named`: no test told Testoor that it ran the function. `observed`: a test ran it. `exemplified`: a test ran it, and that test went well: it kept at least one claim, none of its claims was false or not reached, and it ran to its end.
+
+The four tests of unittest are one tour for Testoor, since one command starts them all. That tour holds a false claim, so it did not go well, and the three functions that it ran are `observed` and not `exemplified`. A tool that counts lines would mark the three as run, and say nothing more. `receipt` was run by no test: it is `named`.
 
 ## One record for two ways of writing a test
 
-The team writes its new tests with Testoor's lines, as chapters 48 and 49 do, and keeps its old ones in unittest. One manifest lists both kinds.
+The team writes its new tests with Testoor's lines, as chapter 49 does, and keeps its old ones in unittest. One manifest lists both kinds: the two tests of chapter 49, `average_test.py` and `largest_test.py`, each with one claim, and the team's tool.
 
 ```file shop-python/both.json
 ```
@@ -149,36 +167,42 @@ owned 3 tours, run 3 (two figures, never summed)
 exit 1
 ```
 
-Three tours, six claims, one record. The grades changed: the two tests written with Testoor's lines kept their claims, and they run `total`, `average` and `largest`, so the three functions are `exemplified`. The false claim is still there, and the command still gives back 1. A team that requires a grade (chapter 50) asks it of this one record, whichever tool each test was written for.
+`KEPT` says that a tour ran to its end with every claim true. Three tours, six claims, one record.
+
+The grades changed. `average_test.py` runs `average` and `total` and went well; `largest_test.py` runs `largest` and went well. So the three functions are `exemplified`.
+
+One of them needs a second look. `largest` is `exemplified`, and the false claim is about `largest`. Both are true. A grade says that a test that went well ran the function. It does not say that the function is right for every input: `largest_test.py` asks for the largest of three prices and is right, and the unittest test asks for the largest of none and finds an error. The record keeps both facts, the grade on one line and the false claim on another, and the command gives back 1.
+
+A team that requires a grade (chapter 50) asks it of this one record, whichever tool each test was written for.
 
 ## What I chose not to do
 
 I refused to ask a team to leave its tool. Its tests stay in the tool that they were written for, with that tool's comparisons and that tool's report.
 
-I refused to write comparison functions for other languages. A language's own tools compare its values best; Testoor reads whether the comparison held.
+I refused to write comparison functions for other languages. A language's own tools compare its values best; Testoor reads whether the comparison was true.
 
-I refused to measure lines. A line that ran is not a line that a test checked, and a percentage hides which function no test ran.
+I refused to measure lines. A line that ran is not a line that a test checked, and a percentage alone does not say which function no test ran.
 
 ## The tests behind this chapter
 
-Among the tests of Testoor's core, the main part of its program, several give it a tour that prints its own lines, as the 25 lines above make unittest do, and check each verdict; the stored cases hold such tours with the verdicts that a person decided for them (chapter 33), and others hold the grades, among them a function run only by a tour whose claim is false. The core's 207 tests passed on 20 December 2026, at commit bfb469ef6 of Softanza's library, the collection of ready-made code that holds Testoor's own code.
+Among the tests of Testoor's core, the main part of its program, several give it a tour that prints its own lines, as the team's file makes unittest do, and check each verdict. Testoor's stored cases, earlier runs kept with the output that a person checked (chapter 33), hold a tour written in Python that prints its own lines, and a function run only by a tour whose claim is false, which gets the grade `observed`. The core's 210 tests passed on 20 December 2026, at commit 9656277c5 of Softanza's library, the collection of ready-made code that holds Testoor's own code.
 
 ## Where the usual way is better
 
-unittest's own report shows what Testoor's record leaves out here: the line of the test that failed, the error's text, and for a comparison that failed, the two values. A person who repairs the mistake opens that report. And a count of lines finds a part of a function that no test runs, a branch of an `if`, where a grade for the whole function says only that the function ran.
+unittest's own report shows what Testoor's record does not: the line of the test that failed, and the path that the program took to the error. A person who repairs the mistake opens that report. A tool that counts lines also lists the lines that no test ran, and so finds a part of a function that no test runs, such as one branch of an `if`, where a grade for the whole function says only that the function ran. And the team's file makes each test of unittest one claim: a test with three comparisons is one claim, not three.
 
 ## What is built, what is designed
 
-Everything that this chapter runs is built, on unittest: the team's tool started from a manifest, each of its tests a claim in Testoor's record, the grades of the functions that its tests run, and one record for tests written two ways.
+Everything that this chapter runs is built, on unittest: the team's tool started from a manifest, each of its tests a claim in Testoor's record, what was expected and what was found under a false claim, the grades of the functions that its tests run, and one record for tests written two ways.
 
-pytest and JUnit each give a place for code of the team that receives each test's result, as unittest does. The same lines printed from there are designed: this book runs them on unittest only.
+One thing is designed, which means that Testoor's documents describe it and that it is not built. pytest and JUnit each give a place for code of the team that receives each test's result, as unittest does: pytest calls a function of the team named `pytest_runtest_logreport`, and JUnit a class of the team that it names a `TestExecutionListener`. The lines of this chapter printed from there are the designed thing: this book runs them on unittest only.
 
-For a test written in Haro, Testoor's record keeps the two values of a claim that was false (chapter 14). What is built next is the same for a test of the team's tool: the two values that its comparison found, printed by the team's file and kept beside the claim.
+What is built next is a line by which a test says that its tool skipped a claim, so that Testoor's record names the test skipped, where it counts today a claim that it could not judge.
 
 ## Try it yourself
 
-Change `shop.py` in your working folder so that the largest price of an empty list is 0, as chapter 48 does: `return max(prices, default=0)`. Before you run `shop-python/both.json` again, write down the first word of each of the three lines of tours, the count of claims, and the grades. Then run it, and read the number that the command gives back.
+Change `shop-python/shop.py` in your working folder so that the largest price of an empty list is 0: in `largest`, write `return max(prices, default=0)`. Before you run `shop-python/both.json` again, with the same options, write down the first word of each of the three lines of tours, the count of claims, the grades, and the exit code. Then run it. The graph does not change, so you do not need to make it again.
 
-Then a question for you: the 25 lines make each test of unittest one claim. A test with three comparisons is then one claim, not three. What does the team lose by that, and what would it have to write to keep the three?
+Then a question for you: the team's file makes each test of unittest one claim, named by the test's name. What would the team have to print so that a test with three comparisons gives three claims, each with its own words?
 
 The next chapter reads the page that Testoor writes for the people who decide.

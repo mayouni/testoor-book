@@ -3,6 +3,8 @@
 # the first time the test runs it.
 import sys
 
+PROGRAM = "shop.py"                       # the file of the program that the tests test
+
 def plan(n):
     print("[testoor plan %d]" % n)
 
@@ -15,7 +17,7 @@ def check(text, cond):
 _seen = set()
 
 def _watch(frame, event, arg):
-    if event == "call" and frame.f_code.co_filename.endswith("shop.py"):
+    if event == "call" and frame.f_code.co_filename.endswith(PROGRAM):
         name = frame.f_code.co_name
         if name != "<module>" and name not in _seen:
             _seen.add(name)

@@ -53,3 +53,13 @@ in that one folder, where Haro keeps its languages, their courts and their cases
   `evidence_court.haro` in chapter 44.
 - `ledger/ceiling_low.rfn`: the refinement that chapter 5 saves, which lowers the ceiling of the account `main` to
   500,000, kept here for chapters 43, 46 and 47.
+- `shop-python/`: Part XI's example, the shop of chapters 18 to 21 written again in Python. `shop.py` holds its four
+  functions. `graph_lines.py` and `testoor_lines.py` are the two files that a team writes: the first prints the
+  program's functions and calls for `testoor graph --lines`, the second holds the three functions that print Testoor's
+  lines and the watcher that names each function a test runs. `average_test.py` and `largest_test.py` are tests
+  written with those lines; `check_total.py`, `check_receipt.py` and `check_empty.py` are a team's older tests, with
+  no line of Testoor (chapter 50); `shop_test.py` holds the same tests written for unittest, and
+  `testoor_unittest.py` makes each of its results one of Testoor's lines (chapter 51). The manifests: `manifest.json`
+  (chapter 49), `day1.json`, `required.json` and `money.json` (chapter 50), `unittest.json` and `both.json`
+  (chapters 51 and 52). `total.diff` is a change to `total`, as `git diff` printed it. Every command is typed from the
+  working folder, which holds `shop-python`. Python 3 is needed, and nothing else.
