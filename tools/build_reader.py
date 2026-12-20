@@ -4,7 +4,8 @@
     python tools/build_reader.py        # after tools/book_run.py
 
 Writes build/en/<chapter>.md (each page as text, every file shown filled from the chapter's working copy, every run with
-its verdict; what a fresh reader is given) and build/en/index.html (the pages as one document, with the contents).
+its verdict; what a fresh reader is given) and build/en/index.html (the pages as one document, with the contents), and
+copies that document to en/index.html, the reader that the AYOUNI house serves at /books/testoor/en/ (tracked).
 A `file` block is read from the copy that the chapter's runs left (.cache/run/<chapter>), so a file written by a run is
 shown as that run wrote it. Nothing is typed: a block that the record does not hold stops the build.
 """
@@ -20,6 +21,11 @@ from book_common import CACHE, FENCE, HARO_PIN, ROOT, blocks, file_lines, load_j
 from book_graph import draw, words
 
 OUT = ROOT / "build" / "en"
+# the reader that the house serves: the same document, kept in the repository (the house reads it at the pinned commit)
+PUBLIC = ROOT / "en" / "index.html"
+# the house's line in every reader (AYOUNI house, HOUSE-25), and its words for a page's stage (HOUSE-18)
+COLOPHON = "Copyright © 2026 Mansour Ayouni. Free to read and share under CC BY-NC-ND 4.0; code under the MIT licence."
+STAGE = {"draft": ("Draft", "Written, its commands run and judged by Testoor, read by fresh readers; awaiting the author's review")}
 
 
 def filled(stem, body, record, as_html=False):
@@ -131,6 +137,15 @@ def conv_inline(text):
     return re.sub(r"\*([^*]+)\*", r"<em>\1</em>", t)
 
 
+def label_of(meta, short=False):
+    """What a page is called: the introduction, the conclusion, or a chapter by its number."""
+    if meta["number"] == 0:
+        return "Introduction"
+    if meta["id"] == "conclusion":
+        return "Conclusion"
+    return str(meta["number"]) if short else f"Chapter {meta['number']}"
+
+
 def main():
     record = load_json("book-run.json", {})
     if not record:
@@ -146,21 +161,25 @@ def main():
     nav = ['<nav><h2>Contents</h2><ul class="toc">']
     for stem, meta, _ in pages:
         n = meta["number"]
-        nav.append(f'<li><a href="#{meta["id"]}">{"Introduction" if n == 0 else n}. {html.escape(meta["title"])}</a></li>')
+        nav.append(f'<li><a href="#{meta["id"]}">{label_of(meta, short=True)}. {html.escape(meta["title"])}</a></li>')
     nav.append("</ul></nav>")
     conv = markdown.Markdown(extensions=["tables", "fenced_code"])
     parts = []
     for stem, meta, md in pages:
         conv.reset()
-        label = "Introduction" if meta["number"] == 0 else f"Chapter {meta['number']}"
+        label = label_of(meta)
         says = ""
-        parts.append(f'<article id="{meta["id"]}"><p class="kicker">{label}</p><h1>{html.escape(meta["title"])}</h1>{says}'
+        word, why = STAGE[meta["status"]]
+        banner = f'<div class="status-banner st-{meta["status"]}" title="{html.escape(why, quote=True)}">{word}</div>'
+        parts.append(f'<article id="{meta["id"]}">{banner}<p class="kicker">{label}</p><h1>{html.escape(meta["title"])}</h1>{says}'
                      + conv.convert(md) + "</article>")
-    page = PAGE.format(title=html.escape(st["title"]), subtitle=html.escape(st["subtitle"]), nav="".join(nav),
+    page = PAGE.format(colophon=html.escape(COLOPHON), title=html.escape(st["title"]), subtitle=html.escape(st["subtitle"]), nav="".join(nav),
                        body="".join(parts), when=html.escape(record["run"]["date"]),
                        runs=sum(c["runs"] for c in record["chapters"].values()),
                        kept=sum(c["kept"] for c in record["chapters"].values()), pin=record["run"]["pin"][:7])
     (OUT / "index.html").write_text(page, encoding="utf-8", newline="\n")
+    PUBLIC.parent.mkdir(exist_ok=True)
+    PUBLIC.write_text(page, encoding="utf-8", newline="\n")
     print(f"built {len(pages)} pages into {OUT.relative_to(ROOT)}")
 
 
@@ -181,10 +200,12 @@ code{{font-family:Consolas,monospace;font-size:.88em}}
 table{{border-collapse:collapse;width:100%;font-size:16px;margin:12px 0}}td,th{{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}}
 figure.graph{{margin:18px 0;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:6px;text-align:center}}
 figure.graph figcaption{{font:15px/1.5 system-ui,sans-serif;color:var(--soft);text-align:left;margin-top:8px}}
+.status-banner{{display:inline-block;font:600 12px system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);border:1px solid var(--line);border-radius:4px;padding:2px 8px;margin-top:56px}}
+.status-banner+.kicker{{margin-top:10px}}.colophon{{font:14px system-ui,sans-serif;color:var(--soft);border-top:1px solid var(--line);margin-top:56px;padding-top:12px}}
 .toc{{list-style:none;padding-left:0}}.toc li{{margin:4px 0}}.toc a{{color:var(--accent);text-decoration:none}}p,li{{text-wrap:pretty}}
 </style></head><body><main>
 <p class="banner">Draft · {title}: {subtitle}<br>Every command on these pages was run on {when}, in Haro's spike folder at commit {pin}: {kept} of {runs} answered as printed.</p>
-{nav}{body}</main></body></html>
+{nav}{body}<p class="colophon">{colophon}</p></main></body></html>
 """
 
 if __name__ == "__main__":

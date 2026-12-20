@@ -44,6 +44,7 @@ back_url: "https://mayouni.github.io/ayouni/books/testoor/en/"
 # is the one sentence that says what the part says; a chapter's sentence is its principle, read from its page. A chapter
 # with a source file in src/en/ is drafted; the others are listed as in writing.
 introduction: [0, Testing in the agentic era]
+conclusion: [53, Seven principles for the agentic era]
 
 parts:
   - number: 1

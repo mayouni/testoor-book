@@ -1,15 +1,48 @@
-# The Testoor book
+# Testoor: the book
 
-The book on Testoor, of the AYOUNI books. This folder is on its author's machine only: it has no remote, and nothing in
-it is published.
+*Testoor: Testing for Refinement-Oriented Programming, Softanza's paradigm for the agentic era: every program a graph, every
+test a tour.* By Mansour Ayouni. The fifth of the AYOUNI books.
 
-What it holds on 2026-12-01:
+Testoor is the testing framework of Softanza. This book teaches testing at a time when AI agents write much of the code, from
+seven principles: read the tests, do not rewrite them; say exactly what happened; see the program as a graph; write down what
+changes between two runs; grade the evidence; test the tests; keep a person's verdict. It shows each principle on programs
+written in Haro, Softanza's programming language, then at the gate of Refinement-Oriented Programming, where a change is kept
+or refused on the evidence of its tests, and then on a program written in Python, with the Testoor program alone.
 
-- `assets/cover/source/testour.webp`: the illustration of Testour that the author supplied for the cover.
-- `assets/cover/cover-white.png`, `cover-noir.png`, `cover-colour.png`: three variations of the front cover, for the
-  author to choose from, and `three-fronts.png`, the three side by side.
-- `tools/make_cover.py`: the tool that composes them, on the press's setting (the Aicha book's and the Zayn book's).
-- `assets/fonts/`: the book's faces, each with its licence.
+The book runs. Every command a chapter prints is given to the program when the book is built, and a page whose output differs
+stops the build. Testoor itself runs the book, one tour for each chapter, and chapter 34 prints that record. Every count is read
+from a run, with its day.
 
-The title block on the covers is a proposal until the author rules it. The book's plan is in the Softanza library's
-repository, `libraries/stzlib/base/testoor/TESTOOR_BOOK_AND_SITE.md`.
+Every page is a **draft** until its author has read it; the reader says so on each page.
+
+## Layout
+
+| path | what it is |
+|---|---|
+| `src/structure.yaml` | the title block, the introduction, the eleven parts with the sentence each one says, the chapters, the conclusion |
+| `src/en/` | the introduction, the 52 chapters and the conclusion, in Markdown, in the fixed shape `CLAUDE.md` describes |
+| `en/index.html` | the reader, built and committed: one self-contained page |
+| `examples/` | the programs and the tests that the chapters run; chapter 9 says how to copy them into the working folder |
+| `assets/cover/` | the front and the back cover, and the illustration of Testour that they are drawn from |
+| `data/` | what the last build ran: each command's verdict, and Testoor's record of its run of the book |
+| `tools/` | the build: the runs, the book run by Testoor, the reader, the covers |
+| `research/` | what the readers of each part found, and what each finding became |
+| `DECISIONS.md` | the decisions on the book, each with the choices it was made between |
+| `RULINGS.md` | the author's rulings, each with his words |
+
+## Building it
+
+The build needs Python 3 with `markdown` and `PyYAML`, Haro, and Testoor, named by three variables: `HARO_REPO`, the folder of
+Haro's repository; `HARO`, the Haro program; `TESTOOR`, the Testoor program. Chapter 9 shows how to get each.
+
+```text
+python tools/book_run.py --all     # every command of every chapter, in a fresh copy of the working folder
+python tools/book_testoor.py       # the book run by Testoor, one tour for each chapter
+python tools/build_reader.py       # the reader, en/index.html
+```
+
+## Licence
+
+The text is under CC BY-NC-ND 4.0, and the code and the examples under the MIT licence: see `LICENSE.md`.
+
+Copyright © 2026 Mansour Ayouni. Free to read and share under CC BY-NC-ND 4.0; code under the MIT licence.

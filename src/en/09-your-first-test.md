@@ -37,14 +37,22 @@ Each step gives the command to type in a command window: the window in which a p
 > sha256sum <the archive>             (Linux)
 ```
 
-**2. Get Haro's folder of examples.** The commands of this book are run in the folder `spike` of Haro's repository, the place where Haro's files are kept with their history. Copy the repository with the program Git, or download it as one file from its page and unpack it:
+**2. Get the working folder.** The commands of this book are run in the folder `spike` of Haro's repository, the place where Haro's files are kept with their history, with this book's examples copied into it. Copy the two repositories, Haro's and this book's, with the program Git, or download each as one file from its page and unpack it:
 
 ```text
 > git clone https://github.com/mayouni/haro
 > git -C haro checkout 854f02b
+> git clone https://github.com/mayouni/testoor-book
 ```
 
-The second command takes the version of Haro's files that this book was run with, the commit 854f02b, a commit being one saved state of a repository, named by a code of letters and digits. Git is one download, from `https://git-scm.com`.
+The second command takes the version of Haro's files that this book was run with, the commit 854f02b, a commit being one saved state of a repository, named by a code of letters and digits. The third copies this book's repository, whose folder `examples` holds one folder for each example. Copy what that folder holds into `spike`:
+
+```text
+> Copy-Item -Recurse -Force testoor-book/examples/* haro/spike/        (Windows)
+> cp -r testoor-book/examples/. haro/spike/                            (Linux)
+```
+
+The folder `spike` is then the working folder of every chapter. Git is one download, from `https://git-scm.com`.
 
 **3. Get Zig.** Testoor is built with Zig, the programming language in which Softanza's engine, the fast part of its programs, is written. From `https://ziglang.org/download/`, download Zig in its version 0.15.2, unpack it, and add its folder to your path, as step 5 explains, so that typing `zig` starts it.
 
@@ -66,7 +74,7 @@ The last command makes the program `testoor` in the folder `zig-out/bin`.
 testoor 3.5 (protocol 2; the Zig core)
 ```
 
-**6. Make the folder of the first example.** In the folder `spike`, make a folder `first-test`, and save in it three files that this book prints whole: the program, `prices.haro`, and its test, `prices_narrated.haro`, here; and `narrated.haro`, in the next section. The program holds two functions: `Total()` adds a list of prices, and `Largest()` finds the largest of them.
+**6. Open the folder of the first example.** In the folder `spike`, the folder `first-test`, copied in step 2, holds three files that this book prints whole: the program, `prices.haro`, and its test, `prices_narrated.haro`, here; and `narrated.haro`, in the next section. The program holds two functions: `Total()` adds a list of prices, and `Largest()` finds the largest of them.
 
 ```file first-test/prices.haro
 ```
