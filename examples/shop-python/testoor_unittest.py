@@ -14,14 +14,21 @@ class Lines(unittest.TestResult):
             testoor_lines.stop(group)
 
     def claim(self, test, true, expected="", err=None):
-        name = getattr(test, "_testMethodName", str(test))
-        if name in self.said:
+        if str(test) in self.said:        # str(test) names the test and its class
             return
-        self.said.add(name)
+        self.said.add(str(test))
+        name = getattr(test, "_testMethodName", None)
+        if name is None:                  # an error before the tests of a class begin
+            self.group = None
+            testoor_lines.stop(str(test))
+            name = "the tests of the class can begin"
         testoor_lines.check(name, true)
         if not true:                      # under a false claim: what was expected, and what unittest found
+            found = "the test passed"
+            if err:
+                found = (err[0].__name__ + ": " + (str(err[1]).splitlines() or [""])[0]).rstrip(": ")
             print("    expected: %s" % expected)
-            print("    got: %s" % ("%s: %s" % (err[0].__name__, str(err[1]).splitlines()[0]) if err else "the test passed"))
+            print("    got: %s" % found)
 
     def addSuccess(self, test):           # unittest found the test right: a claim that is true
         self.claim(test, True)
@@ -29,7 +36,7 @@ class Lines(unittest.TestResult):
     def addFailure(self, test, err):      # a comparison failed: a claim that is false
         self.claim(test, False, "the comparison to be true", err)
 
-    def addError(self, test, err):        # the test stopped with an error: a claim that is false
+    def addError(self, test, err):        # the test halted with an error: a claim that is false
         self.claim(test, False, "no error", err)
 
     def addSubTest(self, test, subtest, err):   # a part of a test failed: the test's claim is false

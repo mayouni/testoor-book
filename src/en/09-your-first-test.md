@@ -48,11 +48,11 @@ The second command takes the version of Haro's files that this book was run with
 
 **3. Get Zig.** Testoor is built with Zig, the programming language in which Softanza's engine, the fast part of its programs, is written. From `https://ziglang.org/download/`, download Zig in its version 0.15.2, unpack it, and add its folder to your path, as step 5 explains, so that typing `zig` starts it.
 
-**4. Get Softanza's library, and build Testoor.** In the folder where you keep your work, copy the library's repository and take the version of it that this book was run with, the commit 9656277c5. Then move into its folder `libraries/stzlib/engine` with `cd`, the command that changes the folder a command window is in, and build Testoor:
+**4. Get Softanza's library, and build Testoor.** In the folder where you keep your work, copy the library's repository and take the version of it that this book was run with, the commit cf63db163. Then move into its folder `libraries/stzlib/engine` with `cd`, the command that changes the folder a command window is in, and build Testoor:
 
 ```text
 > git clone https://github.com/mayouni/stzlib
-> git -C stzlib checkout 9656277c5
+> git -C stzlib checkout cf63db163
 > cd stzlib/libraries/stzlib/engine
 > zig build testoor-exe
 ```

@@ -1,15 +1,15 @@
 {
   "run": {
     "date": "20 December 2026",
-    "stamp": "2026-12-20 14:48 UTC+01:00",
+    "stamp": "2026-12-20 15:22 UTC+01:00",
     "pin": "854f02b25790fce771cbc65bf1da2a80b91c16c3",
     "programs": {
       "haro": "216bad3faac253b1",
-      "testoor": "d7b5c6a693502944",
+      "testoor": "e28664cc6b75aa29",
       "python": "85b71d8c6ec19059",
       "haro_checked": "141260cff2287587"
     },
-    "examples": "8ca11c1d3b1f"
+    "examples": "e4318dd1bcb0"
   },
   "chapters": {
     "en/00-introduction": {
@@ -44,7 +44,7 @@
       "runs": 2,
       "kept": 2,
       "ran": "20 December 2026",
-      "stamp": "2026-12-20 14:37 UTC+01:00"
+      "stamp": "2026-12-20 15:16 UTC+01:00"
     },
     "en/01-why-the-agentic-era-needs-another-way": {
       "blocks": [
@@ -65,7 +65,7 @@
       "runs": 1,
       "kept": 1,
       "ran": "20 December 2026",
-      "stamp": "2026-12-20 14:37 UTC+01:00"
+      "stamp": "2026-12-20 15:16 UTC+01:00"
     },
     "en/02-a-refinement-and-its-gate": {
       "blocks": [
@@ -118,7 +118,7 @@
       "runs": 3,
       "kept": 3,
       "ran": "20 December 2026",
-      "stamp": "2026-12-20 14:37 UTC+01:00"
+      "stamp": "2026-12-20 15:16 UTC+01:00"
     },
     "en/03-haro-every-change-a-refinement": {
       "blocks": [
@@ -165,7 +165,7 @@
       "runs": 3,
       "kept": 3,
       "ran": "20 December 2026",
-      "stamp": "2026-12-20 14:37 UTC+01:00"
+      "stamp": "2026-12-20 15:16 UTC+01:00"
     },
     "en/04-haro-a-language-of-languages": {
       "blocks": [
@@ -233,7 +233,7 @@
       "runs": 6,
       "kept": 6,
       "ran": "20 December 2026",
-      "stamp": "2026-12-20 14:37 UTC+01:00"
+      "stamp": "2026-12-20 15:16 UTC+01:00"
     },
     "en/05-why-a-gate-needs-tests": {
       "blocks": [
@@ -287,7 +287,7 @@
       "runs": 4,
       "kept": 4,
       "ran": "20 December 2026",
-      "stamp": "2026-12-20 14:37 UTC+01:00"
+      "stamp": "2026-12-20 15:16 UTC+01:00"
     },
     "en/06-softanza-needed-it-first": {
       "blocks": [
@@ -302,7 +302,7 @@
       "runs": 1,
       "kept": 1,
       "ran": "20 December 2026",
-      "stamp": "2026-12-20 14:37 UTC+01:00"
+      "stamp": "2026-12-20 15:16 UTC+01:00"
     },
     "en/07-six-habits-testoor-does-not-follow": {
       "blocks": [
@@ -317,7 +317,7 @@
       "runs": 1,
       "kept": 1,
       "ran": "20 December 2026",
-      "stamp": "2026-12-20 14:37 UTC+01:00"
+      "stamp": "2026-12-20 15:16 UTC+01:00"
     },
     "en/08-a-test-read-as-a-tour": {
       "blocks": [
@@ -351,7 +351,7 @@
       "runs": 2,
       "kept": 2,
       "ran": "20 December 2026",
-      "stamp": "2026-12-20 14:37 UTC+01:00"
+      "stamp": "2026-12-20 15:16 UTC+01:00"
     },
     "en/09-your-first-test": {
       "blocks": [
@@ -410,7 +410,7 @@
       "runs": 3,
       "kept": 3,
       "ran": "20 December 2026",
-      "stamp": "2026-12-20 14:37 UTC+01:00"
+      "stamp": "2026-12-20 15:16 UTC+01:00"
     },
     "en/10-three-ways-of-writing-a-test": {
       "blocks": [
@@ -443,7 +443,7 @@
       "runs": 1,
       "kept": 1,
       "ran": "20 December 2026",
-      "stamp": "2026-12-20 14:37 UTC+01:00"
+      "stamp": "2026-12-20 15:16 UTC+01:00"
     },
     "en/11-expected-results-in-the-code": {
       "blocks": [
@@ -477,7 +477,7 @@
       "runs": 2,
       "kept": 2,
       "ran": "20 December 2026",
-      "stamp": "2026-12-20 14:37 UTC+01:00"
+      "stamp": "2026-12-20 15:16 UTC+01:00"
     },
     "en/12-the-librarys-tests-on-a-version": {
       "blocks": [
@@ -537,7 +537,7 @@
       "runs": 4,
       "kept": 4,
       "ran": "20 December 2026",
-      "stamp": "2026-12-20 14:37 UTC+01:00"
+      "stamp": "2026-12-20 15:16 UTC+01:00"
     },
     "en/13-five-verdicts-on-one-claim": {
       "blocks": [
@@ -577,7 +577,7 @@
       "runs": 2,
       "kept": 2,
       "ran": "20 December 2026",
-      "stamp": "2026-12-20 14:37 UTC+01:00"
+      "stamp": "2026-12-20 15:16 UTC+01:00"
     },
     "en/14-when-a-claim-is-false": {
       "blocks": [
@@ -630,7 +630,7 @@
       "runs": 3,
       "kept": 3,
       "ran": "20 December 2026",
-      "stamp": "2026-12-20 14:37 UTC+01:00"
+      "stamp": "2026-12-20 15:16 UTC+01:00"
     },
     "en/15-what-a-passing-tour-tells-you": {
       "blocks": [
@@ -688,7 +688,7 @@
       "runs": 2,
       "kept": 2,
       "ran": "20 December 2026",
-      "stamp": "2026-12-20 14:37 UTC+01:00"
+      "stamp": "2026-12-20 15:16 UTC+01:00"
     },
     "en/16-a-record-of-every-run": {
       "blocks": [
@@ -749,7 +749,7 @@
       "runs": 5,
       "kept": 5,
       "ran": "20 December 2026",
-      "stamp": "2026-12-20 14:37 UTC+01:00"
+      "stamp": "2026-12-20 15:16 UTC+01:00"
     },
     "en/17-the-same-verdicts-for-everyone": {
       "blocks": [
@@ -821,7 +821,7 @@
       "runs": 4,
       "kept": 4,
       "ran": "20 December 2026",
-      "stamp": "2026-12-20 14:37 UTC+01:00"
+      "stamp": "2026-12-20 15:16 UTC+01:00"
     },
     "en/18-functions-as-dots-calls-as-lines": {
       "blocks": [
@@ -855,7 +855,7 @@
       "runs": 2,
       "kept": 2,
       "ran": "20 December 2026",
-      "stamp": "2026-12-20 14:37 UTC+01:00"
+      "stamp": "2026-12-20 15:16 UTC+01:00"
     },
     "en/19-the-paths-that-a-tour-takes": {
       "blocks": [
@@ -922,7 +922,7 @@
       "runs": 5,
       "kept": 5,
       "ran": "20 December 2026",
-      "stamp": "2026-12-20 14:37 UTC+01:00"
+      "stamp": "2026-12-20 15:16 UTC+01:00"
     },
     "en/20-checking-the-graph-against-a-run": {
       "blocks": [
@@ -990,7 +990,7 @@
       "runs": 6,
       "kept": 6,
       "ran": "20 December 2026",
-      "stamp": "2026-12-20 14:37 UTC+01:00"
+      "stamp": "2026-12-20 15:16 UTC+01:00"
     },
     "en/21-which-tours-to-run-after-a-change": {
       "blocks": [
@@ -1045,7 +1045,7 @@
       "runs": 5,
       "kept": 5,
       "ran": "20 December 2026",
-      "stamp": "2026-12-20 14:37 UTC+01:00"
+      "stamp": "2026-12-20 15:16 UTC+01:00"
     },
     "en/22-what-can-make-two-runs-differ": {
       "blocks": [
@@ -1073,7 +1073,7 @@
       "runs": 2,
       "kept": 2,
       "ran": "20 December 2026",
-      "stamp": "2026-12-20 14:37 UTC+01:00"
+      "stamp": "2026-12-20 15:16 UTC+01:00"
     },
     "en/23-a-clock-that-the-test-sets": {
       "blocks": [
@@ -1133,7 +1133,7 @@
       "runs": 4,
       "kept": 4,
       "ran": "20 December 2026",
-      "stamp": "2026-12-20 14:37 UTC+01:00"
+      "stamp": "2026-12-20 15:16 UTC+01:00"
     },
     "en/24-a-seed-for-every-random-choice": {
       "blocks": [
@@ -1187,7 +1187,7 @@
       "runs": 4,
       "kept": 4,
       "ran": "20 December 2026",
-      "stamp": "2026-12-20 14:37 UTC+01:00"
+      "stamp": "2026-12-20 15:16 UTC+01:00"
     },
     "en/25-interruptions-of-a-run": {
       "blocks": [
@@ -1234,7 +1234,7 @@
       "runs": 3,
       "kept": 3,
       "ran": "20 December 2026",
-      "stamp": "2026-12-20 14:37 UTC+01:00"
+      "stamp": "2026-12-20 15:16 UTC+01:00"
     },
     "en/26-a-tour-that-does-not-set-what-it-depends-on": {
       "blocks": [
@@ -1288,7 +1288,7 @@
       "runs": 4,
       "kept": 4,
       "ran": "20 December 2026",
-      "stamp": "2026-12-20 14:37 UTC+01:00"
+      "stamp": "2026-12-20 15:16 UTC+01:00"
     },
     "en/27-six-grades-of-evidence": {
       "blocks": [
@@ -1350,7 +1350,7 @@
       "runs": 6,
       "kept": 6,
       "ran": "20 December 2026",
-      "stamp": "2026-12-20 14:37 UTC+01:00"
+      "stamp": "2026-12-20 15:16 UTC+01:00"
     },
     "en/28-true-for-many-inputs": {
       "blocks": [
@@ -1409,7 +1409,7 @@
       "runs": 3,
       "kept": 3,
       "ran": "20 December 2026",
-      "stamp": "2026-12-20 14:37 UTC+01:00"
+      "stamp": "2026-12-20 15:16 UTC+01:00"
     },
     "en/29-true-for-every-input-inside-a-limit": {
       "blocks": [
@@ -1481,7 +1481,7 @@
       "runs": 4,
       "kept": 4,
       "ran": "20 December 2026",
-      "stamp": "2026-12-20 14:37 UTC+01:00"
+      "stamp": "2026-12-20 15:16 UTC+01:00"
     },
     "en/30-proved-by-a-checker": {
       "blocks": [
@@ -1529,7 +1529,7 @@
       "runs": 4,
       "kept": 4,
       "ran": "20 December 2026",
-      "stamp": "2026-12-20 14:37 UTC+01:00"
+      "stamp": "2026-12-20 15:16 UTC+01:00"
     },
     "en/31-would-the-tours-find-a-mistake": {
       "blocks": [
@@ -1611,7 +1611,7 @@
       "runs": 8,
       "kept": 8,
       "ran": "20 December 2026",
-      "stamp": "2026-12-20 14:37 UTC+01:00"
+      "stamp": "2026-12-20 15:16 UTC+01:00"
     },
     "en/32-a-check-that-needs-no-expected-result": {
       "blocks": [
@@ -1704,7 +1704,7 @@
       "runs": 7,
       "kept": 7,
       "ran": "20 December 2026",
-      "stamp": "2026-12-20 14:37 UTC+01:00"
+      "stamp": "2026-12-20 15:16 UTC+01:00"
     },
     "en/33-how-testoors-verdicts-are-checked": {
       "blocks": [
@@ -1750,7 +1750,7 @@
       "runs": 2,
       "kept": 2,
       "ran": "20 December 2026",
-      "stamp": "2026-12-20 14:37 UTC+01:00"
+      "stamp": "2026-12-20 15:16 UTC+01:00"
     },
     "en/34-this-book-run-by-testoor": {
       "blocks": [
@@ -1764,7 +1764,7 @@
       "runs": 0,
       "kept": 0,
       "ran": "20 December 2026",
-      "stamp": "2026-12-20 14:37 UTC+01:00"
+      "stamp": "2026-12-20 15:16 UTC+01:00"
     },
     "en/35-a-persons-verdict-recorded": {
       "blocks": [
@@ -1845,7 +1845,7 @@
       "runs": 7,
       "kept": 7,
       "ran": "20 December 2026",
-      "stamp": "2026-12-20 14:37 UTC+01:00"
+      "stamp": "2026-12-20 15:16 UTC+01:00"
     },
     "en/36-four-mistakes-found-by-listening": {
       "blocks": [
@@ -1879,7 +1879,7 @@
       "runs": 2,
       "kept": 2,
       "ran": "20 December 2026",
-      "stamp": "2026-12-20 14:37 UTC+01:00"
+      "stamp": "2026-12-20 15:16 UTC+01:00"
     },
     "en/37-a-language-declared-in-haro-and-its-court": {
       "blocks": [
@@ -1932,7 +1932,7 @@
       "runs": 3,
       "kept": 3,
       "ran": "20 December 2026",
-      "stamp": "2026-12-20 14:37 UTC+01:00"
+      "stamp": "2026-12-20 15:16 UTC+01:00"
     },
     "en/38-a-languages-cases-read-as-tours": {
       "blocks": [
@@ -1973,7 +1973,7 @@
       "runs": 3,
       "kept": 3,
       "ran": "20 December 2026",
-      "stamp": "2026-12-20 14:37 UTC+01:00"
+      "stamp": "2026-12-20 15:16 UTC+01:00"
     },
     "en/39-a-refusal-expected-by-its-name": {
       "blocks": [
@@ -2000,7 +2000,7 @@
       "runs": 1,
       "kept": 1,
       "ran": "20 December 2026",
-      "stamp": "2026-12-20 14:37 UTC+01:00"
+      "stamp": "2026-12-20 15:16 UTC+01:00"
     },
     "en/40-two-versions-of-haro-one-verdict": {
       "blocks": [
@@ -2022,7 +2022,7 @@
       "runs": 2,
       "kept": 2,
       "ran": "20 December 2026",
-      "stamp": "2026-12-20 14:37 UTC+01:00"
+      "stamp": "2026-12-20 15:16 UTC+01:00"
     },
     "en/41-a-refinement-checked-by-haro-run-as-a-tour": {
       "blocks": [
@@ -2075,7 +2075,7 @@
       "runs": 3,
       "kept": 3,
       "ran": "20 December 2026",
-      "stamp": "2026-12-20 14:37 UTC+01:00"
+      "stamp": "2026-12-20 15:16 UTC+01:00"
     },
     "en/42-the-tours-that-a-refinement-concerns": {
       "blocks": [
@@ -2146,7 +2146,7 @@
       "runs": 3,
       "kept": 3,
       "ran": "20 December 2026",
-      "stamp": "2026-12-20 14:37 UTC+01:00"
+      "stamp": "2026-12-20 15:16 UTC+01:00"
     },
     "en/43-a-refinement-kept-on-its-evidence": {
       "blocks": [
@@ -2221,7 +2221,7 @@
       "runs": 7,
       "kept": 7,
       "ran": "20 December 2026",
-      "stamp": "2026-12-20 14:37 UTC+01:00"
+      "stamp": "2026-12-20 15:16 UTC+01:00"
     },
     "en/44-stronger-evidence-for-an-agents-refinement": {
       "blocks": [
@@ -2338,7 +2338,7 @@
       "runs": 7,
       "kept": 7,
       "ran": "20 December 2026",
-      "stamp": "2026-12-20 14:37 UTC+01:00"
+      "stamp": "2026-12-20 15:16 UTC+01:00"
     },
     "en/45-several-options-for-one-task-checked-to-agree": {
       "blocks": [
@@ -2398,7 +2398,7 @@
       "runs": 4,
       "kept": 4,
       "ran": "20 December 2026",
-      "stamp": "2026-12-20 14:37 UTC+01:00"
+      "stamp": "2026-12-20 15:16 UTC+01:00"
     },
     "en/46-a-claim-that-an-agent-removed-or-rewrote": {
       "blocks": [
@@ -2460,7 +2460,7 @@
       "runs": 6,
       "kept": 6,
       "ran": "20 December 2026",
-      "stamp": "2026-12-20 14:37 UTC+01:00"
+      "stamp": "2026-12-20 15:16 UTC+01:00"
     },
     "en/47-what-testoor-proposes-and-a-person-decides": {
       "blocks": [
@@ -2535,7 +2535,7 @@
       "runs": 7,
       "kept": 7,
       "ran": "20 December 2026",
-      "stamp": "2026-12-20 14:37 UTC+01:00"
+      "stamp": "2026-12-20 15:16 UTC+01:00"
     },
     "en/48-a-program-in-python-tested-by-testoor": {
       "blocks": [
@@ -2612,7 +2612,7 @@
       "runs": 3,
       "kept": 3,
       "ran": "20 December 2026",
-      "stamp": "2026-12-20 14:37 UTC+01:00"
+      "stamp": "2026-12-20 15:16 UTC+01:00"
     },
     "en/49-what-testoor-does-for-any-program": {
       "blocks": [
@@ -2744,7 +2744,7 @@
       "runs": 10,
       "kept": 10,
       "ran": "20 December 2026",
-      "stamp": "2026-12-20 14:37 UTC+01:00"
+      "stamp": "2026-12-20 15:16 UTC+01:00"
     },
     "en/50-testoor-in-your-team": {
       "blocks": [
@@ -2843,7 +2843,7 @@
       "runs": 7,
       "kept": 7,
       "ran": "20 December 2026",
-      "stamp": "2026-12-20 14:37 UTC+01:00"
+      "stamp": "2026-12-20 15:16 UTC+01:00"
     },
     "en/51-testoor-beside-other-testing-tools": {
       "blocks": [
@@ -2910,7 +2910,7 @@
       "runs": 5,
       "kept": 5,
       "ran": "20 December 2026",
-      "stamp": "2026-12-20 14:37 UTC+01:00"
+      "stamp": "2026-12-20 15:16 UTC+01:00"
     },
     "en/52-a-report-for-those-who-decide": {
       "blocks": [
@@ -2943,9 +2943,9 @@
           "exit": 0
         },
         {
-          "hash": "e54ae0f9374b",
+          "hash": "c522da47b3b3",
           "kind": "run",
-          "what": "testoor report shop-python.run.json --graph shop-python.graph.json --impact shop-python.impact.json --title \"The shop\" --stamp \"program: shop-python/shop.py, as this book's examples hold it\" --stamp \"tests: shop-python/both.json, run on 20 December 2026\" --stamp \"runtime: Python 3.13\" --stamp \"judge: Testoor 3.5, commit 9656277c5 of Softanza's library\" --out shop-python.report.md",
+          "what": "testoor report shop-python.run.json --graph shop-python.graph.json --impact shop-python.impact.json --title \"The shop\" --stamp \"program: shop-python/shop.py, as this book's examples hold it\" --stamp \"tests: shop-python/both.json, run on 20 December 2026\" --stamp \"runtime: Python 3.13\" --stamp \"judge: Testoor 3.5, commit cf63db163 of Softanza's library\" --out shop-python.report.md",
           "verdict": "kept",
           "exit": 0
         },
@@ -3001,7 +3001,7 @@
       "runs": 5,
       "kept": 5,
       "ran": "20 December 2026",
-      "stamp": "2026-12-20 14:37 UTC+01:00"
+      "stamp": "2026-12-20 15:16 UTC+01:00"
     }
   }
 }
