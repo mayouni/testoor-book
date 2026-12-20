@@ -22,6 +22,10 @@ The check is called mutation testing. A tool changes the program in a small way,
 
 **Testoor puts a mistake into a copy of the program on purpose, by changing one result at a time, and runs the tours again; a tour that still passes would not have found that mistake.**
 
+::: figure ch31-mutant
+Testoor puts a mistake into a copy of the program and runs the tours; a tour that still passes would not have found that mistake.
+:::
+
 ## Before the first command
 
 You work in the folder that chapter 9 prepares, Haro's folder `spike` with this book's examples; Haro is Softanza's programming language, and Softanza the platform of this book's programs. Testoor is the program that chapter 9 builds from Softanza's library, the collection of ready-made code that holds Testoor's own code. This chapter uses the folder `shop`: four functions on a list of prices, `Total()`, `Largest()`, `Average()` and `Receipt()`, with a test of `Average()` and a test of `Largest()` (chapters 18 and 19). Open a command window in the working folder and type each command after the sign `>`, without the sign. Under each run, the page gives its day and the commit it used, a commit being one saved state of Haro's files.

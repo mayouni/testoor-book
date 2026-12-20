@@ -28,6 +28,10 @@ Or they describe the shape in a schema: a description of the parts that the text
 
 The ledger of chapter 2 was a sentence of such a language. Here is the language.
 
+::: figure ch04-court
+Haro makes a court from a declaration; the court checks a sentence and accepts it, or refuses it with the name of the rule that it breaks.
+:::
+
 ## The declaration of a language
 
 The language of ledgers is declared in one file, `ledger_v23.haro`. Here is its main part: the two kinds of things that a ledger holds, and one rule between them.

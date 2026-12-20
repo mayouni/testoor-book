@@ -33,6 +33,7 @@ from pypdf import PdfReader, PdfWriter
 
 from book_common import ROOT, load_json, sources, structure
 from build_reader import COLOPHON, filled, label_of
+from figures import CSS as FIG_CSS, VARS_LIGHT
 
 CHROME = Path(os.environ.get("CHROME", r"C:\Program Files\Google\Chrome\Application\chrome.exe"))
 OUT = ROOT / "print"
@@ -151,6 +152,11 @@ def pages_of(st, record):
 
 def compose(st, pages, record, info, pgmap, pad_end=False):
     css = CSS % {"w": PAGE_W, "h": PAGE_H}
+    # the diagrams (tools/figures.py), in the light colours, each kept whole on its page
+    css += (":root{" + "".join(f"{k}:{v};" for k, v in VARS_LIGHT.items()) + "}" + FIG_CSS
+            + ".pch figure.fig-svg{margin:0.12in 0 0.14in;break-inside:avoid;}"
+              ".pch figure.fig-svg figcaption{font:7.6pt/1.45 Arial,sans-serif;color:#3a3326;margin-top:5pt;}"
+              ".pch figure.fig-svg .plate-n{font-weight:700;letter-spacing:0.8pt;text-transform:uppercase;color:#b3480a;margin-right:5pt;}")
     cover = (ROOT / "assets" / "cover" / "cover.png").as_uri()
     back = (ROOT / "assets" / "cover" / "back.png").as_uri()
     logo = (ROOT / "assets" / "cover" / "source" / "ayouni-logo.png").as_uri()

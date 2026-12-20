@@ -24,6 +24,10 @@ So one word covers several events. In most tools, a test fails when a result was
 
 **Testoor gives each claim one of five verdicts: the claim was true, the result was different, the run did not reach the claim, the claim could not be judged, or a person has not yet judged it; each verdict is counted separately, and this chapter says what to do for each.**
 
+::: figure ch13-verdicts
+Five verdicts on a claim: not reached, could not be judged, waiting for a person, kept, or diverged.
+:::
+
 ## Before the first command
 
 The commands of this chapter run in the working folder that chapter 9 prepares: the folder `spike` of Haro's repository, where Haro keeps its examples, with this book's examples copied into it. One of them is the folder `first-test`, which holds the introduction's program and its test. Haro and Testoor must be on your computer (chapter 9). Open a command window in the working folder, and type each command that follows the sign `>`, without the sign. Under each run, the page gives the day of the run and the commit of Haro's files that it used: a commit is one saved state of a collection of files.

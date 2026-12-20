@@ -24,6 +24,10 @@ The percentage is the number that such a rule names. It counts lines, and a func
 
 **Each step of a tour calls functions, which call others: these calls make a path on the graph; Testoor lists the functions on the paths that the tours took and names each function that no tour ran, where a measure of coverage usually gives a percentage, the share of the lines of code that ran.**
 
+::: figure ch19-paths
+A tour's calls make a path on the graph; Testoor lists the functions on the paths and names each function that no tour ran.
+:::
+
 ## Before the first command
 
 This chapter works where chapter 18 does: in the working folder of chapter 9, Haro's folder `spike` with this book's examples, where the folder `shop` holds the program of four functions and two tests of it. Haro and Testoor must be installed, as chapter 9 shows. In a command window opened there, type each command that follows the sign `>`, without the sign. The note under each run gives its day and the commit, one saved state of Haro's files, that it used.

@@ -26,6 +26,10 @@ Each programming language has its own testing tools, and a team takes the one th
 
 The number 1 is the command's exit code, the number that a command gives back when it ends: 0 when all went well, another number when something did not.
 
+::: figure ch48-python
+A Python test prints Testoor's lines; Testoor judges them: three claims true, one not reached, and the number 1.
+:::
+
 ## Before the first command
 
 This chapter needs two programs on your computer: Testoor, which chapter 9 builds, and Python 3, the program that runs programs written in Python. The runs on this page used Python 3.13. The chapter uses nothing of Haro.

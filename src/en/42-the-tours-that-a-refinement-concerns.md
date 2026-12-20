@@ -28,6 +28,10 @@ Before a setting is changed, a careful team asks who uses it. Someone searches t
 
 **A refinement's cascade is the functions that read the value it changes, which the program's authors list, and the functions that call them, which the program's graph gives; the tests that name a function of the cascade are the tours to run, and the gate runs them on the program as the refinement would leave it.**
 
+::: figure ch42-cascade
+A refinement's cascade: the functions that read the value, listed by the authors, and their callers from the graph; the tests that name them are the tours to run.
+:::
+
 ## Before the first command
 
 The commands of this chapter start two programs, `haro` and `testoor`, in Haro's folder `spike`, with this book's examples in it. Chapter 9 installs both and sets up the folder. These are the files of this chapter.

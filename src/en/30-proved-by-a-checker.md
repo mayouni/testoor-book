@@ -22,6 +22,10 @@ Programmers use proofs every day without calling them proofs. A compiler that re
 
 **Haro's checker proves some claims without running the program, for all inputs: for example, that a line which adds a text to a number fails at every run; it also finds each function whose own lines call an outside source that it knows, such as the clock; a proof that a function always ends is designed, and grade five is the name that Testoor's record gives to such a proof.**
 
+::: figure ch30-proof
+Haro's checker proves some claims for all inputs without running the program; grade 5 is the name that Testoor's record will give such a proof.
+:::
+
 ## Before the first command
 
 Chapter 9 prepares the working folder, Haro's folder `spike` with this book's examples, and installs Haro and Testoor in it. This chapter reads the program of the folder `shop`, four functions on a list of prices (chapter 18), and you save two short files in a new folder of the working folder, `proof`. Open a command window in the working folder, and type each command after the sign `>`, without the sign; under each run, the page gives its day and the commit, one saved state of Haro's files, that it used.

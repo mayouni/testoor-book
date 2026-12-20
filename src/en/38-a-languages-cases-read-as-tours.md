@@ -22,6 +22,10 @@ A project that keeps examples with their expected output writes its own program 
 
 **Haro keeps, beside each language that it makes, a file of cases, each a sentence with the verdict that its court must give; Testoor reads each case as a step and each thing that the case states as a claim, without changing the file, and Haro's ten files named court_cases.json give 134 cases and 349 claims, all true.**
 
+::: figure ch38-cases
+Each case of a language's file is read by Testoor as a step, and each thing it states as a claim, without changing the file.
+:::
+
 ## Before the first command
 
 This chapter's commands start from the folder that chapter 9 sets up, Haro's folder `spike` with this book's examples in it. The ledger's file of cases is `v23/court_cases.json`, the file that the ledger's declaration names (chapter 37), in a folder named for the version of Haro that first made the ledger, 0.23; the courts stand in `spike` itself, the folder above. Open a command window in `spike` and type each command shown after the sign `>`, leaving the sign out. Each run on the page carries the day it was made and the commit of Haro's files, the saved state of them, that it used. Where the page leaves lines out of what a command printed, `…` stands alone on a line; inside a line, `…` stands for a part that changes from one run to the next, such as a time.

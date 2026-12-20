@@ -24,6 +24,10 @@ Testing tools work on the tests, small programs that check the results of anothe
 
 **Haro reads a program without running it and lists each function and each call that it makes; Testoor writes down each function as a dot and each call as a line from one dot to another.**
 
+::: figure ch18-graph
+Haro lists the functions and calls of a program; Testoor writes them as dots and lines, the graph.
+:::
+
 ## Before the first command
 
 Run the commands of this chapter in the working folder of chapter 9: Haro's folder `spike`, with this book's examples copied into it, among them the folder `shop`. Haro and Testoor must be installed, as chapter 9 shows. Open a command window in the working folder, the window in which you give the computer instructions one line at a time, and type each command that follows the sign `>`, without the sign. Under each run, the page gives the day of the run and the commit of Haro's repository that it used. A repository is a folder that keeps a program's files with the history of every change, and a commit is one saved state of those files.

@@ -24,6 +24,10 @@ A change to a setting is approved by a person, on a screen or in a meeting, and 
 
 **The gate keeps a refinement when the tours that concern it pass, and refuses it, with the false claim named, when one does not; each refinement that is kept carries the record of its run and the seed of that run, so the same evidence can be run again and the refinement can be undone.**
 
+::: figure ch43-gate
+The gate keeps a refinement when the tours that concern it pass, with its record and seed, and refuses it, naming the false claim, when one does not.
+:::
+
 ## Before the first command
 
 The commands start the programs `haro` and `testoor` in Haro's folder `spike`, with this book's examples in it; chapter 9 installs both and sets up the folder. In a command window opened there, type what follows `>` on the page.

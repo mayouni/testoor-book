@@ -22,6 +22,10 @@ Teams that must be sure of a small piece of a program check every case of it: a 
 
 **When each item is one of two values, there are only fifteen lists of up to three items: one empty list, two of one item, four of two and eight of three; Testoor tries all fifteen, and a claim that is true for each of them is true for every input inside that limit; it does the same for every pair of steps at which two interruptions can happen.**
 
+::: figure ch29-every
+With two values for each item, there are fifteen lists of up to three items, and Testoor tries all fifteen.
+:::
+
 ## Before the first command
 
 The runs of this chapter happen in the working folder of chapter 9, Haro's folder `spike` with this book's examples, with Haro and Testoor installed as that chapter shows. They use three of its folders: `first-test`, the introduction's program; `testoor`, which holds Testoor's input file, `testoor_input.haro`, which a test uses to read its input (chapter 28), and Testoor's clock file (chapter 23); and `worker`, a program that collects a price at each step from a worker, a second program that gives one price at each step, and starts the worker again when Testoor's clock says that it stopped (chapter 25). Each command goes after the sign `>`, without the sign, in a command window opened in the working folder; under each run, the page gives its day and the commit, one saved state of Haro's files, that it used.

@@ -22,6 +22,10 @@ Programmers know two kinds of check without a written result. A metamorphic test
 
 **To sort a list is to put its items in order, and Softanza's library gives three ways to sort one: change the list itself, get a new list and keep the old one, or sort it as one step in a chain of steps written on one line; the three must give the same order, so Testoor can check them on hundreds of lists that it makes, and no person writes one expected result; the same check covers every operation written in these three ways whose methods take no parameter and whose results do not change by chance.**
 
+::: figure ch32-agree
+Three ways to sort the same list must give the same order, so Testoor checks them on lists it makes, with no expected result written.
+:::
+
 ## Before the first command
 
 The commands run in the working folder of chapter 9, Haro's folder `spike` with this book's examples; Haro is Softanza's programming language. They use three folders of the book's examples: `sorter`, a class of prices written as Softanza's library writes its classes; `testoor`, which holds Testoor's input file (chapter 28); and `first-test`, which holds the functions that write a test. Open a command window in the working folder and type each command after the sign `>`, without the sign. Under each run, the page gives its day and the commit it used, a commit being one saved state of Haro's files; `exit:` gives the exit code, the number that a command gives back when it ends, when it is not 0.

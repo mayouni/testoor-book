@@ -22,6 +22,10 @@ A program written in a language such as C or Zig is often built in two ways: one
 
 **Haro's program exists in two builds, one made to run fast and one that checks, as it runs, each index against the size of what it indexes and each number against the size that holds it, and the two must print the same on every sentence; Testoor runs each case on both builds and adds one claim, that the two printed the same bytes, and on Haro's 134 cases every such claim held.**
 
+::: figure ch40-builds
+Each case runs on Haro's two builds, and one more claim says that the two printed the same bytes.
+:::
+
 ## Before the first command
 
 Every command of this chapter goes in a command window, after the sign `>`, which is not typed. The program `haro` is written in Zig, a programming language made for building programs of this kind, with the Zig that chapter 9 installs. Its source is in the folder `vm` of Haro's folder, the copy of Haro's repository that chapter 9 makes, at the commit, the saved state of Haro's files, that chapter 9 checks out. Build both builds from that one commit, so that they differ only in their checks. From `spike`:

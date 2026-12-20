@@ -26,6 +26,10 @@ A person who decides is usually given two numbers. One is a count: all 312 tests
 
 **One page counts the functions of a program by the grade of their evidence, names each function that no test ran, and says what a change reaches and what the page does not claim; a person who decides reads it with four questions, without knowing the code.**
 
+::: figure ch52-report
+Four questions of a person who decides, each answered by sections of the report, and a last section on what the page does not claim.
+:::
+
 ## Before the first command
 
 The commands of this chapter run in the working folder that chapter 9 prepares: the folder `spike` of Haro's repository, the place where the files of Haro, Softanza's programming language, are kept, with this book's examples copied into it. Among them is the folder `shop-python`. The chapter needs Testoor, which chapter 9 builds, and Python 3. It uses nothing of Haro: any other folder that holds `shop-python` can be used in the same way.

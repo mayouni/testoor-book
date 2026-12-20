@@ -22,6 +22,10 @@ Programs that play sound are tested with counters: frames of sound lost, buffers
 
 **In the part of Softanza that plays sound, four mistakes in what a listener heard, among them speech that played at twice its speed, were found by a person who listened, while that part's tests passed.**
 
+::: figure ch36-listening
+The counters of the sound plane found nothing wrong with delivery, while a person who listened heard four mistakes.
+:::
+
 ## Before the first command
 
 The commands below are typed in Haro's folder `spike`, with this book's examples in it, as chapter 9 prepares it; Haro is Softanza's programming language. This chapter uses the book's example `sound`, which holds `tone.haro`, a file that writes a tone as a sound file. A command goes after the sign `>`, typed without the sign, in a command window opened in that folder; below each run, the page gives its day and the commit of Haro's files that it used, a commit being one saved state of them.

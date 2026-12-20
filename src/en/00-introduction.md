@@ -22,6 +22,10 @@ Testing programs at a time when AI agents write much of them: that is what this 
 
 In this introduction I show one test, run from start to finish. I say what Refinement-Oriented Programming is, the way of programming that the book serves, and what Haro is, the programming language in which the book's examples are written. I say what Testoor is, and its seven principles. And I give the list of the eleven parts, so that you know where you are at every page.
 
+::: figure intro-path
+A test, run by Testoor as a tour, gives a record, from which a person or a gate decides.
+:::
+
 ## One test, to begin
 
 Here is a small program, written in Haro. It holds two functions: a function is a named piece of code that is given values and gives back a result. `Total()` adds a list of prices, and `Largest()` finds the largest of them.

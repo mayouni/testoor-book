@@ -24,6 +24,10 @@ The programmer then decides, and what matters is the next step. When the result 
 
 **When the program gives another result than the one that a claim expects, Testoor shows the two results side by side, and you decide which of the two is wrong, the program or the test.**
 
+::: figure ch14-two-results
+When a claim is false, Testoor shows the two results side by side, and a person decides which of the two is wrong.
+:::
+
 ## Before the first command
 
 The commands of this chapter run in the working folder that chapter 9 prepares: the folder `spike` of Haro's repository, where Haro keeps its examples, with this book's examples copied into it. Among them are the folder `first-test`, with the introduction's program and its test, and the folder `changed`, used below. Haro and Testoor must be on your computer (chapter 9). Open a command window in the working folder, and type each command that follows the sign `>`, without the sign. Under each run, the page gives the day of the run and the commit of Haro's files that it used: a commit is one saved state of a collection of files.

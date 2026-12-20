@@ -24,6 +24,7 @@ writes the page first, so the failure can be seen.
 import html, json, os, re, subprocess, sys
 from book_common import HARO_PIN, ROOT, blocks, load_json, now, sources, stamp, structure
 from build_reader import filled
+import figures
 
 ROMAN = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"]
 
@@ -122,6 +123,9 @@ DARK = {
   "--decision-bg": "#1f1b16", "--cover-bg": "#0f0d0b", "--cover-ink": "#f3eee3", "--cover-soft": "#a39a88",
   "--cover-accent": "#ef7a2e",
 }
+
+LIGHT.update(figures.VARS_LIGHT)   # the diagrams' colours (tools/figures.py), in both sets
+DARK.update(figures.VARS_DARK)
 
 
 def css_vars(d):
@@ -239,7 +243,7 @@ def apply_shell(ui):
               "@media (prefers-color-scheme: dark) { :root:not([data-theme=\"light\"]) { " + css_vars(DARK) + " color-scheme: dark; } }\n"
               "@media print { :root, :root[data-theme=\"dark\"], :root:not([data-theme=\"light\"]) { " + css_vars(LIGHT) + " } }")
     shell = shell[:root_block.start()] + themed + shell[root_block.end():]
-    shell = shell.replace("</style>", BOOK_CSS + type_css() + "\n</style>", 1)
+    shell = shell.replace("</style>", BOOK_CSS + figures.CSS + type_css() + "\n</style>", 1)
     OV = "<!-- ============ OVERVIEW VIEW ============ -->"
     # the reader's own script is the first <script> after the overview marker (the theme script in the head comes before it)
     return shell[:shell.index(OV)], shell[shell.index("<script>", shell.index(OV)):]
@@ -702,6 +706,12 @@ def file_cell(info, snap, ui, where, errors):
 
 def figure_cell(name, alt, caption, number, k, ui, where, errors):
     """A picture of assets/figures, embedded so the reader stays one file: ::: figure <file>, a line 'alt: ...', its caption."""
+    if name in figures.FIGS:
+        # a diagram drawn by tools/figures.py; its words for a screen reader are in the drawing
+        if not caption:
+            errors.append(f"{where}: the figure '{name}' needs a caption")
+            return ""
+        return figures.figure_html(name, f'{ui["figure"]} {number}.{k}', inline(caption), f"{number}-{k}")
     import base64, io
     from PIL import Image
     path = ROOT / "assets" / "figures" / name

@@ -26,6 +26,10 @@ A reviewer who sees a condition rewritten, `a <= b` become `b >= a`, works out t
 
 **When one value may be written in several ways that are meant to be the same, such as the three ways of writing a limit's rule that the bank's program knows, the gate, given the list of them, runs the same tours on each and names each option on which a claim gets another verdict than on the first option.**
 
+::: figure ch45-options
+Three ways of writing a limit's rule are run on the same tours; the gate names the option whose verdicts differ from the first.
+:::
+
 ## Before the first command
 
 Every command here is run from `spike`, the folder of Haro's repository to which chapter 9 adds this book's examples, with the programs `haro` and `testoor` that chapter 9 installs. On the page a command comes after the sign `>`; type the rest, on one line.

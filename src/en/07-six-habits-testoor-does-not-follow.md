@@ -29,6 +29,10 @@ Here are the six habits, as programmers who test practise them every day.
 
 **Six habits are common among programmers who test, and Testoor does not follow them: rewriting the tests that exist, bringing one more way of writing them, and testing against a false copy of a platform, a small program that only pretends to be it (Part II gives the reason); giving one percentage in place of the list of what the tests ran, and running every test after every change (Part IV); and calling a result verified when only a person can judge it, by seeing or hearing it (Part VIII).**
 
+::: figure ch07-habits
+Six common habits of testing, each beside what Testoor does in its place.
+:::
+
 ## Three habits about the tests themselves
 
 The first three habits are about the tests themselves: how they are written, and what they run against. Part II gives the reason why Testoor does not follow them.

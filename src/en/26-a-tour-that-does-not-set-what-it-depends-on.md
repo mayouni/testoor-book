@@ -22,6 +22,10 @@ Teams find a test that depends on the time or on chance when it fails, and they 
 
 **When a tour runs a function that can make two runs differ and does not set what that function depends on, the time or the seed, Testoor lists the tour, the functions and what it did not set: a test of a program that imitates two dice thrown at random and reads the time, and that sets neither, is listed twice, and the same test with a seed and a clock moved by steps is not listed.**
 
+::: figure ch26-unset
+A tour that reaches the time and chance without setting them is listed; the same tour with a seed and a stepped clock is not.
+:::
+
 ## Before the first command
 
 This chapter works in the folder of chapter 9, Haro's folder `spike` with this book's examples, with Haro and Testoor installed as that chapter shows. It uses the program of the folder `dice`, which throws two dice and writes the throw with the time (chapter 22), and Testoor's clock file in the folder `testoor`, a file of Haro whose `Seed()` sets the seed (chapter 24) and whose `ClockTo()` sets the clock (chapter 23). Type each command after the sign `>`, without the sign, in a command window opened in the working folder; under each run, the page gives its day and the commit, one saved state of Haro's files, that it used.

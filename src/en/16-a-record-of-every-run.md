@@ -30,6 +30,10 @@ Two things are often missing. A test that never ends keeps the tool waiting. The
 
 Four things, then: one record, in two forms; two numbers, the tests owned and the tests run; one list, of the tests that did not run; and one number at the end.
 
+::: figure ch16-record
+Each run writes one record in two forms, gives two numbers and the list of what did not run, and ends with 0, 1 or 2.
+:::
+
 ## Before the first command
 
 The commands of this chapter run in the working folder that chapter 9 prepares: the folder `spike` of Haro's repository, where Haro keeps its examples, with this book's examples copied into it. One of them is the folder `first-test`, which holds the introduction's program and its test. Haro and Testoor must be on your computer (chapter 9). Open a command window in the working folder, and type each command that follows the sign `>`, without the sign. Under each run, the page gives the day of the run and the commit of Haro's files that it used: a commit is one saved state of a collection of files.

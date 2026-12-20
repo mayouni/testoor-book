@@ -26,6 +26,10 @@ And to say how much of the program its tests run, most teams use a coverage tool
 
 **On 5 October 2026, the library of Softanza, a large collection of ready-made code, held 5,267 test files in 153 folders and five programs to run them; its programmers needed four things that their tools did not give them together: tests read as they are, one program to run them whose results a person and an AI agent can both trust, the list of the code that no test ran, and a failing test that fails again in the same way; these are also the four things that a gate needs.**
 
+::: figure ch06-four-needs
+The library's tests asked for four things, which are also the four things that a gate needs.
+:::
+
 ## The library, on 5 October 2026
 
 Softanza's library is the large collection of ready-made code that Softanza's programs are built with. Here is what its tests were, on the day Testoor began, as Testoor's founding plan records them for the library's commit 044b9dcd2, a commit being one saved state of the library's code, named by a code of letters and digits:

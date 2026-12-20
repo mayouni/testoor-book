@@ -28,6 +28,10 @@ A testing tool is written for one language, and knows it well. A tool that serve
 
 The first of the two sentences is the subject of this chapter's runs. The second names what the other parts of the book show; the section "The two lists" says each of its words in plain terms.
 
+::: figure ch49-two-files
+With two small files of its own, a team that writes Python gets the graph, the grades, the choice of tests after a change and the check of the graph against a run.
+:::
+
 ## Before the first command
 
 The commands of this chapter run in the working folder that chapter 9 prepares: the folder `spike` of Haro's repository, the place where Haro's files are kept, with this book's examples copied into it. Among them is the folder `shop-python`. The chapter needs Testoor, which chapter 9 builds, and Python 3. It uses nothing of Haro: any other folder that holds `shop-python` can be used in the same way.

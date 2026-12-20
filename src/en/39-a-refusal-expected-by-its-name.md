@@ -22,6 +22,10 @@ Programmers who test a program that refuses its input often check only that it r
 
 **A case can expect a sentence to be refused, and a refusal is right only when the right rule makes it; Testoor reads the rule's name from the court's machine form, so a sentence refused under another name is a claim whose result was different.**
 
+::: figure ch39-name
+A refusal is right only when the right rule makes it; Testoor compares the rule's name from the court's machine form.
+:::
+
 ## Before the first command
 
 The working folder is Haro's folder `spike`, with this book's examples in it, as chapter 9 leaves it. This chapter uses the court of the ledger, the language for a bank's accounts of chapter 37, and two of its sentences, in the folder `ledger`: `bank_two_limits.ledger`, which puts two limits on one account, and `bank_no_rationale.ledger`, whose limit has no `RATIONALE`, the words that give a declaration's reason.

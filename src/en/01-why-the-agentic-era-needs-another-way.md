@@ -30,6 +30,10 @@ AI agents now write a large part of these changes. An agent is asked, in ordinar
 
 The number is approximate: the one that the Softanza site, Softanza's pages on the web at `https://mayouni.github.io/stzsite/`, uses for this difficulty: "If an AI agent can produce a thousand changes an hour, the unit of work can no longer be 'the change'." A unit of work is what a team checks one at a time; the sentence means that a team can no longer check its changes one by one, by reading each of them. What matters is the difference between two speeds: the speed at which a program can check a change, and the speed at which a person can read one.
 
+::: figure ch01-gate
+AI agents propose many changes; a check made by a program keeps those that pass, and a person reads only what it refused or could not judge.
+:::
+
 ## A change, proposed by an agent
 
 Go back to the program of the introduction. Its test stopped on an empty list: `Largest()` asks for the first price of the list, and an empty list has none.

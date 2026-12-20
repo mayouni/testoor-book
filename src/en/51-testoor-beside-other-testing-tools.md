@@ -32,6 +32,10 @@ Some of these tools run each other's tests: pytest runs tests written for unitte
 
 **Testing tools that programmers use every day, such as JUnit for programs written in Java and pytest for programs written in Python, Java and Python being two programming languages, have the same few parts: one runs the tests, one compares results, one measures how much of the code ran; this chapter says what Testoor does for each part, and shows Testoor working beside a tool that a team keeps.**
 
+::: figure ch51-beside
+The three parts of a usual testing tool, each beside what Testoor does for it.
+:::
+
 ## Before the first command
 
 The commands of this chapter run in the working folder that chapter 9 prepares: the folder `spike` of Haro's repository, the place where Haro's files are kept, with this book's examples copied into it. Among them is the folder `shop-python`. The chapter needs Testoor, which chapter 9 builds, and Python 3, which brings unittest with it. It uses nothing of Haro: any other folder that holds `shop-python` can be used in the same way.

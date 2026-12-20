@@ -24,6 +24,10 @@ A reviewer reads the changes to a program's code with care, and the changes to i
 
 **An agent that cannot make a claim true could remove the claim, or rewrite it; Testoor compares the record of the run after a change with the record of the run before it, and lists each claim that is no longer there, for a person to judge.**
 
+::: figure ch46-removed
+Testoor compares the record before a change with the record after it, and lists each claim that is no longer there for a person to judge.
+:::
+
 ## Before the first command
 
 You need what chapter 9 sets up: the programs `haro` and `testoor`, and `spike`, a folder of Haro's repository, with this book's examples in it; Haro is Softanza's programming language. Open a command window in `spike` and type each command as it stands after `>`, on one line.

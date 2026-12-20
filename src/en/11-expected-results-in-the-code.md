@@ -24,6 +24,10 @@ In most teams of programmers, though, the result written beside an example is no
 
 **The result that a line of code must give can be written under that line, as a note that the computer ignores, and Testoor judges each such note as a claim.**
 
+::: figure ch11-note
+An expected result written as a note under a line of code is read by Testoor as a claim.
+:::
+
 ## A note under the code
 
 In Haro, a line that begins with `#` is a note that the computer ignores. A note that begins with `#-->` says what the line above it must print: Softanza calls it a promise. Save this test in a folder `promised`.

@@ -36,6 +36,10 @@ Each principle came from asking again a question that testing tools usually sett
 
 Read together, the seven say one thing: a test is evidence, and evidence must say what it shows, how it was made, and how strong it is.
 
+::: figure concl-principles
+The principles give the gate its record, and a person decides; Haro applies them most fully, and any language the first five.
+:::
+
 ## What the gate gets
 
 A gate decides with the evidence that it reads. Each principle makes that evidence say more. Part X shows six of the seven at work on a bank's ledger, the sentence that the book follows from chapter 2.

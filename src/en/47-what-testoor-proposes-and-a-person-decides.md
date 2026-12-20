@@ -24,6 +24,10 @@ When a test fails, a programmer reads its name, opens the code and searches, sta
 
 **Testoor prepares the work of whoever repairs a mistake, a person or an AI agent: for a claim that was false it lists the functions to suspect, and for a function that no tour runs it drafts a test of six lines, which holds no claim until a person writes one.**
 
+::: figure ch47-proposes
+Testoor lists the functions to suspect for a false claim and drafts a test for a function that no tour runs; someone decides what to correct, and a person writes the claim.
+:::
+
 ## Before the first command
 
 As in the rest of this part, the commands are typed in a command window opened in `spike`, the folder of Haro's repository that chapter 9 prepares with this book's examples; Haro is Softanza's programming language. They start one program, `testoor`, which chapter 9 installs, and which itself starts `haro` to run a test. A command is what follows `>`, typed on one line.

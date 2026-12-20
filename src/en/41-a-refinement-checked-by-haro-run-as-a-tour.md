@@ -26,6 +26,10 @@ A team that tests a change to a setting tries it on a copy of its system made fo
 
 **Haro's own cases include refinements of the bank's ledger: Aicha, an AI agent, proposes to raise an account's ceiling from 5,000,000 to 9,000,000 and is refused at the stage that checks who may propose it; the same change, proposed by someone whom the rule allows, is accepted, and undoing it restores the ledger exactly as it was; Testoor runs these cases as tours, on a copy of the ledger, so that the original stays as it was.**
 
+::: figure ch41-cases
+Haro's cases of refinement: an AI agent's raise refused at the trust stage, the same raise accepted from someone allowed and undone exactly; Testoor runs them on a copy.
+:::
+
 ## Before the first command
 
 The folder of this part is Haro's folder `spike`, with this book's examples in it. Chapter 9 sets it up: it installs the two programs that the commands start, `haro` and `testoor`, and copies Haro's files. This chapter uses these files.

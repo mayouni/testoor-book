@@ -22,6 +22,10 @@ Teams check what a person hears or sees in a review: someone listens to the soun
 
 **For a sound, a colour or a written sentence, the evidence is a person's name, the date and their words, and Testoor writes them in the record beside the claim.**
 
+::: figure ch35-perceived
+A claim that only a person can judge waits until a person says yes or no; the record keeps their name, the date and their words.
+:::
+
 ## Before the first command
 
 As in every chapter since the ninth, the commands run in Haro's folder `spike`, with this book's examples laid over it; Haro is the programming language of Softanza, the platform that this book's programs come from. This chapter uses the book's example `voices`: a test of three claims about the voices of Softanza's sound plane, the part of Softanza that plays sound, and the registry of what a person said of them, taken from Softanza's library, the collection of ready-made code that holds Testoor's own code. Commands are typed in a command window opened in that folder, after the sign `>`, without the sign. Each run carries, below it, its day and the commit of Haro's files that it used, a commit being one saved state of them. The exit code is the number that a command gives back when it ends, and 0 means all went well: Testoor prints `exit 0` itself, and for a command that prints no such line, the page adds `exit:` and the code, when it is not 0.

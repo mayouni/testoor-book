@@ -19,6 +19,7 @@ import markdown
 
 from book_common import CACHE, FENCE, HARO_PIN, ROOT, blocks, file_lines, load_json, sources, structure
 from book_graph import draw, words
+from figures import CSS as FIG_CSS, FIGS, VARS_DARK, VARS_LIGHT, figure_html
 
 OUT = ROOT / "build" / "en"
 # the reader that the house serves: the same document, kept in the repository (the house reads it at the pinned commit)
@@ -96,6 +97,20 @@ def filled(stem, body, record, as_html=False, keep_plates=False):
     # a plate: ::: plate TITLE ... ::: becomes a titled block with its words
     if not keep_plates:
         text = re.sub(r"(?ms)^::: plate (.+?)\n(.*?)^:::[ \t]*$", lambda m: f"**{m.group(1).strip()}**\n\n{m.group(2).strip()}", text)
+        # a diagram: ::: figure NAME, its caption, ::: (tools/figures.py draws it; in Markdown, its words)
+        number, k = int(stem[:2]), 0
+
+        def figure(m):
+            nonlocal k
+            k += 1
+            name, caption = m.group(1).strip(), " ".join(l.strip() for l in m.group(2).strip().splitlines())
+            if name not in FIGS:
+                raise SystemExit(f"{stem}: tools/figures.py has no figure named {name}")
+            label = f"Figure {number}.{k}"
+            if as_html:
+                return figure_html(name, label, conv_inline(caption), f"{number}-{k}")
+            return f"*{label}: {FIGS[name].alt}* {caption}"
+        text = re.sub(r"(?ms)^::: figure (.+?)\n(.*?)^:::[ \t]*$", figure, text)
     return text
 
 
@@ -138,6 +153,16 @@ def conv_inline(text):
     return re.sub(r"\*([^*]+)\*", r"<em>\1</em>", t)
 
 
+def figure_css():
+    """The diagrams' colours, light and dark, and their frame, for this plain page."""
+    light = "".join(f"{k}:{v};" for k, v in VARS_LIGHT.items())
+    dark = "".join(f"{k}:{v};" for k, v in VARS_DARK.items())
+    return (f":root{{{light}}}@media (prefers-color-scheme:dark){{:root:not([data-theme=\"light\"]){{{dark}}}}}"
+            f":root[data-theme=\"dark\"]{{{dark}}}" + FIG_CSS
+            + "figure.fig-svg figcaption{font:14px/1.5 system-ui,sans-serif;color:var(--soft);margin-top:8px}"
+              ".plate-n{font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-right:6px}")
+
+
 def label_of(meta, short=False):
     """What a page is called: the introduction, the conclusion, or a chapter by its number."""
     if meta["number"] == 0:
@@ -178,6 +203,7 @@ def main():
                        body="".join(parts), when=html.escape(record["run"]["date"]),
                        runs=sum(c["runs"] for c in record["chapters"].values()),
                        kept=sum(c["kept"] for c in record["chapters"].values()), pin=record["run"]["pin"][:7])
+    page = page.replace("</style>", figure_css() + "\n</style>", 1)
     (OUT / "index.html").write_text(page, encoding="utf-8", newline="\n")
     print(f"built {len(pages)} pages into {OUT.relative_to(ROOT)}")
 

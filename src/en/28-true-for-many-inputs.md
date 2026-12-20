@@ -22,6 +22,10 @@ Programmers who check a function on many inputs use a tool of property-based tes
 
 **A claim can be written for every input of one kind, such as every list of up to ten numbers; Testoor makes hundreds of such lists, and when the claim is false for one of them, it shrinks that list, step by step, to a smaller list for which the claim is still false, because a small one is easier for a person to understand.**
 
+::: figure ch28-shrink
+Testoor tries a claim on lists that it makes; when it is false on one, it shrinks that list step by step to a small one.
+:::
+
 ## Before the first command
 
 Chapter 9 prepares the working folder, Haro's folder `spike` with this book's examples, and installs Haro and Testoor. Three of its folders serve here: `changed`, the colleague's program of chapter 14, whose `Largest()` starts from 0; `first-test`, the introduction's program, whose `Largest()` starts from the first price; and `testoor`, which holds Testoor's input file, `testoor_input.haro`. Each command goes after the sign `>`, typed without the sign, in a command window opened in the working folder; under each run, the page gives its day and the commit, one saved state of Haro's files, that it used.

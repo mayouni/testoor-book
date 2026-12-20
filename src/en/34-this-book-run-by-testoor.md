@@ -22,6 +22,10 @@ Books and documents of programming hold examples, and a reader who types one and
 
 **Every example in this book is a claim of a tour that Testoor ran when the book was made, one tour for each chapter; the record of that run, printed in this chapter, gives each chapter's verdict, how many of its claims were true, and the date.**
 
+::: figure ch34-book
+Each chapter of the book is a tour that Testoor runs; its record is printed in chapter 34.
+:::
+
 ## A page that runs
 
 The working folder is the folder that chapter 9 prepares: Haro's folder `spike`, with this book's examples laid over it; Haro is Softanza's programming language, and Softanza the platform of this book's programs. A page of this book holds blocks of five kinds, and each block makes one claim:

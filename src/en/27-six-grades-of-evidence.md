@@ -22,6 +22,10 @@ Teams of programmers sum up their evidence with two figures: the tests passed or
 
 **The grades are numbered from zero to five: at zero Testoor has listed a function, at one a tour ran it, at two a tour whose claims were true ran it, at three a claim was true for many inputs, at four it was true for every input inside a limit, and at five it is proved for all inputs; ordinary tours give the three lowest grades, and a team can require a higher one for the code where a mistake would cost most.**
 
+::: figure ch27-ladder
+Six grades of evidence, from 0, a function only listed, to 5, a claim proved for all inputs.
+:::
+
 ## Before the first command
 
 The working folder is the one that chapter 9 prepares: Haro's folder `spike` with this book's examples, Haro being the programming language of Softanza, the platform of this book's programs. This chapter uses three of its folders. `shop` holds a program of four functions on a list of prices, `Total()`, `Largest()`, `Average()` and `Receipt()`, with a test of `Average()` and a test of `Largest()` (chapters 18 and 19). `first-test` holds the introduction's program. `testoor` holds two files of Haro that Testoor gives to a test: the clock file of chapter 23, and the input file, which this chapter uses and chapter 28 reads line by line. Open a command window in the working folder and type each command after the sign `>`, without the sign; under each run, the page gives its day and the commit, one saved state of Haro's files, that it used.

@@ -24,6 +24,10 @@ Another kind of tool notes the calls while a program runs. A profiler, which pro
 
 **A program sometimes builds the name of the function to call while it runs, from words that it reads, so a reading of the code cannot see that call; during a run, Testoor notes each function that is called, compares these notes with the graph, and lists each function that a tour ran beyond what the graph says it can reach, entered by a call that the graph did not show.**
 
+::: figure ch20-recall
+The graph misses a call by a name built at run time; Testoor compares the graph with a run and names the function entered by the unseen call.
+:::
+
 ## Before the first command
 
 The commands run in the working folder of chapter 9, Haro's folder `spike` with this book's examples, with Haro and Testoor installed as chapter 9 shows. This chapter uses the folder `asked`: the program of chapter 18 with a fifth function, and two tests. Type each command after the sign `>`, without the sign, in a command window opened in the working folder; under each run, the page gives its day and the commit, one saved state of Haro's files, that it used.

@@ -28,6 +28,10 @@ The library's own tests, written by the people who made it, stay in the library'
 
 In short: Testoor copies the library's tests, changes the lines that load the library, runs the copies, and compares the claims one by one. The three steps below show each action.
 
+::: figure ch12-version
+The library's own tests are copied, their load lines changed, and run on a version; Testoor lists each claim that the version no longer keeps.
+:::
+
 ## A library and its test
 
 Here is a small library, in a folder `shelf` of this book's examples: the two functions of the introduction, `Total()` and `Largest()`, written in Haro, Softanza's programming language, with one addition, lines 14 to 16: this library decided that the largest price of an empty list is 0.

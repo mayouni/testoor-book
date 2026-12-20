@@ -24,6 +24,10 @@ A team that adopts a tool therefore writes its new tests in the tool's way, and 
 
 **Softanza's library writes its tests in three ways: the way of chapter 9, a list of claims with one claim on each line, and expected results written beside the code; Testoor reads all three as tours and brings no way of its own; a test written for another testing tool keeps running in that tool, beside Testoor, as Part XI shows.**
 
+::: figure ch10-three-ways
+Three ways of writing a test, each read by Testoor as a tour, in one run with one record.
+:::
+
 ## First way: a scenario
 
 The way of chapter 9: `Scenario` opens a step of the test and `Then` makes a claim, with the result the program gave and the result expected. The first two lines bring in the program of the introduction and the file of the functions that write a test, from the folder `first-test`; `..` means the folder above. Save this test in a folder `three-ways`.

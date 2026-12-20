@@ -30,6 +30,10 @@ To undo a change, a programmer writes a second change that puts the old value ba
 
 Three things are new in that sentence. The values that may change are marked, and each one says who may change it. A change is a text that names its author. And the way back is part of the change.
 
+::: figure ch02-refinement
+A value marked open to change; a refinement names it, its new amount, who proposes it and why; the gate keeps it, with its undo, or refuses it.
+:::
+
 ## A bank's ledger, in Haro
 
 A ledger is the book of accounts of a bank. Haro lets a person make small languages, one for each subject, and the language of ledgers is one of them; chapter 4 shows how it is made. Here is a small ledger, written in that language. It has two accounts and one daily limit.

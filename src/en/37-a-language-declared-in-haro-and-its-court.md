@@ -22,6 +22,10 @@ Programmers who make a language, a compiler or a reader of a format test it with
 
 **The ledger of a bank is declared in 88 lines of Haro: an account says who holds it, its currency and its ceiling, a daily limit applies to one account, and an account may have one limit only; Haro makes from this declaration the ledger's court, which accepts a ledger of two accounts and one limit, and refuses a ledger with two limits on one account, naming the rule it breaks.**
 
+::: figure ch37-ledger
+The ledger's declaration gives the court, which accepts a ledger of two accounts and one limit and refuses two limits on one account.
+:::
+
 ## Before the first command
 
 Chapter 9 prepares the folder in which this part's commands run, Haro's folder `spike` with this book's examples. In it stand the ledger's declaration, `ledger_v23.haro`, the court that Haro made from it, `ledger_court.haro` (chapter 4 shows how `forge.haro` makes it), and sentences of the ledger, in the folder `ledger`. Each command is typed after the sign `>`, without the sign, in a command window opened in `spike`. Below each run, the page gives its day and the commit of Haro's files that it used, a commit being one saved state of them.

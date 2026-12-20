@@ -33,6 +33,10 @@ Two things here have two names, one in plain words and one in Testoor's record. 
 
 This book says step; the record says stop. When the word "stop" appears in a record, it means a step, and never a program stopping.
 
+::: figure ch08-tour
+Testoor reads a test as a tour of steps, with claims at each step, and judges each claim on its own.
+:::
+
 ## The text of a test
 
 Here again is the test of the introduction, with the number of each line before it. It tests a program of two functions, `Total()` and `Largest()`, on a list of prices, and it is written in Haro, Softanza's programming language. Its first two lines bring in the program and four functions that write a test: `Scenario`, `Given`, `When` and `Then`.

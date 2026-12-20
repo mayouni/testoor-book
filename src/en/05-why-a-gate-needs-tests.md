@@ -26,6 +26,10 @@ So a value that respects its rules is usually kept, and what it does to the rest
 
 **Haro checks a change against the rules written for it, and a change can respect every rule and still break the program, because no rule runs the program; only its tests do, so the gate needs what the tests show, and giving the gate that evidence is what Testoor is made for.**
 
+::: figure ch05-rules-tests
+The rules check the value without running anything; the tests run the program. A change can keep every rule and still break the program, so the gate needs both.
+:::
+
 ## A program, and its test
 
 A bank has a program that posts payments to its accounts: to post a payment is to write it into an account. Here is a small program of this book's examples that does the same, written in Haro, beside the ledger: it is in the folder `ledger`, and you do not need to save it. The function `BalanceAfterOneDay()` posts payments of one amount to an empty account, one after the other, for as long as the day's limit allows, and gives the balance at the end of the day: `nBalance = 0` starts from zero, `while` repeats the line under it for as long as one more payment stays within the limit, and `return nBalance` gives the balance back. The function `NumberAfter()` finds a word in the text of a ledger, such as `CEILING `, and reads the digits after it as a number: `SubStr()` gives the place of the word in the text, or 0 when it is not there, in which case the function gives -1; `IsDigit()` asks whether a character is a digit; and `nI++` moves to the next character. The first `CEILING ` of the ledger is that of `main`, its first account.

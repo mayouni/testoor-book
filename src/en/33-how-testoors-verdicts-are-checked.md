@@ -22,6 +22,10 @@ Programmers often test a program whose output is long and exact against output s
 
 **Testoor's verdicts on a set of tests, whose right verdicts a person decided, are stored; each time Testoor's own tests run, it judges the same tests again and compares its new verdicts with the stored ones, so a change to Testoor that alters one verdict is seen at the next run of its tests.**
 
+::: figure ch33-golden
+Testoor judges stored cases again each time its own tests run, and a change that alters one verdict is seen.
+:::
+
 ## Before the first command
 
 Your working folder is the one of chapter 9, Haro's folder `spike` with this book's examples; Haro is Softanza's programming language, and Softanza the platform of this book's programs. This chapter uses two folders of the book's examples, `golden` and `golden-changed`: each contains the same case, one of Testoor's stored cases, copied byte for byte from Softanza's library, the collection of ready-made code that holds Testoor's own code. You keep the first as it is, and change the second. Type each command after the sign `>`, without the sign, in a command window opened in the working folder. Under each run, the page gives its day and the commit it used, a commit being one saved state of Haro's files; `exit:` gives the exit code, the number that a command gives back when it ends, when it is not 0.

@@ -24,6 +24,10 @@ A rerun finds a flaky test after it has failed. The reason, the time or chance o
 
 **Haro's checker marks each function that, in its own lines, reads the time, chooses at random, reads a file, reads what a person types with Input(), starts another program or loads more code while it runs; Testoor follows the calls on the graph and lists every function that can make two runs differ, by what, and through which calls: in Aicha, Softanza's AI agent, a program of 189 functions written in Haro, 52 can.**
 
+::: figure ch22-varies
+Haro's checker marks the functions that read outside sources; Testoor follows the calls and lists every function that can make two runs differ.
+:::
+
 ## Before the first command
 
 Work in the folder of chapter 9: Haro's folder `spike`, with this book's examples copied into it, and Haro and Testoor installed as that chapter shows. This chapter uses two of the examples: the folder `dice`, with a program of four functions, and the folder `testoor`, which holds Testoor's clock file, `testoor_clock.haro`: a file of Haro with the functions that a test calls to set the time and the random choices that a program reads (chapters 23 and 24). Open a command window there, and type each command that follows the sign `>`, without the sign. The note under each run gives its day and the commit, one saved state of Haro's files, that it used.
@@ -68,7 +72,7 @@ Read it line by line.
 | `"name": "Turn", …` | nor is `Turn()` |
 | `"file": 1, "name": "ClockNow", … "calls Clock()"` | in the second file, the clock file, `ClockNow()` calls Haro's `Clock()`, which counts the time since the program started, and is marked |
 
-The checker marks one of the four functions of the program, `Die()`, and, in the clock file, `ClockNow()` and seven others. Yet `Throw()` gives another sum when `Die()` does, and `Turn()` another line. The checker looks at each function alone; the calls are the graph's (chapter 18).
+The checker marks one of the four functions of the program, `Die()`, and, in the clock file, `ClockNow()` and seven others. But `Throw()` gives another sum when `Die()` does, and `Turn()` another line. The checker looks at each function alone; the calls are the graph's (chapter 18).
 
 ## What Testoor follows
 

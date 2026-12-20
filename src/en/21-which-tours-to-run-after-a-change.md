@@ -22,6 +22,10 @@ Many teams of programmers run every test after every change, on a computer that 
 
 **When a programmer or an AI agent changes a function, the graph gives the tours whose paths pass through that function; those are the tours to run again, so a team does not run every tour after every change.**
 
+::: figure ch21-impact
+A change reaches a function and its callers; the tours whose paths pass there are run again, the others left out, unless the graph is not complete.
+:::
+
 ## Before the first command
 
 The commands run, as in chapters 18 to 20, in the working folder of chapter 9, Haro's folder `spike` with this book's examples, with Haro and Testoor installed as chapter 9 shows. Two of its folders serve here: `shop`, with its program and two tests, and `asked`, the same program with `Ask()`, which calls a function by a name built while the program runs, and two tests. Type each command after the sign `>`, without the sign, in a command window opened in the working folder; under each run, the page gives its day and the commit that it used.

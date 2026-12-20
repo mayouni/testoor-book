@@ -22,6 +22,10 @@ Programmers who test a program that reads the time replace the clock in the test
 
 **A program asks the computer for the time; a test can supply the time itself, hold it still or move it forward by steps, and the program then reads the same time at every run.**
 
+::: figure ch23-clock
+The test supplies the time that the program reads, held still or moved by steps, so every run reads the same time.
+:::
+
 ## Before the first command
 
 Work in the folder that chapter 9 prepares, Haro's folder `spike` with this book's examples copied into it, with Haro and Testoor installed as that chapter shows: this is the working folder. It holds the program of the folder `dice`, which chapter 22 reads, and Testoor's clock file, `testoor_clock.haro` in the folder `testoor`, a file of Haro whose functions a test calls to set the time and the random choices that a program reads; you save the tests of this chapter in a new folder of the working folder, `clock`. Type each command after the sign `>`, without the sign, in a command window opened in the working folder. The note under each run gives its day and the commit, one saved state of Haro's files, that it used.

@@ -28,6 +28,10 @@ A program that reads those reports, such as a program that checks each change, n
 
 Whatever the language, the test either is written in Haro, which Testoor reads before it runs it, or prints its claims in Testoor's own form, lines of text that any language can print. Testoor is one program, `testoor`. On Windows, built from commit 336b660ce of Softanza's library on 2 December 2026, it is one file of 1,976,320 bytes, under two megabytes. Softanza's library is the collection of ready-made code that holds Testoor's own code.
 
+::: figure ch17-same
+A person, a program and an AI agent start the same small program and read the same record.
+:::
+
 ## Before the first command
 
 The commands of this chapter run in the working folder that chapter 9 prepares: the folder `spike` of Haro's repository, where Haro keeps its examples, with this book's examples copied into it. Among them are the folder `first-test`, with the introduction's program and its test, and the folder `prices-python`, with the same program in Python. Haro and Testoor must be on your computer (chapter 9), and, for the runs of the Python test, Python 3, the program that runs programs written in Python; the runs on this page used Python 3.13.15. Open a command window in the working folder, and type each command that follows the sign `>`, without the sign. Under each run, the page gives the day of the run and the commit of Haro's files that it used: a commit is one saved state of a collection of files.

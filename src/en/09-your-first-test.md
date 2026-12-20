@@ -26,6 +26,10 @@ The first test that a tool's guide shows is usually one line that checks one res
 
 A tour is Testoor's word for a test as Testoor reads it and runs it.
 
+::: figure ch09-words
+The four functions that write a test, Scenario, Given, When and Then; testoor walk runs the test and judges each claim.
+:::
+
 ## Six steps before your first test
 
 Each step gives the command to type in a command window: the window in which a program is started by typing its name, called PowerShell on Windows and Terminal on Linux. The sign `>` is not typed.

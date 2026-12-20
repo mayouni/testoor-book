@@ -22,6 +22,10 @@ Teams that build programs made of many programs working together test what happe
 
 **A program often starts a second program to do part of its work, and that second program can stop without warning; a test can say in advance that it stops at the third step, and Testoor's clock tells the program so at that step in every run; a test can also say that the clock jumps forward.**
 
+::: figure ch25-interruption
+A test writes before the run that a second program stops at the third step; Testoor's clock tells the program so at that step in every run.
+:::
+
 ## Before the first command
 
 The commands run in the folder of chapter 9, Haro's folder `spike` with this book's examples, with Haro and Testoor installed as that chapter shows. They use the folder `worker`, with a program that collects prices from a second program, Testoor's clock file in the folder `testoor`, the program of the folder `dice` (chapter 22), and the folder `first-test`, whose file `narrated.haro` holds the functions that write a test. Type each command after the sign `>`, without the sign, in a command window opened in the working folder; under each run, the page gives its day and the commit, one saved state of Haro's files, that it used.

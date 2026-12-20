@@ -24,6 +24,10 @@ A team that takes a new testing tool usually writes its tests again for that too
 
 **On the first day a team runs the tests it has as tours; in the following weeks it chooses the grade that it requires, makes Testoor run at each change to the program, and asks for a higher grade on the code where a mistake would cost most, such as the code that handles money.**
 
+::: figure ch50-team
+A team runs its tests as they are on day one, adds lines and claims in the first weeks, then requires a floor at each change, higher for the code that handles money.
+:::
+
 ## Before the first command
 
 The commands of this chapter run in the working folder that chapter 9 prepares: the folder `spike` of Haro's repository, the place where the files of Haro, Softanza's programming language, are kept, with this book's examples copied into it. Among them is the folder `shop-python`. The chapter needs Testoor, which chapter 9 builds, and Python 3. It uses nothing of Haro: any other folder that holds `shop-python` can be used in the same way.

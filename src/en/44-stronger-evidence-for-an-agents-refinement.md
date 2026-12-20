@@ -26,6 +26,10 @@ Teams ask more review of some changes than of others, by habit: a senior colleag
 
 **A team sets the evidence that it requires by who proposes a refinement and by how much a mistake in that value would cost: where a mistake would cost much, an AI agent's refinement needs every claim true, a claim that could not be judged is enough to refuse it, and the policy's own court refuses an agent's proposal to weaken the rule that applies to it.**
 
+::: figure ch44-policy
+The evidence required depends on who proposes a refinement and on what a mistake would cost; the policy's own court refuses an agent's attempt to weaken it.
+:::
+
 ## Before the first command
 
 Chapter 9 installs two programs, `haro` and `testoor`, and prepares the folder where this chapter's commands run: `spike`, a folder of Haro's repository, with this book's examples added. Each command is typed on one line, without the `>` that the page puts before it. Every file below is already in `spike`; the one file that you write is given in full.

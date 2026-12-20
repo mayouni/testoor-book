@@ -22,6 +22,10 @@ Programming languages give their random choices a starting number. In Python, a 
 
 **A program that chooses at random computes each choice from a starting number, called a seed; a test that gives the same seed gets the same choices on the same system, and so the same run.**
 
+::: figure ch24-seed
+Random choices from a test's seed are the same at every run on one system.
+:::
+
 ## Before the first command
 
 The commands run in the folder of chapter 9, Haro's folder `spike` with this book's examples, with Haro and Testoor installed as that chapter shows. They use the program of the folder `dice` (chapter 22) and the clock file of Testoor, this book's testing framework, in the folder `testoor`: the file whose functions set what a program reads from outside itself, the time and the random choices; you save new files in a folder `chance`. Type each command after the sign `>`, without the sign, in a command window opened in the working folder; under each run, the page gives its day and the commit, one saved state of Haro's files, that it used.

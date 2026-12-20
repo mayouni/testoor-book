@@ -28,6 +28,10 @@ When a change is refused, the program usually says that the person lacks a permi
 
 Haro's founding principles, the rules that its design follows, say it in two sentences: "Every named thing is a refinement point by the language", and "A refinement is a sentence of Haro". A named thing is anything a program gives a name to, such as a value, a function or a rule; "by the language" means that the language makes it so, and not a programmer's choice. The rest of this chapter shows what the second sentence means today.
 
+::: figure ch03-stages
+Haro checks a refinement in five stages, structural, constraint, derivation, governance and trust; a proposal that fails one is refused there, with its reason.
+:::
+
 ## An AI agent's proposal
 
 Aicha is Softanza's AI agent. Here is a refinement written in Aicha's name, one of Haro's own cases: the same change of the ceiling of the account `main` as in chapter 2, from 5,000,000 to 9,000,000.
