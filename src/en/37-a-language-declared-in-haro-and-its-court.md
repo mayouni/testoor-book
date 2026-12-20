@@ -109,11 +109,11 @@ From these runs, a test of the ledger can state five things about a sentence:
 
 The third is the weakest: a court that halts on a mistake in its own code also prints a first line that is not `ok`. The fifth says which rule refused the sentence (chapter 39). Haro keeps such statements beside the language, in the file that `COURT` names, and the next chapter reads that file as tests.
 
-## What I chose not to do
+## The choices of the design
 
-I refused to test a language through its words alone. A test that expects a refusal's message fails when its author improves the wording, and passes when another rule refuses the sentence with similar words; the name of the refusal, from the machine form, says which rule refused it.
+A language is not tested through its words alone. A test that expects a refusal's message fails when its author improves the wording, and passes when another rule refuses the sentence with similar words; the name of the refusal, from the machine form, says which rule refused it.
 
-I refused to read the court's exit code as its verdict. The court ends with 0 when it has judged, whatever it judged; its verdict is the first line that it prints.
+Testoor does not read the court's exit code as its verdict. The court ends with 0 when it has judged, whatever it judged; its verdict is the first line that it prints.
 
 ## The tests behind this chapter
 

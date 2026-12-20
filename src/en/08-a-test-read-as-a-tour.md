@@ -95,13 +95,13 @@ The test ran to its end, with one step, `1 stops`. Two claims are `kept`, and on
 
 A test may make a claim before it opens any scenario. Testoor then opens a step of its own for it, named `(the tour)`, so that every claim belongs to a step. Chapter 10 shows a test written that way.
 
-## What I chose not to do
+## The choices of the design
 
-I refused to learn a test only by running it. A test is a text to be read before it is code to be run: what it claims is written in it, and a claim that the run never reached is still a claim, with its text and its line.
+Testoor does not learn a test only by running it. A test is a text to be read before it is code to be run: what it claims is written in it, and a claim that the run never reached is still a claim, with its text and its line.
 
-I refused to stop at the first claim that differs. Each claim is judged on its own, so a run in which one claim differs still says what it found about the others.
+Testoor does not stop at the first claim that differs. Each claim is judged on its own, so a run in which one claim differs still says what it found about the others.
 
-I refused to guess a claim's text. When a test builds the text of a claim while it runs, such as a claim written as `"the total of " + nCount + " prices"`, where `+` joins texts and `nCount` is a number, Testoor counts the claim when it reads the test, and records its text only when the run prints it.
+Testoor does not guess a claim's text. When a test builds the text of a claim while it runs, such as a claim written as `"the total of " + nCount + " prices"`, where `+` joins texts and `nCount` is a number, Testoor counts the claim when it reads the test, and records its text only when the run prints it.
 
 ## The tests behind this chapter
 

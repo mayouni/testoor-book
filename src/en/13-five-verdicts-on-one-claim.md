@@ -160,13 +160,13 @@ In words: both promises were kept, the error among them, and Testoor ends with t
 
 The test has no `Scenario`: Testoor puts the promises of a file in one step of its own, which it calls `(the file)`, and that is the one stop counted here. The program stopped on its last line, with the error that the promise expected. Testoor counts the promise as true, and the test as one that ran to its end. An error that a test expects is a result like any other.
 
-## What I chose not to do
+## The choices of the design
 
-I refused to count a claim that the run did not reach as a claim that failed. Nothing is known of it, so it is counted under its own verdict, and not as a failure or as a success. The test that stopped is named, and the run ends with the number 1, but the claim is not called false.
+Testoor does not count a claim that the run did not reach as a claim that failed. Nothing is known of it, so it is counted under its own verdict, and not as a failure or as a success. The test that stopped is named, and the run ends with the number 1, but the claim is not called false.
 
-I refused to count a claim that only a person can judge as true while no person has judged it, or as false. It waits, and the record says so in each run, until a run is given a person's verdict on it.
+Testoor does not count a claim that only a person can judge as true while no person has judged it, or as false. It waits, and the record says so in each run, until a run is given a person's verdict on it.
 
-I refused to add the five counts into one score, or into a share of the claims. A run of 99 claims kept and one claim not reached is not a run of 99 per cent: it is a run in which one claim is not known.
+Testoor does not add the five counts into one score, or into a share of the claims. A run of 99 claims kept and one claim not reached is not a run of 99 per cent: it is a run in which one claim is not known.
 
 ## The tests behind this chapter
 

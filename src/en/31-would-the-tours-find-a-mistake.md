@@ -125,11 +125,11 @@ testoor mutate: 3 mutant(s): 2 killed, 1 survived, 0 inert, 0 unreached, 0 unjud
 
 The mistake in `Average()` survived. With it switched on, `Average([0, 1])` gives `1 - 0.5`, which is 0.5 again: for this one list, the right result and Testoor's wrong one are the same number, and the test passes on both. Another mistake in `Average()`, such as giving the total, 1, would fail this test; the survivor says only that this one example gives the same number with Testoor's mistake and without it. The mistake in `Total()` did not survive: on `[0, 1]`, the wrong `Total()` gives `1 - 1`, which is 0, and the average becomes 0. Testoor writes each survivor in its record, `thin.mutation.json`, as a finding: a warning that names the function, its file and its line (Testoor's protocol, the document that describes its records, version 3, section 6.11).
 
-## What I chose not to do
+## The choices of the design
 
-I refused to rewrite a person's own folder. `testoor mutants` refuses to write into a folder kept under git, a tool that keeps the saved states of a folder's files, unless `testoor probe --into` made it, as here: every file of such a copy was written by Testoor.
+Testoor does not rewrite a person's own folder. `testoor mutants` refuses to write into a folder kept under git, a tool that keeps the saved states of a folder's files, unless `testoor probe --into` made it, as here: every file of such a copy was written by Testoor.
 
-I refused to judge a mistake with a tour that gives another verdict even with no mistake switched on: its change of verdict would say nothing of the mistake, and Testoor uses it to judge none.
+Testoor does not judge a mistake with a tour that gives another verdict even with no mistake switched on: its change of verdict would say nothing of the mistake, and Testoor uses it to judge none.
 
 ## The tests behind this chapter
 

@@ -148,11 +148,11 @@ The command lists, and leaves the decision to a person: its exit code, the numbe
 
 Testoor finds a claim by its words. An agent that leaves the words unchanged and changes what they check leaves a claim of the same name with the same verdict, and this comparison counts it as held. Such a change is in the lines of the test's file, and a person finds it by reading them. When the agent changes the test's own file, Git, a program that keeps the history of a program's files, shows the lines changed, and `testoor impact --diff`, which chapter 21 presents, puts among the tests to run each test whose own file changed (section 6.7 of Testoor's protocol, the document that describes its records, in its version 3).
 
-## What I chose not to do
+## The choices of the design
 
-I refused to let the gate refuse by itself a refinement whose tests lost a claim. Whether a claim may go is a judgment about the bank, and the list is for the person who can make it.
+The gate does not refuse by itself a refinement whose tests lost a claim. Whether a claim may go is a judgment about the bank, and the list is for the person who can make it.
 
-I refused to find a claim by its place in the file. A claim placed three lines lower is the same claim; a claim found by its line would be reported missing each time someone adds a comment above it.
+Testoor does not find a claim by its place in the file. A claim placed three lines lower is the same claim; a claim found by its line would be reported missing each time someone adds a comment above it.
 
 ## The tests behind this chapter
 

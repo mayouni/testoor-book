@@ -143,11 +143,11 @@ The court never changes the ledger that it is given. It writes the refined ledge
 
 A graph that says it is not complete cannot say which tests a change leaves alone (chapter 21): the gate then runs every test of the folder.
 
-## What I chose not to do
+## The choices of the design
 
-I refused to let Testoor guess which function reads a value. A search for the word `CEILING` in the code would find the function today and could miss it tomorrow, when someone builds the word from two pieces; the list of points is short, and its authors are responsible for it.
+Testoor does not guess which function reads a value. A search for the word `CEILING` in the code would find the function today and could miss it tomorrow, when someone builds the word from two pieces; the list of points is short, and its authors are responsible for it.
 
-I refused to run every test for every refinement. A gate that takes minutes for a change of one word teaches people to go around it; and a test that has nothing to do with the value adds no evidence for the change.
+The gate does not run every test for every refinement. A gate that takes minutes for a change of one word teaches people to go around it; and a test that has nothing to do with the value adds no evidence for the change.
 
 ## The tests behind this chapter
 

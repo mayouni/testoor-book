@@ -257,8 +257,8 @@ In words: Testoor runs every test of the folder <code>first-test</code>. Three c
 <td>The idea of the chapter, in one sentence. Then the chapter shows the programs at work, in sections with titles of their own.</td>
 </tr>
 <tr>
-<td>What I chose not to do</td>
-<td>The choices I did not make when I designed Testoor, and why.</td>
+<td>The choices of the design</td>
+<td>What Testoor, Haro and the gate do not do, and why.</td>
 </tr>
 <tr>
 <td>The tests behind this chapter</td>
@@ -362,9 +362,9 @@ In words: the test runs to its end, and its four claims are true. Testoor gives 
 </table>
 <p>A team in which every change waits for a person's reading has two choices when the changes come a thousand an hour. It can let the changes wait, and lose the speed of the agents. Or it can read faster, and read less carefully.</p>
 <p>Softanza's answer is another way of programming. The Softanza site says it in one sentence: "The bottleneck of the agentic age is review, and review becomes structure." A bottleneck is the slowest step, where the work waits; review is the reading of each change by a person. Age here means the same as era. The sentence means that the reading becomes the step where everything waits, and that the check must be written into the way the program is made: as written rules for each value that may change, such as the floor of chapter 2, and as tests, which a program applies to every change. Every change waits for a check made by a program, which checks it against written rules and runs its tests, every time, in the same way. A person reads what that check refuses, and what only a person can judge. That is what is new. Chapter 2 says how that check is made.</p>
-<h2>What I chose not to do</h2>
-<p>I refused to make a person's reading the last check of every change. A person reads where a person is needed: a change that the check refused, a claim that no program can judge, such as the sound of a voice or the look of a page (Part VIII).</p>
-<p>I refused to let an AI model judge a change. An AI model is the part of an AI agent that has learned from very large amounts of text, and writes its answers. A model asked whether a change is right gives an answer that may differ from one time to the next, and nobody can say on which claim it rests. Testoor's verdicts come from a small program that gives the same verdict on the same run, every time, and the record says which claim each verdict is about.</p>
+<h2>The choices of the design</h2>
+<p>A person's reading is not the last check of every change. A person reads where a person is needed: a change that the check refused, a claim that no program can judge, such as the sound of a voice or the look of a page (Part VIII).</p>
+<p>An AI model does not judge a change. An AI model is the part of an AI agent that has learned from very large amounts of text, and writes its answers. A model asked whether a change is right gives an answer that may differ from one time to the next, and nobody can say on which claim it rests. Testoor's verdicts come from a small program that gives the same verdict on the same run, every time, and the record says which claim each verdict is about.</p>
 <h2>The tests behind this chapter</h2>
 <p>The test behind this chapter is the one you ran, and Testoor, which judged it, is tested as well. Testoor's program holds 210 tests of itself. Among them is a set of runs whose right verdicts a person decided once; they are stored, and compared line by line with each new run. All 195 passed on 3 December 2026, at the commit 756f13669 of Softanza's library, a commit being one saved state of the library's files. Chapter 33 says how those stored verdicts work.</p>
 <h2>Where the usual way is better</h2>
@@ -505,10 +505,10 @@ count LIMIT 1
 </code></pre>
 <p><em>Run on 20 December 2026, with Haro's files at commit 854f02b: printed as shown, <code>…</code> marking what the page leaves out.</em></p>
 <p>The ceiling of <code>main</code> is 5,000,000 again. The ledger is the one you started from.</p>
-<h2>What I chose not to do</h2>
-<p>I refused to keep the rules of a value away from the value. A ceiling and the trust that may change it are declared in the same place, and the gate reads them there. A rule written in a document is a rule that a program cannot check.</p>
-<p>I refused to let a change be kept without its author and its reason. The governance stage refuses a refinement that lacks its author or its reason, and every refinement, as a text, says who proposed it, at which level of trust, and why.</p>
-<p>I refused to write the undo after the fact. The inverse is written in the same step as the change, so the way to undo a change exists from the moment the change is kept.</p>
+<h2>The choices of the design</h2>
+<p>The rules of a value are not kept away from the value. A ceiling and the trust that may change it are declared in the same place, and the gate reads them there. A rule written in a document is a rule that a program cannot check.</p>
+<p>No change is kept without its author and its reason. The governance stage refuses a refinement that lacks its author or its reason, and every refinement, as a text, says who proposed it, at which level of trust, and why.</p>
+<p>The undo is not written later. The inverse is written in the same step as the change, so the way to undo a change exists from the moment the change is kept.</p>
 <h2>The tests behind this chapter</h2>
 <p>The refinements of this chapter are cases of Haro's own tests. The file of cases for the language of ledgers, <code>v23/court_cases.json</code>, holds ten cases: among them the refinement of this chapter, accepted, with a check that undoing it gives back the ledger exactly, to the last character, and the same refinement proposed by an AI model, refused at the trust stage. Haro runs these cases on each of its versions. Testoor, the testing framework that this book is about, runs them too, and Part IX shows how.</p>
 <h2>Where the usual way is better</h2>
@@ -631,10 +631,10 @@ rfn (line 1): REASON is required on REFINE raise
 <p><em>Run on 20 December 2026, with Haro's files at commit 854f02b: printed as shown.</em></p>
 <p>The court did not reach the trust stage. It stopped on the text: <code>rfn</code>, the language of refinements, requires a <code>REASON</code>, and this one has none. A refinement that is not a correct sentence is not a refinement.</p>
 <p>This is what Haro's principle means when it says that a refinement is a sentence of Haro. The part of Haro that reads a text and finds its parts, called its parser, reads a ledger and a refinement alike, and the same kind of court judges both.</p>
-<h2>What I chose not to do</h2>
-<p>I refused to make the level of trust a property of a person. A posture says where a proposal comes from: the same person, writing a proposal with an AI model, proposes at the level <code>llm</code>. The notes of Haro's grammar, the document that describes its languages, say it in four words: "origin is not identity".</p>
-<p>I refused a refusal of the gate without its reason. Each one names its stage and carries the four parts: what was refused, why, what to do next, and where to learn about the rule, so that whoever proposed the change, a person or an agent, can act on it.</p>
-<p>I refused to let an AI model change a rule. In the bank's declaration the rule of a limit has the floor <code>trusted</code>; the notes of Haro's grammar add that a rule is never changed by a proposal composed by a model, "not by convention, by construction".</p>
+<h2>The choices of the design</h2>
+<p>The level of trust is not a property of a person. A posture says where a proposal comes from: the same person, writing a proposal with an AI model, proposes at the level <code>llm</code>. The notes of Haro's grammar, the document that describes its languages, say it in four words: "origin is not identity".</p>
+<p>The gate never refuses without its reason. Each one names its stage and carries the four parts: what was refused, why, what to do next, and where to learn about the rule, so that whoever proposed the change, a person or an agent, can act on it.</p>
+<p>An AI model does not change a rule. In the bank's declaration the rule of a limit has the floor <code>trusted</code>; the notes of Haro's grammar add that a rule is never changed by a proposal composed by a model, "not by convention, by construction".</p>
 <h2>The tests behind this chapter</h2>
 <p>The two proposals of Aicha are cases of Haro's own tests, in the file of cases for the language of ledgers, each case named by a letter and a number: case L7, the ceiling refused at the trust stage with a record that cites article 6, and case L10, the message accepted. Haro runs them on two versions of its own program, one made to run fast and one that checks its own work at every step, and the two must print the same thing. Testoor runs the same cases, on both versions; Part IX shows it.</p>
 <h2>Where the usual way is better</h2>
@@ -758,10 +758,10 @@ That is the whole ledger.
 <p><em>Run on 20 December 2026, with Haro's files at commit 854f02b: printed as shown.</em>
 In words: the court reads the ledger back as five sentences. The first and the last are given by the declaration; each of the three between them tells one thing that the ledger declares.</p>
 <p>A treasurer who does not read Haro reads this.</p>
-<h2>What I chose not to do</h2>
-<p>I refused to write a court by hand. The court is made from the declaration, so a rule is written once: change the declaration, make the court again, and the court and the rule cannot disagree.</p>
-<p>I refused a declared language that can do anything. The eleventh of Haro's founding principles says that the languages declared with Haro are total: in them, nothing can repeat forever, and nothing asks the computer to act outside the language, such as reading a file or sending a message. A sentence of such a language cannot run forever and cannot act outside itself; a computation that needs more is written in Haro itself, at the level where programs are written, and named in the declaration.</p>
-<p>I refused a refusal without a name. Every refusal that a declaration writes has a code, and the court gives that code each time.</p>
+<h2>The choices of the design</h2>
+<p>A court is not written by hand. The court is made from the declaration, so a rule is written once: change the declaration, make the court again, and the court and the rule cannot disagree.</p>
+<p>A language declared with Haro cannot do everything. The eleventh of Haro's founding principles says that the languages declared with Haro are total: in them, nothing can repeat forever, and nothing asks the computer to act outside the language, such as reading a file or sending a message. A sentence of such a language cannot run forever and cannot act outside itself; a computation that needs more is written in Haro itself, at the level where programs are written, and named in the declaration.</p>
+<p>No refusal is without a name. Every refusal that a declaration writes has a code, and the court gives that code each time.</p>
 <h2>The tests behind this chapter</h2>
 <p>The language of ledgers is tested by Haro itself. Its file of cases, <code>v23/court_cases.json</code>, holds ten cases, each one a test of Haro's own, named by a letter and a number: among them the ledger of this chapter accepted, with two accounts and one limit (case L1); the declaration read by the meta-court, with its charter of four general rules, its four values that may change and its way of reading a ledger back (case L2); and the ledger with two limits refused, with the code <code>ONE_LIMIT</code> and the right it cites (case L6). Haro's guard, the program that tests Haro itself, runs every court of its languages on two versions of Haro's program, one made to run fast and one that checks its own work at every step, and the two must print the same thing.</p>
 <h2>Where the usual way is better</h2>
@@ -889,9 +889,9 @@ In words: the result is different from the one that the claim expects. Testoor n
 <h2>The evidence that a gate reads</h2>
 <p>Look at what Testoor gave after the second refinement: a record that names the claim whose result was different, and a number, 1, which a program reads at the end of the run. A person reads the record. A gate is the check, made by a program; that program reads the number, and the record, in its form as data written in JSON, if it needs the name of the claim.</p>
 <p>In this chapter you ran the court and the tests one after the other, by hand, and you read the two results yourself. Part X shows the gate that asks Testoor as one of its checks: it finds the tests that a refinement concerns, runs them on the program as the refinement would leave it, and keeps or refuses the refinement on their record. That is what Testoor was made for, and the seven principles of this book, one in each of Parts II to VIII, are what make its record trustworthy.</p>
-<h2>What I chose not to do</h2>
-<p>I refused a gate of rules alone. A refinement that respects every rule and breaks the program would be kept, and found later, by the people who use the program.</p>
-<p>I refused to give the gate a record of its own, apart from the one a person reads. The gate reads the same record as the person, in its form for a program, so that what the gate decided can be read by the person, line by line.</p>
+<h2>The choices of the design</h2>
+<p>The gate does not rest on rules alone. A refinement that respects every rule and breaks the program would be kept, and found later, by the people who use the program.</p>
+<p>The gate has no record of its own, apart from the one a person reads. The gate reads the same record as the person, in its form for a program, so that what the gate decided can be read by the person, line by line.</p>
 <h2>The tests behind this chapter</h2>
 <p>The test of this chapter is the book's own: one claim, on one account, run after each refinement.</p>
 <p>Softanza's library, the large collection of ready-made code that Softanza's programs are built with, already holds a gate with a stage of evidence, a stage that asks for the evidence of the tests, in which the tests of a program are run on each refinement and their record decides; a guard, a test that the library keeps for itself, tests that gate with 35 claims on a small program written for it (Softanza's library, commit c5c8f7628, measured on 29 November 2026). Part X shows that gate, and the cases of Haro's that Testoor runs.</p>
@@ -993,10 +993,10 @@ In words: Testoor runs the test three times with the seed 7, and records that it
 <p>It needs to know which tests concern a change, and which code no test covers. A change to code that no test runs has no evidence at all. That is the third, and Part IV turns it into the list of the tests to run after a change.</p>
 <p>And it needs a run that gives the same verdict when it is run again. A gate that kept a change on a test that passed once, by chance, kept it on no evidence. That is the fourth.</p>
 <p>So the four needs of Softanza's programmers, in October 2026, were already the four needs of a gate. Testoor was made for the needs of the library's programmers, and it serves the needs of the gate.</p>
-<h2>What I chose not to do</h2>
-<p>I refused to rewrite the library's tests. A file that Testoor cannot read is named in its record, by name, and stays as it is.</p>
-<p>I refused to add a sixth program with a summary of its own. Testoor is made to replace the five with one, and its record has one form for a person and one for a program, with the same content.</p>
-<p>I refused to give one percentage in place of the list of what ran. A percentage says how much; a list says what, and a gate needs to know what.</p>
+<h2>The choices of the design</h2>
+<p>Testoor does not rewrite the library's tests. A file that Testoor cannot read is named in its record, by name, and stays as it is.</p>
+<p>Testoor is not a sixth program with a summary of its own. Testoor is made to replace the five with one, and its record has one form for a person and one for a program, with the same content.</p>
+<p>Testoor gives no single percentage in place of the list of what ran. A percentage says how much; a list says what, and a gate needs to know what.</p>
 <h2>The tests behind this chapter</h2>
 <p>The figures of the library on 5 October 2026 are those of Testoor's founding plan, at the library's commit 044b9dcd2, which counts them.</p>
 <p>The fourth need is held by two of Testoor's own tests: one checks that a test whose runs disagree is marked flaky, and that one whose runs agree is not; the other, that the same seed gives the same choice every time.</p>
@@ -1104,9 +1104,9 @@ In words: Testoor runs the test three times with the seed 7, and records that it
 <p>Read the six habits again from the side of a gate that must decide on a thousand changes an hour.</p>
 <p>A gate cannot wait for the tests to be rewritten: it needs the tests that exist (habits 1 and 2). It cannot trust a stand-in that its own author wrote: it needs the platform's own tests (habit 3). It needs to know which code the tests ran, and which tests a change concerns (habits 4 and 5). And it must not call verified what no person has judged (habit 6).</p>
 <p>So each habit that Testoor does not follow is a habit that a gate must not have, and Parts II to VIII all follow this idea.</p>
-<h2>What I chose not to do</h2>
-<p>I refused to call these habits mistakes. Each one serves many teams well, and each chapter of the following parts has a section, "Where the usual way is better", that says where.</p>
-<p>I refused to forbid them. A team that uses Testoor may keep a mock, a percentage or a full run of its tests where it wants them; Testoor gives the other way beside it.</p>
+<h2>The choices of the design</h2>
+<p>This book does not call these habits mistakes. Each one serves many teams well, and each chapter of the following parts has a section, "Where the usual way is better", that says where.</p>
+<p>Testoor does not forbid them. A team that uses Testoor may keep a mock, a percentage or a full run of its tests where it wants them; Testoor gives the other way beside it.</p>
 <h2>The tests behind this chapter</h2>
 <p>Each way that Testoor follows in place of a habit is a command of Testoor, a word typed after <code>testoor</code>, such as <code>walk</code> or <code>graph</code>. Each command is tested by Testoor's own tests: verdicts saved once and compared with each new run, each time Testoor's core is tested.</p>
 <h2>Where the usual way is better</h2>
@@ -1200,10 +1200,10 @@ exit 1
 <p>The test ran to its end, with one step, <code>1 stops</code>. Two claims are <code>kept</code>, and one is <code>diverged</code>, Testoor's word for a claim whose result was different from the one expected: the largest of 4, 10 and 6 is 10, and the claim said 6. The claim after it was still checked, and still kept. The seed is a number that chapter 24 explains, and the time of the run, in seconds, is printed as <code>…</code> because it changes from one run to the next. The last line, <code>exit 1</code>, is the number that Testoor gives at the end: 0 when no claim had a different result and every test ran to its end, 1 here.</p>
 <h2>A claim before any step</h2>
 <p>A test may make a claim before it opens any scenario. Testoor then opens a step of its own for it, named <code>(the tour)</code>, so that every claim belongs to a step. Chapter 10 shows a test written that way.</p>
-<h2>What I chose not to do</h2>
-<p>I refused to learn a test only by running it. A test is a text to be read before it is code to be run: what it claims is written in it, and a claim that the run never reached is still a claim, with its text and its line.</p>
-<p>I refused to stop at the first claim that differs. Each claim is judged on its own, so a run in which one claim differs still says what it found about the others.</p>
-<p>I refused to guess a claim's text. When a test builds the text of a claim while it runs, such as a claim written as <code>"the total of " + nCount + " prices"</code>, where <code>+</code> joins texts and <code>nCount</code> is a number, Testoor counts the claim when it reads the test, and records its text only when the run prints it.</p>
+<h2>The choices of the design</h2>
+<p>Testoor does not learn a test only by running it. A test is a text to be read before it is code to be run: what it claims is written in it, and a claim that the run never reached is still a claim, with its text and its line.</p>
+<p>Testoor does not stop at the first claim that differs. Each claim is judged on its own, so a run in which one claim differs still says what it found about the others.</p>
+<p>Testoor does not guess a claim's text. When a test builds the text of a claim while it runs, such as a claim written as <code>"the total of " + nCount + " prices"</code>, where <code>+</code> joins texts and <code>nCount</code> is a number, Testoor counts the claim when it reads the test, and records its text only when the run prints it.</p>
 <h2>The tests behind this chapter</h2>
 <p>Testoor's reading of a Haro test is tested by its own tests of its core, the main part of its program. Among them: a test that a claim's text is read only when it is written directly between quotation marks, never when the test builds it while it runs; a test that a helper, a function that prints the verdicts of claims, holds no claim of its own; and a test that an expected result written in the code, which chapter 11 shows, is a claim. Testoor also keeps stored verdicts: the records of runs whose right verdicts a person decided once, which each new build of Testoor must write again, byte for byte. On 2 December 2026, at commit 336b660ce of Softanza's library, all 187 tests of the core passed.</p>
 <h2>Where the usual way is better</h2>
@@ -1406,9 +1406,9 @@ In words: the test ran to its end, and its one claim had a result different from
 <p><code>DIVERGED</code> is Testoor's word for a test that ran to its end with a claim whose result was different from the one expected. The two lines under it name the step, "Two prices", and the claim, "their total is 15". The seed, after the counts, is a starting number for random choices, which chapter 24 explains; this test makes none.</p>
 <p>Notice what happened. The program is right: 5 and 10 make 15. The test is wrong: it expects 16, and its own text says 15. Testoor does not know which of the two is wrong. It says that they disagree, and names the claim. You decide which one to correct: that is the subject of chapter 14.</p>
 <p>Save the test with 15 again before you go on.</p>
-<h2>What I chose not to do</h2>
-<p>I refused to give Testoor a way of writing tests of its own. The functions of this chapter follow the library's own, and Testoor reads the lines that they print.</p>
-<p>I refused to start with a test that is only seen passing. A first test should also be seen with a claim that differs, named, so that its reader knows from the first day what a different result looks like.</p>
+<h2>The choices of the design</h2>
+<p>Testoor has no way of writing tests of its own. The functions of this chapter follow the library's own, and Testoor reads the lines that they print.</p>
+<p>The first test of this chapter is not only seen passing. A first test should also be seen with a claim that differs, named, so that its reader knows from the first day what a different result looks like.</p>
 <h2>The tests behind this chapter</h2>
 <p>Testoor's judgement of a test written with <code>Scenario</code> and <code>Then</code>, the <code>[PASS]</code> and <code>[FAIL]</code> lines read under their step, is held by the tests of its core, the main part of its program, and by its stored verdicts: the records of runs whose right verdicts a person decided once, which each new build of Testoor must write again, byte for byte. On 2 December 2026, at commit 336b660ce of Softanza's library, all 187 tests of the core passed.</p>
 <h2>Where the usual way is better</h2>
@@ -1486,9 +1486,9 @@ In words: Testoor runs the three tests, one after the other. Each ran to its end
 <p>The two tests in the second and third ways have no scenario. Testoor gave each one step of its own, which the record names when it is written as data: <code>(the tour)</code> for the list, the name Testoor gives a step that it opens for claims made before any scenario, and <code>(the file)</code> for the expected results.</p>
 <h2>A test written for another tool</h2>
 <p>A test written for another testing tool, such as pytest, is written in that tool's way, and keeps running in that tool: Testoor does not ask a team to rewrite it. A test in another language can also print its claims in lines of Testoor's own form; Part XI shows a test written in Python that prints its claims that way, run by Testoor.</p>
-<h2>What I chose not to do</h2>
-<p>I refused to give Testoor a way of writing tests of its own. A way of its own would ask every team to rewrite its tests: rewriting the tests that exist is the first of the six habits that chapter 7 named.</p>
-<p>I refused to make the three ways one. Each way has a reason: a scenario reads as a story, a list of claims is short to write, and an expected result written under the code reads as an example. Testoor reads them as they are.</p>
+<h2>The choices of the design</h2>
+<p>Testoor has no way of writing tests of its own. A way of its own would ask every team to rewrite its tests: rewriting the tests that exist is the first of the six habits that chapter 7 named.</p>
+<p>The three ways are not made into one. Each way has a reason: a scenario reads as a story, a list of claims is short to write, and an expected result written under the code reads as an example. Testoor reads them as they are.</p>
 <h2>The tests behind this chapter</h2>
 <p>Testoor's reading of the three ways is held by the tests of its core, the main part of its program: "a helper is named so, or prints a verdict; its body holds no claim", for the second way, and "an expected result written in the code is a claim: <code>#--&gt;</code> under its code, or beside it", for the third. All 187 tests of the core passed on 2 December 2026, at commit 336b660ce of Softanza's library.</p>
 <h2>Where the usual way is better</h2>
@@ -1559,9 +1559,9 @@ In words: two promises were kept, and one was not. Testoor names it by its code,
 <li>A promise that begins with <code>ERROR:</code> says that the line above it must stop the program, and what is searched for is the error's message.</li>
 </ol>
 <p>These rules come from an older program of the library that compared promises before Testoor: each one was added when that program reported a mistake that was not there. They are written at the top of the file of Testoor that applies them.</p>
-<h2>What I chose not to do</h2>
-<p>I refused to let a note become false without anyone knowing. An expected result written in the code is a claim, and Testoor judges it at every run, as it judges a claim written with <code>Then</code>.</p>
-<p>I refused to ask the library to rewrite its notes as tests of another kind. A note in a Haro test is read where it is, as it is.</p>
+<h2>The choices of the design</h2>
+<p>A note does not become false without anyone knowing. An expected result written in the code is a claim, and Testoor judges it at every run, as it judges a claim written with <code>Then</code>.</p>
+<p>The library is not asked to rewrite its notes as tests of another kind. A note in a Haro test is read where it is, as it is.</p>
 <h2>The tests behind this chapter</h2>
 <p>Testoor's reading of a promise in a Haro test is held by a test of its core, "an expected result written in the code is a claim: <code>#--&gt;</code> under its code, or beside it"; its comparison of a promise with what a test printed is held by its stored verdicts. These are records of runs whose right verdicts a person decided once; each new build of Testoor must write them again exactly. Among them are three cases, on promises written in different forms, on a promise with a wrong expected result, and on a promise of an error. All 187 tests of the core passed on 2 December 2026, at commit 336b660ce of Softanza's library.</p>
 <h2>Where the usual way is better</h2>
@@ -1691,10 +1691,10 @@ In words: three of the library's claims are held by the team's copy, and one is 
 <h2>What the team does next</h2>
 <p>The broken claim is not a mistake of the team. It is a claim of the library that the team's copy no longer keeps, on purpose. The team now knows it, by name, and decides: keep its change, and tell the people who use its copy; or give up the change, and keep the library's claim.</p>
 <p>What the team did not do is test its copy against a stand-in. The claims that it checked are the library's own, written by the people who made the library.</p>
-<h2>What I chose not to do</h2>
-<p>I refused to test a version of a library against a stand-in that its own team wrote. A stand-in gives the results its author expected; the library's own tests say what the library claims.</p>
-<p>I refused to rewrite the library's tests for the version. Testoor changes the lines that load the library, and nothing else, and says in how many tests it changed them.</p>
-<p>I refused to call a broken claim a mistake. The record says that a claim of the library is not kept by the version, and the team decides what that means.</p>
+<h2>The choices of the design</h2>
+<p>A version of a library is not tested against a stand-in that its own team wrote. A stand-in gives the results its author expected; the library's own tests say what the library claims.</p>
+<p>Testoor does not rewrite the library's tests for the version. Testoor changes the lines that load the library, and nothing else, and says in how many tests it changed them.</p>
+<p>Testoor does not call a broken claim a mistake. The record says that a claim of the library is not kept by the version, and the team decides what that means.</p>
 <h2>The tests behind this chapter</h2>
 <p>Testoor's copying and its comparison are held by the tests of its core, the main part of its program, and by its stored verdicts, among them a case in which a library's tests are run on an older version of the library: the line that loads the library is changed in one test, and three tests are compared.</p>
 <p>On Softanza's own library, the comparison was measured on 29 November 2026. The seven tests of its folder of strings written in Haro make 231 claims, all kept by the library of that day. Run on the library as it stood at an older commit, 2de2bf0e4 (a commit being one saved state of the library's files), 90 of them were held and 141 broken, and each broken claim was a change made since then: a correction, or a function added.</p>
@@ -1867,10 +1867,10 @@ exit 0
 <p><em>Run on 20 December 2026, with Haro's files at commit 854f02b: printed as shown, <code>…</code> marking what the page leaves out.</em>
 In words: both promises were kept, the error among them, and Testoor ends with the number 0.</p>
 <p>The test has no <code>Scenario</code>: Testoor puts the promises of a file in one step of its own, which it calls <code>(the file)</code>, and that is the one stop counted here. The program stopped on its last line, with the error that the promise expected. Testoor counts the promise as true, and the test as one that ran to its end. An error that a test expects is a result like any other.</p>
-<h2>What I chose not to do</h2>
-<p>I refused to count a claim that the run did not reach as a claim that failed. Nothing is known of it, so it is counted under its own verdict, and not as a failure or as a success. The test that stopped is named, and the run ends with the number 1, but the claim is not called false.</p>
-<p>I refused to count a claim that only a person can judge as true while no person has judged it, or as false. It waits, and the record says so in each run, until a run is given a person's verdict on it.</p>
-<p>I refused to add the five counts into one score, or into a share of the claims. A run of 99 claims kept and one claim not reached is not a run of 99 per cent: it is a run in which one claim is not known.</p>
+<h2>The choices of the design</h2>
+<p>Testoor does not count a claim that the run did not reach as a claim that failed. Nothing is known of it, so it is counted under its own verdict, and not as a failure or as a success. The test that stopped is named, and the run ends with the number 1, but the claim is not called false.</p>
+<p>Testoor does not count a claim that only a person can judge as true while no person has judged it, or as false. It waits, and the record says so in each run, until a run is given a person's verdict on it.</p>
+<p>Testoor does not add the five counts into one score, or into a share of the claims. A run of 99 claims kept and one claim not reached is not a run of 99 per cent: it is a run in which one claim is not known.</p>
 <h2>The tests behind this chapter</h2>
 <p>What this chapter says of Testoor is checked by Testoor's own tests. Its stored verdicts are records of runs whose right verdicts a person decided once, and which each new build of Testoor, each new version of its program, must write again exactly. Among them are a claim that was true, a claim whose result was different, a claim inside a condition that the run did not enter, a test that stops before its end, and a test that never ends. A test of Testoor's core, the main part of its program, checks the mark that a test prints for a claim that a person judges. All 187 tests of the core passed on 2 December 2026, at commit 336b660ce of Softanza's library, the collection of ready-made code that holds Testoor's own code.</p>
 <h2>Where the usual way is better</h2>
@@ -2057,9 +2057,9 @@ exit 0
 </code></pre>
 <p><em>Run on 20 December 2026, with Haro's files at commit 854f02b: printed as shown, <code>…</code> marking what the page leaves out.</em>
 In words: each of the four claims was true, and Testoor ends with the number 0.</p>
-<h2>What I chose not to do</h2>
-<p>I refused to give Testoor a command that copies the result that the program gave into the test, as its new result expected. Such a command makes every claim true in one step, and each claim that it corrects then checks only that the program keeps giving what it gave. The decision between the program and the test is yours.</p>
-<p>I refused to compute the two results in Testoor. Testoor shows what the test printed under the claim, and only what it printed: a value that Testoor computed itself could differ from the one that the test compared.</p>
+<h2>The choices of the design</h2>
+<p>Testoor has no command that copies the result that the program gave into the test, as its new result expected. Such a command makes every claim true in one step, and each claim that it corrects then checks only that the program keeps giving what it gave. The decision between the program and the test is yours.</p>
+<p>Testoor does not compute the two results. Testoor shows what the test printed under the claim, and only what it printed: a value that Testoor computed itself could differ from the one that the test compared.</p>
 <h2>The tests behind this chapter</h2>
 <p>What this chapter says of Testoor is checked by Testoor's own tests. A test of Testoor's core, the main part of its program, checks <code>--values</code>: "a claim that diverged carries the two results its test printed, written only when asked". It gives Testoor the lines of a run in which a test printed <code>expected: 6</code> and <code>got: 10</code> under a claim whose result was different. Then it checks that the claim carries the two results, and that the record shows them only when the run asks for them. All 187 tests of the core passed on 2 December 2026, at commit 336b660ce of Softanza's library, the collection of ready-made code that holds Testoor's own code.</p>
 <h2>Where the usual way is better</h2>
@@ -2221,9 +2221,9 @@ In words: on the colleague's program, the claim on the price cuts had a differen
 <h2>The parts a test does not run</h2>
 <p>The same holds for the parts of a program. The program of the introduction has two functions, and a test that computes only totals, such as the test <code>my-test/my_narrated.haro</code> of chapter 9, never runs <code>Largest()</code>. When it passes, it tells you nothing about <code>Largest()</code>. Part IV shows how Testoor lists the functions of a program and, for each, the tests that ran it.</p>
 <p>And a test that passed says what was true on the day it ran, of the program as it was that day. After a change, only a new run says whether its claims still hold.</p>
-<h2>What I chose not to do</h2>
-<p>I refused to put the word "success" in Testoor's record, or any word about the program as a whole. Testoor writes <code>KEPT</code>, the verdict of a test's claims: it says that the claims were true, and nothing more.</p>
-<p>I refused to sum up the tests of a program as a share of its lines. The first run of this chapter ran every line of both programs, and each has a mistake: a share of lines run would have been the same for both. Part IV gives, instead, the functions that the tests ran and those that they did not, by name.</p>
+<h2>The choices of the design</h2>
+<p>Testoor's record holds no word "success", and no word about the program as a whole. Testoor writes <code>KEPT</code>, the verdict of a test's claims: it says that the claims were true, and nothing more.</p>
+<p>Testoor does not sum up the tests of a program as a share of its lines. The first run of this chapter ran every line of both programs, and each has a mistake: a share of lines run would have been the same for both. Part IV gives, instead, the functions that the tests ran and those that they did not, by name.</p>
 <h2>The tests behind this chapter</h2>
 <p>What this chapter says of Testoor is checked by Testoor's own tests. Its stored verdicts and stored records are runs whose right verdicts a person decided once, and which each new build of Testoor, each new version of its program, must write again exactly. Among them are a test whose claims were all true and a run in which every test passed. A test of Testoor's core, the main part of its program, checks that a test which judged no claim is never <code>KEPT</code>: "A TOUR WITH NO CLAIM JUDGED NOTHING: it is unjudged whether it broke or finished, and a break still fails the run". All 187 tests of the core passed on 2 December 2026, at commit 336b660ce of Softanza's library, the collection of ready-made code that holds Testoor's own code.</p>
 <h2>Where the usual way is better</h2>
@@ -2396,10 +2396,10 @@ exit 2
 </code></pre>
 <p><em>Run on 20 December 2026, with Haro's files at commit 854f02b: printed as shown.</em></p>
 <p>Testoor refuses the run, and prints why: no such root, that is, no such folder. <code>FileNotFound</code> is the name of the error: no file or folder has that name.</p>
-<h2>What I chose not to do</h2>
-<p>I refused to let a test that never ends stop the run. Testoor stops the test at its deadline, names it <code>HUNG</code>, and writes the record of every test, the one that did not end among them.</p>
-<p>I refused to add the two numbers, the tests owned and the tests run, or to print one as a share of the other. The record prints both, and says that they are never added.</p>
-<p>I refused to leave out of the record a test that did not run. A test that Testoor could not read or start is counted as owned and named, and a test that a team leaves out is named. A count of the tests that passed, beside no count of the tests that did not run, says more than it knows.</p>
+<h2>The choices of the design</h2>
+<p>A test that never ends does not stop the run. Testoor stops the test at its deadline, names it <code>HUNG</code>, and writes the record of every test, the one that did not end among them.</p>
+<p>Testoor does not add the two numbers, the tests owned and the tests run, or print one as a share of the other. The record prints both, and says that they are never added.</p>
+<p>No test that did not run is left out of the record. A test that Testoor could not read or start is counted as owned and named, and a test that a team leaves out is named. A count of the tests that passed, beside no count of the tests that did not run, says more than it knows.</p>
 <h2>The tests behind this chapter</h2>
 <p>What this chapter says of Testoor is checked by Testoor's own tests. A test of Testoor's core, the main part of its program, checks that "a tour that cannot be read is named and not run; a refused run walks nothing": a test that cannot be read is named and not run, and a run that Testoor refuses runs no test. Others check the deadlines: a test that does not end in time is stopped at its deadline, and a test that prints nothing before its start deadline is counted as hung. Testoor's stored verdicts and stored records are runs whose right verdicts and records a person decided once, and which each new build of Testoor, each new version of its program, must write again exactly. They hold a test that never ends, a test that cannot be read, a run whose tests stopped, did not end or did not run, and a run that Testoor refuses, in both forms of the record. All 187 tests of the core passed on 2 December 2026, at commit 336b660ce of Softanza's library, the collection of ready-made code that holds Testoor's own code.</p>
 <h2>Where the usual way is better</h2>
@@ -2583,10 +2583,10 @@ In words: the same three claims true and one not reached, the same number at the
 <h2>Why one program matters</h2>
 <p>A person reads <code>3 kept, 1 unreached</code>; a program that checks changes reads <code>"exit":1</code>; an AI agent reads <code>"claims"</code>. All three read one judgement, made once by one program: the text names each claim that was not true, the JSON holds every claim, and both give the same counts and the same number.</p>
 <p>So each can check what the others were told. When an AI agent tells a person "the tests of my change pass", the person can read the record that the agent read, if the agent kept it, or run the same command and read the same record. And the program that checks the change reads the same number from the same record.</p>
-<h2>What I chose not to do</h2>
-<p>I refused to write a Testoor for each language. A test in any language prints its claims in Testoor's form, and the one program judges it; for a test written in Haro, Testoor does more, because it reads the test before the run.</p>
-<p>I refused to give an AI agent a record of its own. An agent reads the record that a person reads, as data, and a person can read what the agent was told.</p>
-<p>I refused to make the text the only form of the record, or the JSON the only form. A person should not have to read data, and a program should not have to read sentences.</p>
+<h2>The choices of the design</h2>
+<p>There is no Testoor for each language. A test in any language prints its claims in Testoor's form, and the one program judges it; for a test written in Haro, Testoor does more, because it reads the test before the run.</p>
+<p>An AI agent has no record of its own. An agent reads the record that a person reads, as data, and a person can read what the agent was told.</p>
+<p>The text is not the only form of the record, and neither is the JSON. A person should not have to read data, and a program should not have to read sentences.</p>
 <h2>The tests behind this chapter</h2>
 <p>What this chapter says of Testoor is checked by Testoor's own tests. Its stored verdicts are runs whose right verdicts a person decided once, and which each new build of Testoor, each new version of its program, must write again exactly; among them is a test written in Python that prints its claims in Testoor's form. A test of Testoor's core, the main part of its program, checks that "a self-describing tour is walked and judged end to end, with the exit the runner owns". In plain words: a test that describes its own claims, as the Python test does, is run from its first line to its last and judged, and the part of Testoor that starts the tests, its runner, gives the run its number. Testoor's stored records hold each run in both forms, the text and the JSON. All 187 tests of the core passed on 2 December 2026, at commit 336b660ce of Softanza's library.</p>
 <h2>Where the usual way is better</h2>
@@ -2708,9 +2708,9 @@ testoor graph: 4 nodes, 3 edges, complete
 <h2>What the picture answers</h2>
 <p>The picture answers two questions that a person who tests the program asks. The first: what does a test of one function run? A test of <code>Receipt()</code> runs three functions, <code>Receipt</code>, <code>Total</code> and <code>Largest</code>, since <code>Receipt</code> calls the other two; a test of <code>Largest()</code> runs <code>Largest</code> alone. The second: which tests can give another result after a change? A change to <code>Total()</code> can change the result of <code>Average()</code> and of <code>Receipt()</code>, the two functions that call it, so it concerns every test of one of the three.</p>
 <p>Chapter 19 shows which functions the tests of this program ran, and chapter 21 which tests a change concerns.</p>
-<h2>What I chose not to do</h2>
-<p>I refused to find the calls of a program by searching its text for names followed by parentheses. Testoor takes the graph from Haro's compiler, which reads the program as the computer reads it when it runs it: it knows which name is a function of the program, which is a function of Haro, and which is only a word between quotation marks, a text and not a call.</p>
-<p>I refused to let a call by a name that the program builds while it runs pass without a word. A function can take a word, such as <code>"Total"</code>, and call the function of that name: Haro cannot see from the code which function that is. The record then says that it is not complete, and why (chapter 20).</p>
+<h2>The choices of the design</h2>
+<p>Testoor does not find the calls of a program by searching its text for names followed by parentheses. Testoor takes the graph from Haro's compiler, which reads the program as the computer reads it when it runs it: it knows which name is a function of the program, which is a function of Haro, and which is only a word between quotation marks, a text and not a call.</p>
+<p>A call by a name that the program builds while it runs does not pass without a word. A function can take a word, such as <code>"Total"</code>, and call the function of that name: Haro cannot see from the code which function that is. The record then says that it is not complete, and why (chapter 20).</p>
 <h2>The tests behind this chapter</h2>
 <p>What this chapter says of Testoor is checked by Testoor's own tests. Testoor keeps earlier runs with the output that a person once checked as right, and each time its program is built again from its code, it must print that output again exactly. Among them are three graphs made from what Haro listed: one of functions and methods with their calls, and two in which a function calls another by a name built while the program runs. Such a function is left open: the graph cannot follow its calls (chapter 20). A test of Testoor's core, the main part of its program, checks that a record with an open function is not complete and names the cause. All 188 tests of the core passed on 2 December 2026, at commit b707d1d8e of Softanza's library, the collection of ready-made code that holds Testoor's own code.</p>
 <h2>Where the usual way is better</h2>
@@ -2875,9 +2875,9 @@ owned 2 tours, run 2 (two figures, never summed)
 </tbody>
 </table>
 <p>The report names <code>Receipt()</code>, the function that no tour ran, with its line and its callers. A percentage of the lines that ran would have given one number for the whole program, and <code>Receipt()</code> would have been in it as one line among the others.</p>
-<h2>What I chose not to do</h2>
-<p>I refused to give a percentage of the program that the tours ran. A percentage says how much and not what: two runs that leave out two different functions can give the same number. Testoor names each function that no tour ran.</p>
-<p>I refused to place the probes in a folder that Git keeps, where a team's own files are. A probe changes a file, and a change that a test makes to the program it tests must never reach the program that the team uses. Testoor refuses such a folder, such as Haro's (chapter 9), unless it makes the copy itself, with <code>--into</code>; a folder that no repository holds is probed where it stands, as a copy that its owner made.</p>
+<h2>The choices of the design</h2>
+<p>Testoor gives no percentage of the program that the tours ran. A percentage says how much and not what: two runs that leave out two different functions can give the same number. Testoor names each function that no tour ran.</p>
+<p>Testoor does not place the probes in a folder that Git keeps, where a team's own files are. A probe changes a file, and a change that a test makes to the program it tests must never reach the program that the team uses. Testoor refuses such a folder, such as Haro's (chapter 9), unless it makes the copy itself, with <code>--into</code>; a folder that no repository holds is probed where it stands, as a copy that its owner made.</p>
 <h2>The tests behind this chapter</h2>
 <p>What this chapter says of Testoor is checked by Testoor's own tests. Testoor keeps earlier runs with the output that a person once checked as right, and each time its program is built again from its code, it must print that output again exactly. Among them are a program with a probe placed in each function and no line moved, and two reports: one of a small program, and one with a function that no tour ran and others whose calls the graph cannot follow. A test of Testoor's core, the main part of its program, checks the copy that <code>--into</code> makes: every file but the history of a repository, never inside the folder that it copies, never over a folder that holds files. All 188 tests of the core passed on 2 December 2026, at commit b707d1d8e of Softanza's library, the collection of ready-made code that holds Testoor's own code.</p>
 <h2>Where the usual way is better</h2>
@@ -3025,9 +3025,9 @@ testoor recall: 2 tour(s) ran 4 function(s) of the graph's 5, …; the graph is 
 <p>The second tour, the test of <code>Average()</code>, ran two functions, and the graph reaches both: <code>Average</code>, which its code names, and <code>Total</code>, which <code>Average</code> calls. Nothing is missed.</p>
 <p>At the top, <code>entries</code> gives the same function for the whole run: <code>Largest</code>, which one function of the graph calls, <code>Receipt</code> (<code>"callers":1</code>), and which one tour entered by a call that the graph did not show (<code>"tours":1</code>). And the line for a person ends on what this means for a choice of tours. <code>impact</code> is the command of Testoor that chooses the tours that a change concerns (chapter 21): since the graph is not complete, it chooses every tour, whatever the comparison says.</p>
 <p>What is the comparison for, then? It names two functions: <code>Ask</code>, where the graph cannot see, and <code>Largest</code>, which the run reached through it. A team that reads them can write the call with the function's name, as <code>Receipt()</code> does, and the graph is complete again; the choice of tours after a change then narrows again.</p>
-<h2>What I chose not to do</h2>
-<p>I refused to guess which function a name built while the program runs calls. A guess could leave out the one function that it got wrong, and a choice of tours made from it would leave out a tour with it. Testoor's record of the graph says that it is not complete, and why, and every choice made from it takes every tour (chapter 21).</p>
-<p>I refused to take the run as the graph. A run shows the calls that one run made, with its inputs: <code>Ask("Total", …)</code> calls another function than <code>Ask("Largest", …)</code>. Testoor keeps the two records apart, and compares them.</p>
+<h2>The choices of the design</h2>
+<p>Testoor does not guess which function a name built while the program runs calls. A guess could leave out the one function that it got wrong, and a choice of tours made from it would leave out a tour with it. Testoor's record of the graph says that it is not complete, and why, and every choice made from it takes every tour (chapter 21).</p>
+<p>Testoor does not take the run as the graph. A run shows the calls that one run made, with its inputs: <code>Ask("Total", …)</code> calls another function than <code>Ask("Largest", …)</code>. Testoor keeps the two records apart, and compares them.</p>
 <h2>The tests behind this chapter</h2>
 <p>What this chapter says of Testoor is checked by Testoor's own tests. Testoor keeps earlier runs with the output that a person once checked as right, and each time its program is built again from its code, it must print that output again exactly. Among them are two graphs in which a function calls by a name built while the program runs and is left open, and a comparison of a run with its graph in which a tour ran beyond what its names reach. A test of Testoor's core, the main part of its program, checks the comparison: "A TOUR RUNS WHAT ITS NAMES REACH, AND WHAT IT RAN BEYOND THAT IS MISSED: the entry is the one no ran caller calls". All 188 tests of the core passed on 2 December 2026, at commit b707d1d8e of Softanza's library, the collection of ready-made code that holds Testoor's own code.</p>
 <p>The comparison was also run on Softanza's library itself, on 27 November 2026, with 47 of its tests (Testoor's protocol, the document that describes its records, version 3, section 6.10). Of the pairs of a tour and a function that it ran, 839 went through a call that the library's graph does not hold: in each, a function was called by a name built while the library ran, or by the name of a method that the graph cannot follow. So the library's graph says that it is not complete.</p>
@@ -3158,9 +3158,9 @@ testoor impact: selected 2 of 2 tours; …; the record is not complete, so every
 </tbody>
 </table>
 <p>The test of <code>Average()</code> does not run <code>Largest()</code>, and Testoor selects it all the same. A graph that says it does not show every call cannot say which tours a change cannot affect, so Testoor lists them all: where the graph says that it cannot follow a call, Testoor never guesses.</p>
-<h2>What I chose not to do</h2>
-<p>I refused to leave a tour out of the list on a graph that is not complete. A choice made from a graph that is missing calls could leave out the one tour that the change breaks. Testoor's record says that the graph is not complete, and the list then holds every tour.</p>
-<p>I refused to choose the tours by the files that they bring in, as Jest does. Every tour of the folder <code>shop</code> brings in the same file, <code>prices.haro</code>, and a choice by files would run all three after any change to it. Testoor chooses by function.</p>
+<h2>The choices of the design</h2>
+<p>Testoor leaves no tour out of the list on a graph that is not complete. A choice made from a graph that is missing calls could leave out the one tour that the change breaks. Testoor's record says that the graph is not complete, and the list then holds every tour.</p>
+<p>Testoor does not choose the tours by the files that they bring in, as Jest does. Every tour of the folder <code>shop</code> brings in the same file, <code>prices.haro</code>, and a choice by files would run all three after any change to it. Testoor chooses by function.</p>
 <h2>The tests behind this chapter</h2>
 <p>What this chapter says of Testoor is checked by Testoor's own tests. Testoor keeps earlier runs with the output that a person once checked as right, and each time its program is built again from its code, it must print that output again exactly. Among them are five choices of tours: one by the names that a tour's code calls; one in which an open function makes the choice take every tour; one made from a change as Git prints it; one in which a changed line stands in no function, which takes every tour; and one in which a changed line that holds only a note changes nothing, while a line written like a note inside a text is code. A test of Testoor's core, the main part of its program, checks that "a complete graph selects by name; an incomplete one selects every tour". All 188 tests of the core passed on 2 December 2026, at commit b707d1d8e of Softanza's library, the collection of ready-made code that holds Testoor's own code.</p>
 <p>The choice was also measured on Softanza's library itself, on 27 November 2026, with 47 of its tests and three mistakes put into copies of the library on purpose (Testoor's protocol, the document that describes its records, version 3, section 6.10). Counted mistake by mistake, the three changed the result of a tour 38 times. In 18 of the 38, the lines of the library's graph alone would have chosen that tour, and in the other 20 they would have left it out: a choice made from those lines alone would have missed 20 of the 38. The library's graph says that it is not complete, so Testoor chose every tour, and the 38 were among them.</p>
@@ -3288,9 +3288,9 @@ testoor varies: 5 of 17 functions can make two runs differ (3 by chance, 3 by th
 <h2>In a program of 189 functions</h2>
 <p>Testoor's protocol, the document that describes its records, gives the same command run on Aicha, Softanza's AI agent, a program written in Haro, on 2 December 2026 (version 3, section 6.19; Aicha at its commit 91c45df, Haro at its commit 31ffd05). 52 of Aicha's 189 functions can make two runs differ: 43 by a file, 19 by the clock, 22 by code loaded while it runs, and none by chance; a function can vary in more than one way, so the three counts add up to more than 52. The longest chain has eight calls, from the function that replies to a person, <code>Talk</code>, to <code>LoadEngine</code>, which loads more code while Aicha runs. 51 more may vary: their first fact is that they write a global or print, and among them <code>ReadKnowFile</code> reads a file that the facts do not name.</p>
 <p>A person who reads those 189 functions one by one would have to follow every call of each. On that day, Testoor followed them in half a second.</p>
-<h2>What I chose not to do</h2>
-<p>I refused to mark a function as safe because the checker did not mark it. The checker looks at each function's own lines; a function that calls a marked one varies as much as it does, and Testoor names it, with the chain that shows why.</p>
-<p>I refused to claim more than the facts give. The checker gives one reason for each function, the first that it meets. A function whose first reason is that it writes a global may also read a file; Testoor counts it as one that may vary, apart from those that can.</p>
+<h2>The choices of the design</h2>
+<p>Testoor does not mark a function as safe because the checker did not mark it. The checker looks at each function's own lines; a function that calls a marked one varies as much as it does, and Testoor names it, with the chain that shows why.</p>
+<p>Testoor claims no more than the facts give. The checker gives one reason for each function, the first that it meets. A function whose first reason is that it writes a global may also read a file; Testoor counts it as one that may vary, apart from those that can.</p>
 <h2>The tests behind this chapter</h2>
 <p>What this chapter says of Testoor is checked by Testoor's own tests. A test of Testoor's core, the main part of its program, checks the following of the calls: "the facts followed on the graph: every caller varies, by what, through which chain". All 188 tests of the core passed on 2 December 2026, at commit b707d1d8e of Softanza's library, the collection of ready-made code that holds Testoor's own code. Testoor's clock file in Haro has a test of its own in the same library, <code>base/test/testoor/testoor_clock_face_narrated.haro</code>: 25 claims, all true, at commit cf49a1eca.</p>
 <h2>Where the usual way is better</h2>
@@ -3394,9 +3394,9 @@ SCENARIO: Three throws on a clock moved by steps
 </code></pre>
 <p><em>Run on 20 December 2026, with Haro's files at commit 854f02b: printed as shown.</em></p>
 <p><code>[testoor clock stepped]</code> is the line that <code>ClockTo()</code> prints, and <code>[PASS]</code> is what the test prints after a claim that was true. Testoor reads the line <code>[testoor clock stepped]</code> as what the test controls, and keeps it in its record of the run, the account that it writes of each run, when the run is made with the program's graph, the record of which function calls which (chapter 18): chapter 26 uses it to see which tests set the clock.</p>
-<h2>What I chose not to do</h2>
-<p>I refused to change the computer's clock for a test. The computer's clock serves every program running on it; a test that moved it would move them all. The clock file is the program's own clock, and a test sets it for its own run.</p>
-<p>I refused to let the clock move by itself in a test that steps it. A stepped clock moves only at <code>ClockTick()</code>, at <code>ClockAdvance()</code>, and at a jump that the test writes before the run (chapter 25): a test that measures a duration measures the steps that it made, and not how fast the computer was that day.</p>
+<h2>The choices of the design</h2>
+<p>A test does not change the computer's clock. The computer's clock serves every program running on it; a test that moved it would move them all. The clock file is the program's own clock, and a test sets it for its own run.</p>
+<p>In a test that steps the clock, the clock does not move by itself. A stepped clock moves only at <code>ClockTick()</code>, at <code>ClockAdvance()</code>, and at a jump that the test writes before the run (chapter 25): a test that measures a duration measures the steps that it made, and not how fast the computer was that day.</p>
 <h2>The tests behind this chapter</h2>
 <p>What this chapter says of the clock file is checked by its own test in Softanza's library, the collection of ready-made code that holds Testoor's code, <code>base/test/testoor/testoor_clock_face_narrated.haro</code>: a stepped clock moves only when it is moved, a frozen clock gives one time at every call, and a live one reads Haro's clock again. Its 25 claims were all true on 2 December 2026, at commit cf49a1eca, judged by Testoor. Testoor's core, the main part of its program, keeps the clock of a test written with the library itself, and its tests check the same behaviour there, among them "a clock that is not stepped refuses to tick, to advance, and to be skewed"; all 188 passed at commit b707d1d8e.</p>
 <h2>Where the usual way is better</h2>
@@ -3509,9 +3509,9 @@ print Throw()
 </code></pre>
 <p><em>Run on 20 December 2026, with Haro's files at commit 854f02b: what it printed changes from one run to the next, and the page leaves it out.</em></p>
 <p>Compare the two runs on your screen. When no seed is written down, Haro takes its starting number from the time at which the run begins, counted in whole seconds: two runs a second or more apart start from different numbers, and so almost always throw differently; two runs started within the same second throw the same. Nothing in the program or in a test says from which number a run started. Chapter 26 shows how Testoor lists a test that reaches chance and sets no seed.</p>
-<h2>What I chose not to do</h2>
-<p>I refused to let a test that chooses at random run without saying from which number. <code>Seed()</code> prints the seed, and Testoor keeps it in the record of the run, beside the claims: a failure found with the seed 7 is found again with the seed 7.</p>
-<p>I refused to count the same throws at two runs as proof that a test controls chance. Two runs started a moment apart can agree, because Haro took the same starting number from the time both times; Testoor counts a test as controlling chance when the test itself names the seed.</p>
+<h2>The choices of the design</h2>
+<p>A test that chooses at random does not run without saying from which number. <code>Seed()</code> prints the seed, and Testoor keeps it in the record of the run, beside the claims: a failure found with the seed 7 is found again with the seed 7.</p>
+<p>Testoor does not count the same throws at two runs as proof that a test controls chance. Two runs started a moment apart can agree, because Haro took the same starting number from the time both times; Testoor counts a test as controlling chance when the test itself names the seed.</p>
 <h2>The tests behind this chapter</h2>
 <p>What this chapter says of the seed is checked by the test of the clock file in Softanza's library, the collection of ready-made code that holds Testoor's code, <code>base/test/testoor/testoor_clock_face_narrated.haro</code>: the same seed gives the same three random numbers. Its 25 claims were all true on 2 December 2026, at commit cf49a1eca, judged by Testoor. Testoor's core, the main part of its program, checks the same for the tests written with Softanza's library: "a seed names the draw: the same seed picks the same tick, anywhere", a tick being one step of the clock of chapter 23; all 188 of its tests passed at commit b707d1d8e.</p>
 <h2>Where the usual way is better</h2>
@@ -3638,9 +3638,9 @@ exit 0
 </code></pre>
 <p><em>Run on 20 December 2026, with Haro's files at commit 854f02b: printed as shown, <code>…</code> marking what the page leaves out.</em></p>
 <p><code>KEPT</code>, on the line of a test, says that it ran to its end with each of its claims true; <code>1 stops</code> is Testoor's count of the steps of a test, which it calls stops, and has nothing to do with a worker that stopped. The clock started at 1000 milliseconds and jumped by 60,000; it moves by 250 only at a tick, and this test makes none, so the throw is stamped at 61,000, at every run.</p>
-<h2>What I chose not to do</h2>
-<p>I refused to interrupt a run at a moment that Testoor chooses while the program runs. An interruption that comes when it comes makes a failure that cannot be repeated. A test writes each interruption before the program runs, with the step where it falls, or with a seed (chapter 24) from which the clock file chooses that step when the test writes it, and the record keeps it.</p>
-<p>I refused to let an interruption fall twice. The clock gives each interruption back once, at its tick; a program that asks again at the next tick is told nothing more.</p>
+<h2>The choices of the design</h2>
+<p>Testoor does not interrupt a run at a moment that it chooses while the program runs. An interruption that comes when it comes makes a failure that cannot be repeated. A test writes each interruption before the program runs, with the step where it falls, or with a seed (chapter 24) from which the clock file chooses that step when the test writes it, and the record keeps it.</p>
+<p>An interruption does not fall twice. The clock gives each interruption back once, at its tick; a program that asks again at the next tick is told nothing more.</p>
 <h2>The tests behind this chapter</h2>
 <p>What this chapter says of interruptions is checked by the test of the clock file in Softanza's library, the collection of ready-made code that holds Testoor's code, <code>base/test/testoor/testoor_clock_face_narrated.haro</code>: an interruption falls due at its tick, once, and a jump moves the stepped clock at once. Its 25 claims were all true on 2 December 2026, at commit cf49a1eca, judged by Testoor. Testoor's core, the main part of its program, checks the same for the library's clock: "weather falls due once, at its tick, and the guard's table of ticks holds", a guard being what Softanza's library calls one of its own tests; all 188 of its tests passed at commit b707d1d8e.</p>
 <h2>Where the usual way is better</h2>
@@ -3776,9 +3776,9 @@ testoor varies: 5 of 17 functions can make two runs differ (3 by chance, 3 by th
 </tbody>
 </table>
 <p>A test that sets the clock and the seed it depends on is a test whose run can be repeated: the same run, and the same evidence, on the same system, whenever it is asked for.</p>
-<h2>What I chose not to do</h2>
-<p>I refused to wait for a test to fail before naming what it depends on. The first test above has passed at every run so far; Testoor lists it from what it reached and what it set, not from what it did.</p>
-<p>I refused to count a test as setting what Testoor has no line for. Testoor's record holds a line for the seed and a line for the clock, which a test prints to say what it set. A tour that reaches a file, what a person types, another program or code loaded while running is always listed, with the reason that nothing it prints sets them.</p>
+<h2>The choices of the design</h2>
+<p>Testoor does not wait for a test to fail before naming what it depends on. The first test above has passed at every run so far; Testoor lists it from what it reached and what it set, not from what it did.</p>
+<p>Testoor does not count a test as setting something for which Testoor has no line. Testoor's record holds a line for the seed and a line for the clock, which a test prints to say what it set. A tour that reaches a file, what a person types, another program or code loaded while running is always listed, with the reason that nothing it prints sets them.</p>
 <h2>The tests behind this chapter</h2>
 <p>What this chapter says of Testoor is checked by Testoor's own tests. A test of Testoor's core, the main part of its program, checks the list: "a tour that reaches the clock and sets none is named; a seed it set controls chance". All 188 tests of the core passed on 2 December 2026, at commit b707d1d8e of Softanza's library, the collection of ready-made code that holds Testoor's own code. Testoor's protocol, the document that describes its records, records the same list for a small program of four functions and three tests in that library, on 2 December 2026 (version 3, section 6.19): the test of two dice that set no seed and no clock was named for both, and the same test with a seed and a stepped clock for neither.</p>
 <h2>Where the usual way is better</h2>
@@ -3977,9 +3977,9 @@ testoor property: total_property held on 15 of 15 inputs, every value of the dom
 </table>
 <p>A team does not need grade 4 everywhere. A gate can ask for a grade over the functions that a change reaches, which Testoor finds on the graph (chapter 21). The manifest, the file that tells <code>testoor run</code> what to run (chapter 16), can carry a floor, the lowest grade it accepts, written <code>"floor":{"min_grade":"exhausted","over":"impact"}</code>, beside the record of the functions that the change reaches; a run in which one of those functions stands below the floor fails (Testoor's protocol, the document that describes its records, <code>base/testoor/TESTOOR_PROTOCOL_3.md</code> in Softanza's library, section 5.2). A team asks for grade 4 where a mistake would cost most, such as the computing of a price, and accepts grade 2 elsewhere.</p>
 <p>A floor reads the grades that the run's own tours give. A tour gives grades 3 and 4 when its test tries many inputs inside its own run, as a test that loads Softanza's library does (chapter 28). <code>testoor property</code>, which runs the test once for each input, writes its grade in its own record, which a floor does not read. So in a run, the tests of this chapter reach grade 2 at most; a gate that asks for grade 4 of them reads the record of <code>testoor property</code> itself.</p>
-<h2>What I chose not to do</h2>
-<p>I refused to give one figure for the whole program. A share of lines run puts <code>Receipt()</code>, which ran under a wrong claim, and <code>Total()</code>, run by a test whose claim was true, in the same count. Testoor gives each function its grade, and a person reads which ones stand low.</p>
-<p>I refused to let a grade say more than its evidence. Grade 4 covers every input inside the limit; a list of four items is outside it, and the grade says nothing of it.</p>
+<h2>The choices of the design</h2>
+<p>Testoor gives no single figure for the whole program. A share of lines run puts <code>Receipt()</code>, which ran under a wrong claim, and <code>Total()</code>, run by a test whose claim was true, in the same count. Testoor gives each function its grade, and a person reads which ones stand low.</p>
+<p>A grade says no more than its evidence. Grade 4 covers every input inside the limit; a list of four items is outside it, and the grade says nothing of it.</p>
 <h2>The tests behind this chapter</h2>
 <p>Testoor's own tests check what this chapter says of it. Among the earlier runs that Testoor keeps with the output a person once checked as right, and must print again exactly each time its tests run, are runs whose grades go from <code>named</code> to <code>exhausted</code>. The tests of Testoor's core, the main part of its program, include "a property walked one run per input: every list of up to three items of 0 or 1, fifteen of them, is grade 4". All 195 tests of the core passed on 3 December 2026, at commit 756f13669 of Softanza's library, the collection of ready-made code that holds Testoor's own code, kept in a repository of its own.</p>
 <h2>Where the usual way is better</h2>
@@ -4190,9 +4190,9 @@ testoor property: largest_first_property held on 200 inputs, seed 5: grade 3, ge
 </code></pre>
 <p><em>Run on 20 December 2026, with Haro's files at commit 854f02b: printed as shown, <code>…</code> marking what the page leaves out.</em></p>
 <p>The claim held on all 200 lists: grade 3, which Testoor's record calls <code>generalised</code> (chapter 27). <code>"exhaustive":false</code> says that Testoor did not try every list of the domain. Grade 3 says that no list among the 200 refuted the claim, and no more: the domain holds about 14,000,000,000,000,000 lists, too many for Testoor to count, so its record gives no <code>"of"</code>.</p>
-<h2>What I chose not to do</h2>
-<p>I refused to report the first list that failed as the result for a person to read. The eleventh list was <code>[-14]</code>; with the seed 42, the thirteenth was a list of four price cuts. Testoor shrinks each to <code>[-1]</code>, which holds the mistake and nothing else, and keeps both in its record, with the seed, so the same command makes the same lists and ends on the same list again.</p>
-<p>I refused to let each programming language shrink in its own way. The candidates come from Testoor's core, in its order, whatever language the test is written in: a test written in Haro that loads nothing of Softanza's library gets the same inputs and the same shrink as a test that loads it (Testoor's protocol, version 3, section 4.7).</p>
+<h2>The choices of the design</h2>
+<p>Testoor does not report the first list that failed as the result for a person to read. The eleventh list was <code>[-14]</code>; with the seed 42, the thirteenth was a list of four price cuts. Testoor shrinks each to <code>[-1]</code>, which holds the mistake and nothing else, and keeps both in its record, with the seed, so the same command makes the same lists and ends on the same list again.</p>
+<p>The shrinking is the same in every programming language. The candidates come from Testoor's core, in its order, whatever language the test is written in: a test written in Haro that loads nothing of Softanza's library gets the same inputs and the same shrink as a test that loads it (Testoor's protocol, version 3, section 4.7).</p>
 <h2>The tests behind this chapter</h2>
 <p>Testoor's own tests check what this chapter says of it. The tests of Testoor's core check how a claim over many inputs is run, among them "a property that fails on one list is refuted by it, and no simpler list fails" and "a refuted property keeps the input as it was found, before the shrink, beside the counterexample"; others check the order of the candidates of a shrink, list by list and number by number. All 195 tests of the core passed on 3 December 2026, at commit 756f13669 of Softanza's library, the collection of ready-made code that holds Testoor's own code. The input file has a test of its own in the same library, <code>base/test/testoor/testoor_input_narrated.haro</code>, which reads numbers, texts, lists within lists and the signs of a text: its 14 claims were all true on 2 December 2026, at commit 7566bfd38.</p>
 <h2>Where the usual way is better</h2>
@@ -4369,9 +4369,9 @@ exit: 0
 </code></pre>
 <p><em>Run on 20 December 2026, with Haro's files at commit 854f02b: printed as shown, <code>…</code> marking what the page leaves out.</em></p>
 <p>All thirty-six: grade 4. For every pair of steps from 1 to 6, the worker is started again once for each stop.</p>
-<h2>What I chose not to do</h2>
-<p>I refused to sample a domain that can be tried whole. When the domain holds no more values than Testoor is asked to try, it tries every one, and, when the claim held on each, says so, <code>"exhaustive":true</code>; a draw at random could miss the empty list, the one that failed above.</p>
-<p>I refused to let a limit cover more than what is tried. <code>testoor exhaust</code> refuses a limit of more than 4,096 schedules, and a depth above 6, rather than try some of the schedules: a grade 4 that rests on a part of the schedules would say more than its evidence.</p>
+<h2>The choices of the design</h2>
+<p>Testoor does not sample a domain that can be tried whole. When the domain holds no more values than Testoor is asked to try, it tries every one, and, when the claim held on each, says so, <code>"exhaustive":true</code>; a draw at random could miss the empty list, the one that failed above.</p>
+<p>A limit covers no more than what is tried. <code>testoor exhaust</code> refuses a limit of more than 4,096 schedules, and a depth above 6, rather than try some of the schedules: a grade 4 that rests on a part of the schedules would say more than its evidence.</p>
 <h2>The tests behind this chapter</h2>
 <p>Testoor's own tests check what this chapter says of it. Two tests of Testoor's core, the main part of its program, check the two commands: "a property walked one run per input: every list of up to three items of 0 or 1, fifteen of them, is grade 4", and "exhausted when every schedule is walked and kept; else the first counterexample, the smallest". All 195 tests of the core passed on 3 December 2026, at commit 756f13669 of Softanza's library, the collection of ready-made code that holds Testoor's own code. A test that loads Softanza's library holds a mistake written on purpose, two stops at one step counted as one; on 29 November 2026, at commit 69474e187 of Softanza's library, it gave 30 of 36 schedules kept, and its correction 36 of 36 (Testoor's protocol, the document that describes its records, version 3, section 6.17).</p>
 <h2>Where the usual way is better</h2>
@@ -4531,9 +4531,9 @@ testoor varies: 0 of 4 functions can make two runs differ (); 0 may, the facts g
 <p>A proof is a claim established for every input, from the text of the program, without a run. The first result above is a proof of a narrow kind: a line that fails for every input. The second is a search, for every input at once, of the sources and effects that the checker knows. Neither says whether <code>Total()</code> adds correctly; tests say that, for the inputs they give, and chapters 27 to 29 grade how many.</p>
 <p>Haro's design goes further, with two words written on a function. A function declared <code>total</code>, the word and not the function <code>Total()</code>, is one that the checker would prove to end: no <code>while</code>, loops only over a list or a range known before they start, no function calling itself, and calls only to functions declared <code>total</code> too. A function declared with <code>uses</code> names the outside things that it may touch, and the checker would prove that it touches no other; with <code>uses</code> built, a function that the checker accepts with no <code>uses</code> is proved to reach nothing outside the program, and so is every function it calls. Both are designed, decided by Haro's author in Haro's charter, <code>doc/CHARTER.md</code> in Haro's repository, ruling D56: a function written that way would carry its proof with it.</p>
 <p>Testoor is designed to keep such a proof as grade 5, <code>proved</code> (chapter 27): a claim proved for every input, kept with the exact bytes of the code that it proves, so that, once the code changes, the proof no longer counts.</p>
-<h2>What I chose not to do</h2>
-<p>I refused to let Testoor check a proof. A proof is a checker's work, Haro's or another prover's; Testoor is designed to keep what the checker established, with the code that it was about, and a proof of other bytes is not kept.</p>
-<p>I refused to call a function proved because its tests passed. Grade 4 tried every input inside a limit; grade 5 needs no limit, and no run gives it.</p>
+<h2>The choices of the design</h2>
+<p>Testoor does not check a proof. A proof is a checker's work, Haro's or another prover's; Testoor is designed to keep what the checker established, with the code that it was about, and a proof of other bytes is not kept.</p>
+<p>A function is not called proved because its tests passed. Grade 4 tried every input inside a limit; grade 5 needs no limit, and no run gives it.</p>
 <h2>The tests behind this chapter</h2>
 <p>Testoor's own tests check what this chapter says of Testoor, and Haro's own tests, in Haro's repository, check what its checker names. A test of Testoor's core, the main part of its program, checks that Testoor follows the checker's facts along the graph: "the facts followed on the graph: every caller varies, by what, through which chain". All 195 tests of the core passed on 3 December 2026, at commit 756f13669 of Softanza's library, the collection of ready-made code that holds Testoor's own code.</p>
 <h2>Where the usual way is better</h2>
@@ -4684,9 +4684,9 @@ testoor mutate: 3 mutant(s): 2 killed, 1 survived, 0 inert, 0 unreached, 0 unjud
 </code></pre>
 <p><em>Run on 20 December 2026, with Haro's files at commit 854f02b: printed as shown, <code>…</code> marking what the page leaves out.</em></p>
 <p>The mistake in <code>Average()</code> survived. With it switched on, <code>Average([0, 1])</code> gives <code>1 - 0.5</code>, which is 0.5 again: for this one list, the right result and Testoor's wrong one are the same number, and the test passes on both. Another mistake in <code>Average()</code>, such as giving the total, 1, would fail this test; the survivor says only that this one example gives the same number with Testoor's mistake and without it. The mistake in <code>Total()</code> did not survive: on <code>[0, 1]</code>, the wrong <code>Total()</code> gives <code>1 - 1</code>, which is 0, and the average becomes 0. Testoor writes each survivor in its record, <code>thin.mutation.json</code>, as a finding: a warning that names the function, its file and its line (Testoor's protocol, the document that describes its records, version 3, section 6.11).</p>
-<h2>What I chose not to do</h2>
-<p>I refused to rewrite a person's own folder. <code>testoor mutants</code> refuses to write into a folder kept under git, a tool that keeps the saved states of a folder's files, unless <code>testoor probe --into</code> made it, as here: every file of such a copy was written by Testoor.</p>
-<p>I refused to judge a mistake with a tour that gives another verdict even with no mistake switched on: its change of verdict would say nothing of the mistake, and Testoor uses it to judge none.</p>
+<h2>The choices of the design</h2>
+<p>Testoor does not rewrite a person's own folder. <code>testoor mutants</code> refuses to write into a folder kept under git, a tool that keeps the saved states of a folder's files, unless <code>testoor probe --into</code> made it, as here: every file of such a copy was written by Testoor.</p>
+<p>Testoor does not judge a mistake with a tour that gives another verdict even with no mistake switched on: its change of verdict would say nothing of the mistake, and Testoor uses it to judge none.</p>
 <h2>The tests behind this chapter</h2>
 <p>Testoor keeps earlier runs, each with the output a person checked as right, and must give that output again each time its tests run; one is a program of five functions with mistakes put in it, walked on Haro, whose plan, copy and record of mutants are kept that way. All 195 tests of Testoor's core, the main part of its program, passed on 3 December 2026, at commit 756f13669 of Softanza's library. On the library itself, on 29 November 2026, Testoor put 49 mistakes in 40 functions that many functions call and few tours ran, some functions having more than one <code>return</code>: 39 were found, 2 survived, 1 was inert, and 7 stood on lines that no run reached, in functions that ran by another path; a test written for the two survivors found them the same day (Testoor's protocol, version 3, section 6.11).</p>
 <h2>Where the usual way is better</h2>
@@ -4981,9 +4981,9 @@ testoor property: three_ways_fixed held on 200 inputs, seed 5: grade 3, generali
 </code></pre>
 <p><em>Run on 20 December 2026, with Haro's files at commit 854f02b: printed as shown, <code>…</code> marking what the page leaves out.</em></p>
 <p>Every run kept its claims, on all two hundred lists: grade 3, a claim true on many inputs (chapter 27), and not one expected result was written.</p>
-<h2>What I chose not to do</h2>
-<p>I refused to write the check by hand for each operation. Testoor writes it from the graph, for every operation that it finds in three ways whose methods take no parameter, so an operation added to the class tomorrow, with names of the same pattern, is checked once the graph and the test are written again.</p>
-<p>I refused to walk a triple whose result changes from one call to the next. An operation whose name holds <code>random</code> or <code>shuffle</code> gives another result at each call, so its three ways cannot agree, and Testoor names it in its record as of chance instead of walking it.</p>
+<h2>The choices of the design</h2>
+<p>The check is not written by hand for each operation. Testoor writes it from the graph, for every operation that it finds in three ways whose methods take no parameter, so an operation added to the class tomorrow, with names of the same pattern, is checked once the graph and the test are written again.</p>
+<p>Testoor does not walk a triple whose result changes from one call to the next. An operation whose name holds <code>random</code> or <code>shuffle</code> gives another result at each call, so its three ways cannot agree, and Testoor names it in its record as of chance instead of walking it.</p>
 <h2>The tests behind this chapter</h2>
 <p>A test of Testoor's core, the main part of its program, checks "a tour walked once per input: every triple on the input testoor property gives, compared with the function named"; Testoor also keeps, with output a person checked as right, the excursions of a small program written for that purpose, five triples of which two are walked. All 195 tests of the core passed on 3 December 2026, at commit 756f13669 of Softanza's library, the collection of ready-made code that holds Testoor's own code. On the library itself, on 29 November 2026, Testoor found 139 operations written in three ways in 40 classes and walked 77 of them, those that take no parameter, are not of chance and have a domain: 1,515 claims. 65 of the 77 held every relation on every input; the test names the 12 others with their inputs, two of them refusals by design and ten for the library's authors to decide (Testoor's protocol, the document that describes its records, in its version 3, section 6.12).</p>
 <h2>Where the usual way is better</h2>
@@ -5109,9 +5109,9 @@ exit: 1
 <p>The counts are the same, one claim kept and one diverged, since both claims printed their lines; what changed is how the tour ended, and <code>BROKE</code> takes the place of the verdict at the head of the line.</p>
 <h2>Testoor's code, checked against the case</h2>
 <p>The run above changed the rules stored in the case, not Testoor. Testoor's code is checked against the case in two ways. A test of Testoor's core, the main part of its program, compares the reading rules for Haro written in Testoor's code with the rules stored in this case, so the code losing the rule <code>detail</code> fails that test. And the judge's code, which turns the lines and the rules into a verdict, judges every stored case at each run of Testoor's tests: a change to it that alters one verdict shows as a case that differs.</p>
-<h2>What I chose not to do</h2>
-<p>I refused to store a verdict that no person read. The first cases' expected files were written by an earlier version of the judge, and a person checked each with what the case was meant to show; the cases of version 2 of the protocol were written by hand from the protocol before any code. So says the golden harness, the part of Testoor's tests that reads the stored cases. A case whose verdict nobody read would keep the judge to its own mistakes.</p>
-<p>I refused to put the judge's code in a case. A case contains what the tour printed, the rules it was read with, as data, and the verdict, so the judge can be written again, in another language, and compared with the same cases.</p>
+<h2>The choices of the design</h2>
+<p>Testoor stores no verdict that no person read. The first cases' expected files were written by an earlier version of the judge, and a person checked each with what the case was meant to show; the cases of version 2 of the protocol were written by hand from the protocol before any code. So says the golden harness, the part of Testoor's tests that reads the stored cases. A case whose verdict nobody read would keep the judge to its own mistakes.</p>
+<p>A case holds none of the judge's code. A case contains what the tour printed, the rules it was read with, as data, and the verdict, so the judge can be written again, in another language, and compared with the same cases.</p>
 <h2>The tests behind this chapter</h2>
 <p>Testoor's own tests are this chapter's subject. Each time they run, the golden harness judges every case of <code>base/testoor/golden</code> in Softanza's library and compares 136 files of expected output, byte for byte. All 195 tests of the core passed on 3 December 2026, at commit 756f13669 of Softanza's library, among them the test that compares Testoor's reading rules for Haro with this case's. Testoor's protocol, in its version 3, section 6.21, records eight one-line mistakes put on purpose into the file of Testoor's judge, one at a time, on 3 December 2026: all eight were found, seven by the stored cases, each making 2 to 74 of the 136 stored files differ, and the eighth, a tour that ends with the exit code 1 and prints no ending text read as finished, by another test of the core.</p>
 <h2>Where the usual way is better</h2>
@@ -5191,7 +5191,7 @@ exit: 1
 <td>Introduction. Testing in the agentic era</td>
 <td><code>KEPT</code></td>
 <td style="text-align: right;">4 of 4</td>
-<td style="text-align: right;">1.2 s</td>
+<td style="text-align: right;">1.0 s</td>
 </tr>
 <tr>
 <td>1. Why the agentic era needs another way of programming</td>
@@ -5203,19 +5203,19 @@ exit: 1
 <td>2. A refinement, and the gate it must pass</td>
 <td><code>KEPT</code></td>
 <td style="text-align: right;">7 of 7</td>
-<td style="text-align: right;">1.3 s</td>
+<td style="text-align: right;">1.1 s</td>
 </tr>
 <tr>
 <td>3. Haro, the language in which every change is a refinement</td>
 <td><code>KEPT</code></td>
 <td style="text-align: right;">6 of 6</td>
-<td style="text-align: right;">1.3 s</td>
+<td style="text-align: right;">1.1 s</td>
 </tr>
 <tr>
 <td>4. Haro, a language of languages</td>
 <td><code>KEPT</code></td>
 <td style="text-align: right;">9 of 9</td>
-<td style="text-align: right;">1.5 s</td>
+<td style="text-align: right;">1.4 s</td>
 </tr>
 <tr>
 <td>5. Why a gate needs tests</td>
@@ -5233,19 +5233,19 @@ exit: 1
 <td>7. Six habits that Testoor does not follow</td>
 <td><code>KEPT</code></td>
 <td style="text-align: right;">1 of 1</td>
-<td style="text-align: right;">1.1 s</td>
+<td style="text-align: right;">1.0 s</td>
 </tr>
 <tr>
 <td>8. A test, read as a tour</td>
 <td><code>KEPT</code></td>
 <td style="text-align: right;">4 of 4</td>
-<td style="text-align: right;">1.0 s</td>
+<td style="text-align: right;">1.1 s</td>
 </tr>
 <tr>
 <td>9. Your first test, from start to finish</td>
 <td><code>KEPT</code></td>
 <td style="text-align: right;">8 of 8</td>
-<td style="text-align: right;">1.0 s</td>
+<td style="text-align: right;">1.1 s</td>
 </tr>
 <tr>
 <td>10. Three ways of writing a test, all read by Testoor</td>
@@ -5257,13 +5257,13 @@ exit: 1
 <td>11. Expected results written in the code</td>
 <td><code>KEPT</code></td>
 <td style="text-align: right;">4 of 4</td>
-<td style="text-align: right;">1.3 s</td>
+<td style="text-align: right;">1.0 s</td>
 </tr>
 <tr>
 <td>12. The library's tests, run on a version made from it</td>
 <td><code>KEPT</code></td>
 <td style="text-align: right;">8 of 8</td>
-<td style="text-align: right;">1.0 s</td>
+<td style="text-align: right;">1.3 s</td>
 </tr>
 <tr>
 <td>13. Five verdicts on one claim</td>
@@ -5275,7 +5275,7 @@ exit: 1
 <td>14. When a claim is false</td>
 <td><code>KEPT</code></td>
 <td style="text-align: right;">7 of 7</td>
-<td style="text-align: right;">1.1 s</td>
+<td style="text-align: right;">1.2 s</td>
 </tr>
 <tr>
 <td>15. What a passing tour tells you</td>
@@ -5287,13 +5287,13 @@ exit: 1
 <td>16. A record of every run, and of what did not run</td>
 <td><code>KEPT</code></td>
 <td style="text-align: right;">8 of 8</td>
-<td style="text-align: right;">4.1 s</td>
+<td style="text-align: right;">4.3 s</td>
 </tr>
 <tr>
 <td>17. The same verdicts for a person, a program and an agent</td>
 <td><code>KEPT</code></td>
 <td style="text-align: right;">10 of 10</td>
-<td style="text-align: right;">1.4 s</td>
+<td style="text-align: right;">1.5 s</td>
 </tr>
 <tr>
 <td>18. Functions as dots, calls as lines</td>
@@ -5305,37 +5305,37 @@ exit: 1
 <td>19. The paths that a tour takes</td>
 <td><code>KEPT</code></td>
 <td style="text-align: right;">9 of 9</td>
-<td style="text-align: right;">1.3 s</td>
+<td style="text-align: right;">1.4 s</td>
 </tr>
 <tr>
 <td>20. Checking the graph against a run</td>
 <td><code>KEPT</code></td>
 <td style="text-align: right;">9 of 9</td>
-<td style="text-align: right;">1.2 s</td>
+<td style="text-align: right;">1.4 s</td>
 </tr>
 <tr>
 <td>21. Which tours to run after a change</td>
 <td><code>KEPT</code></td>
 <td style="text-align: right;">7 of 7</td>
-<td style="text-align: right;">1.5 s</td>
+<td style="text-align: right;">1.3 s</td>
 </tr>
 <tr>
 <td>22. What can make two runs differ, found in the code</td>
 <td><code>KEPT</code></td>
 <td style="text-align: right;">3 of 3</td>
-<td style="text-align: right;">1.0 s</td>
+<td style="text-align: right;">1.2 s</td>
 </tr>
 <tr>
 <td>23. A clock that the test sets</td>
 <td><code>KEPT</code></td>
 <td style="text-align: right;">8 of 8</td>
-<td style="text-align: right;">1.4 s</td>
+<td style="text-align: right;">1.3 s</td>
 </tr>
 <tr>
 <td>24. A seed for every random choice</td>
 <td><code>KEPT</code></td>
 <td style="text-align: right;">7 of 7</td>
-<td style="text-align: right;">1.3 s</td>
+<td style="text-align: right;">1.1 s</td>
 </tr>
 <tr>
 <td>25. Interruptions of a run, written in the test before it runs</td>
@@ -5347,55 +5347,55 @@ exit: 1
 <td>26. A tour that does not set what it depends on</td>
 <td><code>KEPT</code></td>
 <td style="text-align: right;">7 of 7</td>
-<td style="text-align: right;">1.6 s</td>
+<td style="text-align: right;">1.5 s</td>
 </tr>
 <tr>
 <td>27. Six grades of evidence</td>
 <td><code>KEPT</code></td>
 <td style="text-align: right;">8 of 8</td>
-<td style="text-align: right;">3.6 s</td>
+<td style="text-align: right;">3.1 s</td>
 </tr>
 <tr>
 <td>28. True for many inputs</td>
 <td><code>KEPT</code></td>
 <td style="text-align: right;">8 of 8</td>
-<td style="text-align: right;">5.0 s</td>
+<td style="text-align: right;">4.5 s</td>
 </tr>
 <tr>
 <td>29. True for every input inside a limit</td>
 <td><code>KEPT</code></td>
 <td style="text-align: right;">10 of 10</td>
-<td style="text-align: right;">2.6 s</td>
+<td style="text-align: right;">2.4 s</td>
 </tr>
 <tr>
 <td>30. Proved by a checker</td>
 <td><code>KEPT</code></td>
 <td style="text-align: right;">6 of 6</td>
-<td style="text-align: right;">1.4 s</td>
+<td style="text-align: right;">1.1 s</td>
 </tr>
 <tr>
 <td>31. Would the tours find a mistake?</td>
 <td><code>KEPT</code></td>
 <td style="text-align: right;">11 of 11</td>
-<td style="text-align: right;">2.1 s</td>
+<td style="text-align: right;">1.6 s</td>
 </tr>
 <tr>
 <td>32. A check that needs no expected result</td>
 <td><code>KEPT</code></td>
 <td style="text-align: right;">13 of 13</td>
-<td style="text-align: right;">5.0 s</td>
+<td style="text-align: right;">4.4 s</td>
 </tr>
 <tr>
 <td>33. How Testoor's verdicts are checked</td>
 <td><code>KEPT</code></td>
 <td style="text-align: right;">6 of 6</td>
-<td style="text-align: right;">1.0 s</td>
+<td style="text-align: right;">1.1 s</td>
 </tr>
 <tr>
 <td>34. This book, run by Testoor</td>
 <td><code>KEPT</code></td>
 <td style="text-align: right;">1 of 1</td>
-<td style="text-align: right;">1.2 s</td>
+<td style="text-align: right;">1.0 s</td>
 </tr>
 <tr>
 <td>35. A person's verdict, recorded</td>
@@ -5407,19 +5407,19 @@ exit: 1
 <td>36. Four mistakes found by listening</td>
 <td><code>KEPT</code></td>
 <td style="text-align: right;">4 of 4</td>
-<td style="text-align: right;">1.1 s</td>
+<td style="text-align: right;">1.0 s</td>
 </tr>
 <tr>
 <td>37. A language declared in Haro, and its court</td>
 <td><code>KEPT</code></td>
 <td style="text-align: right;">7 of 7</td>
-<td style="text-align: right;">1.2 s</td>
+<td style="text-align: right;">1.4 s</td>
 </tr>
 <tr>
 <td>38. A language's cases, read as tours</td>
 <td><code>KEPT</code></td>
 <td style="text-align: right;">5 of 5</td>
-<td style="text-align: right;">27.5 s</td>
+<td style="text-align: right;">28.5 s</td>
 </tr>
 <tr>
 <td>39. A refusal expected by its name</td>
@@ -5431,87 +5431,87 @@ exit: 1
 <td>40. Two versions of Haro, one verdict</td>
 <td><code>KEPT</code></td>
 <td style="text-align: right;">2 of 2</td>
-<td style="text-align: right;">52.7 s</td>
+<td style="text-align: right;">55.4 s</td>
 </tr>
 <tr>
 <td>41. A refinement checked by Haro, run as a tour</td>
 <td><code>KEPT</code></td>
 <td style="text-align: right;">7 of 7</td>
-<td style="text-align: right;">4.6 s</td>
+<td style="text-align: right;">4.9 s</td>
 </tr>
 <tr>
 <td>42. The tours that a refinement concerns</td>
 <td><code>KEPT</code></td>
 <td style="text-align: right;">10 of 10</td>
-<td style="text-align: right;">1.6 s</td>
+<td style="text-align: right;">1.5 s</td>
 </tr>
 <tr>
 <td>43. A refinement kept on its evidence</td>
 <td><code>KEPT</code></td>
 <td style="text-align: right;">10 of 10</td>
-<td style="text-align: right;">1.9 s</td>
+<td style="text-align: right;">2.0 s</td>
 </tr>
 <tr>
 <td>44. Stronger evidence for an agent's refinement</td>
 <td><code>KEPT</code></td>
 <td style="text-align: right;">17 of 17</td>
-<td style="text-align: right;">2.6 s</td>
+<td style="text-align: right;">2.3 s</td>
 </tr>
 <tr>
 <td>45. Several options for one task, checked to agree</td>
 <td><code>KEPT</code></td>
 <td style="text-align: right;">8 of 8</td>
-<td style="text-align: right;">2.2 s</td>
+<td style="text-align: right;">2.5 s</td>
 </tr>
 <tr>
 <td>46. A claim that an agent removed or rewrote</td>
 <td><code>KEPT</code></td>
 <td style="text-align: right;">8 of 8</td>
-<td style="text-align: right;">1.5 s</td>
+<td style="text-align: right;">1.9 s</td>
 </tr>
 <tr>
 <td>47. What Testoor proposes, and a person decides</td>
 <td><code>KEPT</code></td>
 <td style="text-align: right;">10 of 10</td>
-<td style="text-align: right;">1.5 s</td>
+<td style="text-align: right;">1.6 s</td>
 </tr>
 <tr>
 <td>48. A program in Python, tested by Testoor</td>
 <td><code>KEPT</code></td>
 <td style="text-align: right;">11 of 11</td>
-<td style="text-align: right;">3.4 s</td>
+<td style="text-align: right;">3.2 s</td>
 </tr>
 <tr>
 <td>49. What Testoor does for any program, and what it does more with Haro</td>
 <td><code>KEPT</code></td>
 <td style="text-align: right;">19 of 19</td>
-<td style="text-align: right;">1.4 s</td>
+<td style="text-align: right;">1.8 s</td>
 </tr>
 <tr>
 <td>50. Testoor in your team</td>
 <td><code>KEPT</code></td>
 <td style="text-align: right;">14 of 14</td>
-<td style="text-align: right;">1.9 s</td>
+<td style="text-align: right;">2.1 s</td>
 </tr>
 <tr>
 <td>51. Testoor beside other testing tools</td>
 <td><code>KEPT</code></td>
 <td style="text-align: right;">9 of 9</td>
-<td style="text-align: right;">1.7 s</td>
+<td style="text-align: right;">1.8 s</td>
 </tr>
 <tr>
 <td>52. A report for those who decide</td>
 <td><code>KEPT</code></td>
 <td style="text-align: right;">13 of 13</td>
-<td style="text-align: right;">1.3 s</td>
+<td style="text-align: right;">1.6 s</td>
 </tr>
 </tbody>
 </table>
 <p>Each row is a chapter, read by Testoor as one tour: its verdict, <code>KEPT</code> when every claim held, its claims true out of all of its claims, one for each block, and the time that its tour took. The SHA-256 of a program is a number computed from every byte of it, so the same number means the same program.</p>
 <p>This chapter is in the record too, with one claim, its record block. When Testoor runs this chapter's tour, the record on the book's disk is the one that an earlier run wrote, and the claim is that a record is there to be printed; when the run ends, Testoor's new record takes its place, and that new record, this chapter's row included, is what the page prints. What the record says is Testoor's.</p>
-<h2>What I chose not to do</h2>
-<p>I refused to type a result that a program prints. Every line under a run block is a line that the command printed when the book was made, <code>…</code> standing for what the page leaves out, and a command that does not print what its page shows makes the build end with the exit code 1.</p>
-<p>I refused to let the book give its own verdict. The book's programs decide each block's claim, and Testoor gives each chapter its verdict, the record and the exit code, with the same judge as for any program's tests; the page only sets that record out as a table.</p>
+<h2>The choices of the design</h2>
+<p>The book types no result that a program prints. Every line under a run block is a line that the command printed when the book was made, <code>…</code> standing for what the page leaves out, and a command that does not print what its page shows makes the build end with the exit code 1.</p>
+<p>The book does not give its own verdict. The book's programs decide each block's claim, and Testoor gives each chapter its verdict, the record and the exit code, with the same judge as for any program's tests; the page only sets that record out as a table.</p>
 <h2>The tests behind this chapter</h2>
 <p>This chapter's test is the book. The record above is Testoor's, from the run of the day it names; the book's build also keeps a record of each block, in the book's file <code>data/book-run.json</code>, and the sentence under each run block is read from it. All 195 tests of Testoor's core, the main part of its program, passed on 3 December 2026, at commit 756f13669 of Softanza's library, the collection of ready-made code that holds Testoor's own code.</p>
 <h2>Where the usual way is better</h2>
@@ -5651,9 +5651,9 @@ testoor perceptions: 3 entr(ies) on 2027-01-02: 2 yes, 0 no, 1 unperceived; 1 fi
 </code></pre>
 <p><em>Run on 20 December 2026, with Haro's files at commit 854f02b: printed as shown, <code>…</code> marking what the page leaves out.</em></p>
 <p>After its due date, the claim still owed is a finding, a warning in the same shape as the findings of chapter 31, <code>testoor-unperceived-past-due</code>, naming the claim. Testoor's protocol also writes a finding for a <code>yes</code> or a <code>no</code> that names no person or no words, if one reaches the registry by another way than <code>testoor perceive</code> (section 6.13).</p>
-<h2>What I chose not to do</h2>
-<p>I refused to call a claim of a sense verified because the file was produced. A sound of the right length can play at the wrong speed, and a test that counts its bytes passes on both; the claim stays <code>unperceived</code> until a person has listened.</p>
-<p>I refused to fail a run on a claim that waits for a person. <code>unperceived</code> is a state, and the run ends with the exit code 0: a sound that waits for a listener is no mistake of the program, and if a waiting claim failed the run, people would delete the claim to make the run pass.</p>
+<h2>The choices of the design</h2>
+<p>A claim of a sense is not called verified because the file was produced. A sound of the right length can play at the wrong speed, and a test that counts its bytes passes on both; the claim stays <code>unperceived</code> until a person has listened.</p>
+<p>A claim that waits for a person does not fail the run. <code>unperceived</code> is a state, and the run ends with the exit code 0: a sound that waits for a listener is no mistake of the program, and if a waiting claim failed the run, people would delete the claim to make the run pass.</p>
 <h2>The tests behind this chapter</h2>
 <p>Testoor's own tests check what this chapter says of it. Among Testoor's stored cases (chapter 33) are two tours: one with a claim the run kept and three claims that a registry settles, yes, no and unperceived; and one made unperceived by its single unperceived claim. On 3 December 2026, at commit 756f13669 of Softanza's library, the 195 tests of Testoor's core, the main part of its program, all passed. The library's own registry, <code>base/perceptions.json</code>, holds the three verdicts of this chapter, and its test of the voices, walked with it on 29 November 2026, read 2 kept and 1 unperceived (Testoor's protocol, the document that describes its records, version 3, section 6.13).</p>
 <h2>Where the usual way is better</h2>
@@ -5783,9 +5783,9 @@ testoor perceive: sound.tone-wrong is unperceived in sound/perceptions.json
 </code></pre>
 <p><em>Run on 20 December 2026, with Haro's files at commit 854f02b: printed as shown.</em></p>
 <p>The registry did not exist, and <code>testoor perceive</code> began it. Its one entry now waits for a person, as the formant voice of chapter 35 does.</p>
-<h2>What I chose not to do</h2>
-<p>I refused to let a counter written after the fact stand in for the listener. The sound plane holds its repaired rate with a test that times a buffer of 22050 samples a second against its own duration, and that test now sees the first mistake; a claim of a sense stays open until a person has listened.</p>
-<p>I refused to write a verdict for you. The page gives the arithmetic and records what is owed to a listener; whether <code>tone_wrong.wav</code> sounds for one second is yours to say, in your words.</p>
+<h2>The choices of the design</h2>
+<p>A counter written after the mistake does not take the listener's place. The sound plane holds its repaired rate with a test that times a buffer of 22050 samples a second against its own duration, and that test now sees the first mistake; a claim of a sense stays open until a person has listened.</p>
+<p>The page writes no verdict for you. The page gives the arithmetic and records what is owed to a listener; whether <code>tone_wrong.wav</code> sounds for one second is yours to say, in your words.</p>
 <h2>The tests behind this chapter</h2>
 <p>Two of the sound plane's repairs came with a test that can see them: a test times a buffer of 22050 samples a second against its own duration; and a test without a sound card checks that a five-second voice is silent after five seconds, its loudest sample 0, where after three seconds its loudest sample was still 0.500, half of full loudness. The demonstration was confirmed by the author listening (Softanza's voice plan). Testoor's own tests check the registry and the unperceived state, among its stored cases (chapter 33). Testoor's core, the main part of its program, passed its 195 tests on 3 December 2026, at commit 756f13669 of Softanza's library, the collection of ready-made code that holds Testoor's own code.</p>
 <h2>Where the usual way is better</h2>
@@ -5941,9 +5941,9 @@ exit: 0
 </tbody>
 </table>
 <p>The third is the weakest: a court that halts on a mistake in its own code also prints a first line that is not <code>ok</code>. The fifth says which rule refused the sentence (chapter 39). Haro keeps such statements beside the language, in the file that <code>COURT</code> names, and the next chapter reads that file as tests.</p>
-<h2>What I chose not to do</h2>
-<p>I refused to test a language through its words alone. A test that expects a refusal's message fails when its author improves the wording, and passes when another rule refuses the sentence with similar words; the name of the refusal, from the machine form, says which rule refused it.</p>
-<p>I refused to read the court's exit code as its verdict. The court ends with 0 when it has judged, whatever it judged; its verdict is the first line that it prints.</p>
+<h2>The choices of the design</h2>
+<p>A language is not tested through its words alone. A test that expects a refusal's message fails when its author improves the wording, and passes when another rule refuses the sentence with similar words; the name of the refusal, from the machine form, says which rule refused it.</p>
+<p>Testoor does not read the court's exit code as its verdict. The court ends with 0 when it has judged, whatever it judged; its verdict is the first line that it prints.</p>
 <h2>The tests behind this chapter</h2>
 <p>Haro's guard, its own test program, <code>spike/haro_forge.py</code> in Haro's folder, runs the courts of its languages on their cases at each new version of Haro. Testoor's own tests check how it reads a court's lines and its machine form, among them "a sentence accepted: the first line and the counts, judged from the court's lines" and "a refusal expected by its words and by its name". On 3 December 2026, at commit 756f13669 of Softanza's library, the collection of ready-made code that holds Testoor's own code, the 195 tests of Testoor's core, the main part of its program, passed.</p>
 <h2>Where the usual way is better</h2>
@@ -6103,9 +6103,9 @@ exit 0
 </tbody>
 </table>
 <p>Each folder is named for the version of Haro that first made its language; the folders between them hold other files of Haro's. The ten tours have 144 steps: ten for the languages and 134 for the cases. All 349 claims were kept: 339 are what the cases state, and 10 are Testoor's own, one for each language's court. <code>owned</code> counts the tours that the walk found and <code>run</code> the tours that it ran, two figures that Testoor keeps apart (chapter 13), so that a tour found and not run is seen. Chapter 39 shows a claim that fails.</p>
-<h2>What I chose not to do</h2>
-<p>I refused to change a file of cases to make Testoor read it. The files are Haro's, written, as their comments say, before their court's code, with any case added later named as such; Testoor reads each case as it stands, and a case written for Haro's guard is a test for Testoor without a line changed.</p>
-<p>I refused to judge a case by rules of my own. A first line, a count, a word, a refusal's name: each claim reads the court's output by the rules by which Haro's guard reads it, so the two judge a case alike.</p>
+<h2>The choices of the design</h2>
+<p>No file of cases is changed to make Testoor read it. The files are Haro's, written, as their comments say, before their court's code, with any case added later named as such; Testoor reads each case as it stands, and a case written for Haro's guard is a test for Testoor without a line changed.</p>
+<p>Testoor does not judge a case by rules of its own. A first line, a count, a word, a refusal's name: each claim reads the court's output by the rules by which Haro's guard reads it, so the two judge a case alike.</p>
 <h2>The tests behind this chapter</h2>
 <p>Among the tests of Testoor's core, the main part of its program, one checks how it reads a file of cases, "a case file is read: its cases, their steps, what each states", and others how it judges an accepted sentence and a refusal. The core's 195 tests, these among them, passed on 3 December 2026, at commit 756f13669 of Softanza's library, the collection of ready-made code that holds Testoor's own code. Testoor's protocol, the document that describes its records, records in its version 3, section 6.18, a walk of 2 December 2026 on an earlier commit of Haro's files, 31ffd05, whose ten files of cases are the same: the same 134 cases, and Haro's folder unchanged by the run.</p>
 <h2>Where the usual way is better</h2>
@@ -6206,9 +6206,9 @@ exit 1
 <p>Testoor reads the name from the court's machine form, through <code>diagnose</code>, and never from the words of its message. The words are for a person, and the ledger's author may improve them; a claim on the name holds through such a change. A case can state the words too, with the key <code>contains</code>, the words that the court's output must hold: such a claim holds as long as the words stay, and a claim on the name as long as the rule does.</p>
 <p>A case's cites are compared whole, in their order: the same code with the same cites in another order is another refusal, and a case that gives no <code>cites</code> expects a refusal that cites nothing.</p>
 <p>The right case R4 expects <code>RATIONALE</code>, citing <code>article:1</code>, the code and the cite that the court gave.</p>
-<h2>What I chose not to do</h2>
-<p>I refused to read a refusal's rule from its message. A message is rewritten more often than a rule, and two rules can have messages that share their words; the code is the rule's own name.</p>
-<p>I refused to call a case with the wrong name a broken test. Its claim's result is different, as any claim of chapter 13 whose result differs from the one expected: the file of cases stands as written, and the person who reads the report decides whether the case or the court is wrong.</p>
+<h2>The choices of the design</h2>
+<p>Testoor does not read a refusal's rule from its message. A message is rewritten more often than a rule, and two rules can have messages that share their words; the code is the rule's own name.</p>
+<p>Testoor does not call a case with the wrong name a broken test. Its claim's result is different, as any claim of chapter 13 whose result differs from the one expected: the file of cases stands as written, and the person who reads the report decides whether the case or the court is wrong.</p>
 <h2>The tests behind this chapter</h2>
 <p>A test of Testoor's core, the main part of its program, checks "a refusal expected by its words and by its name": a refusal under another name, or with the same cites in another order, is another refusal, and the name that the court gave is printed with the claim. It is one of the core's 195 tests, all of which passed on 3 December 2026, at commit 756f13669 of Softanza's library, the collection of ready-made code that holds Testoor's own code. On 2 December 2026, in a copy of one of Haro's files of cases, a refusal's name was changed from <code>NO_HOLDER</code> to <code>NO_OWNER</code>: that case's claim failed, and no other claim's verdict changed. Testoor's protocol, a document of Softanza's library that describes Testoor's records, records the run in its version 3, section 6.18.</p>
 <h2>Where the usual way is better</h2>
@@ -6272,9 +6272,9 @@ exit 0
 <p>Each folder is named for the version of Haro that first made its language, and each line is one tour: its steps are one for the language and one for each case, so the ten tours hold 134 cases among their 144 steps. 349 claims in chapter 38, 483 now: 134 more, one for each case, and every one kept, <code>kept</code> being Testoor's word for a claim that held. For each of the 134 cases, the fast build and the checked build printed the same bytes.</p>
 <h2>What the claim catches</h2>
 <p>The checks of the checked build are those of Zig, so the mistakes that they catch are in Haro's program itself, the part written in Zig that reads and runs a court: an index past the end of a list, or a number grown past the size that holds it. Where the checked build halts on such a mistake, the fast build may go on with a wrong value. The checked build then writes the mistake on its error stream, which the claim does not compare, nor does it compare the exit code; but it prints nothing more on its standard output. When it halts before the end of the output, the claim sees the bytes missing from that point on, and fails, naming the case. When the two print the same bytes, the fast build's verdict on that sentence is the checked build's too.</p>
-<h2>What I chose not to do</h2>
-<p>I refused to compare only the verdicts of the two builds. The claim compares every byte that each printed for the case, its first line and all the lines after it, so a difference in a count or in a word is seen even when both builds accept the sentence.</p>
-<p>I refused to make the claim of the two builds a test of its own. It is one more claim of each case, in the same tour, so a case that fails on one build fails in the report beside its other claims.</p>
+<h2>The choices of the design</h2>
+<p>Testoor does not compare only the verdicts of the two builds. The claim compares every byte that each printed for the case, its first line and all the lines after it, so a difference in a count or in a word is seen even when both builds accept the sentence.</p>
+<p>The claim of the two builds is not a test of its own. It is one more claim of each case, in the same tour, so a case that fails on one build fails in the report beside its other claims.</p>
 <h2>The tests behind this chapter</h2>
 <p>Haro's guard, the test program that Haro keeps in <code>spike/haro_forge.py</code>, runs every court of its languages on both builds at each new version of Haro, and its rule is that the two print the same bytes. On Testoor's side, the 195 tests of its core, the main part of its program, which check how a file of cases is read and judged, all passed on 3 December 2026, at commit 756f13669 of Softanza's library, the collection of ready-made code that holds Testoor's own code. Testoor's protocol, a document of Softanza's library that describes Testoor's records, records in its version 3, section 6.18, a walk of 2 December 2026 on both builds: on an earlier commit of Haro's files, 31ffd05, whose ten files of cases are the same as those of the commit above, the same 483 claims, all kept.</p>
 <h2>Where the usual way is better</h2>
@@ -6451,10 +6451,10 @@ exit 0
 &gt; ls ledger           (Linux)
 </code></pre>
 <p>It holds the files that it held before, and no file whose name ends in <code>.refined</code> or in <code>.revert.rfn</code>. The next case, and the next tour, start from the same folder.</p>
-<h2>What I chose not to do</h2>
-<p>I refused to run a refinement in the folder of the sentence that the case names. A tour that leaves files in the folder that it tests gives the next tour another folder, and the order of the tours would then decide their verdicts.</p>
-<p>I refused to believe an undo that was not run. The court says that it wrote an inverse; the claim is that the inverse works, so Testoor runs it and compares bytes.</p>
-<p>I refused a claim of refusal that an acceptance could satisfy. An accepted refinement's first line begins with <code>admitted:</code>, which is not <code>ok</code> either: a claim that asked only for a first line other than <code>ok</code> would be true of it.</p>
+<h2>The choices of the design</h2>
+<p>Testoor does not run a refinement in the folder of the sentence that the case names. A tour that leaves files in the folder that it tests gives the next tour another folder, and the order of the tours would then decide their verdicts.</p>
+<p>Testoor does not trust an undo that was not run. The court says that it wrote an inverse; the claim is that the inverse works, so Testoor runs it and compares bytes.</p>
+<p>No claim of refusal can be satisfied by an acceptance. An accepted refinement's first line begins with <code>admitted:</code>, which is not <code>ok</code> either: a claim that asked only for a first line other than <code>ok</code> would be true of it.</p>
 <h2>The tests behind this chapter</h2>
 <p>The claims of this chapter are Haro's own cases, which Haro's guard, its own test program, runs at each new version of Haro. On Testoor's side, two tests of its core, the main part of its program, check what this chapter shows: "a refused refinement's record: its name, its cites, and its six parts", with a record that lacks parts, a record one of whose parts is only the word <code>true</code>, and names and cites in a wrong form; and "refused is no acceptance: neither ok nor, for a refinement, admitted". The core's 205 tests passed on 10 December 2026, at commit 0d2f46e9d of Softanza's library, the collection of ready-made code that holds Testoor's own code. Section 6.18 of Testoor's protocol, in its version 3, tells how a refinement is made on a copy.</p>
 <h2>Where the usual way is better</h2>
@@ -6692,9 +6692,9 @@ exit 0
 </code></pre>
 <p><code>SysGet()</code> reads a variable that the program which started this one has set. Under the gate, the bank's program reads the ledger as the refinement would leave it, with a ceiling of 9,000,000. Run alone, it reads the bank's own ledger, with 5,000,000: a test is run from its own folder, <code>branch</code>, from which <code>../ledger/bank.ledger</code> is that ledger. Both claims of the test are true with either ceiling, so this run alone does not show which ledger was read. Chapter 43 shows it, with a refinement that makes one claim false on the refined ledger only.</p>
 <p>A graph that says it is not complete cannot say which tests a change leaves alone (chapter 21): the gate then runs every test of the folder.</p>
-<h2>What I chose not to do</h2>
-<p>I refused to let Testoor guess which function reads a value. A search for the word <code>CEILING</code> in the code would find the function today and could miss it tomorrow, when someone builds the word from two pieces; the list of points is short, and its authors are responsible for it.</p>
-<p>I refused to run every test for every refinement. A gate that takes minutes for a change of one word teaches people to go around it; and a test that has nothing to do with the value adds no evidence for the change.</p>
+<h2>The choices of the design</h2>
+<p>Testoor does not guess which function reads a value. A search for the word <code>CEILING</code> in the code would find the function today and could miss it tomorrow, when someone builds the word from two pieces; the list of points is short, and its authors are responsible for it.</p>
+<p>The gate does not run every test for every refinement. A gate that takes minutes for a change of one word teaches people to go around it; and a test that has nothing to do with the value adds no evidence for the change.</p>
 <h2>The tests behind this chapter</h2>
 <p>What the gate does with files, the court and the tests is measured by the runs of this part, made on 4 and 10 December 2026, which Testoor's protocol, the document of Softanza's library that describes Testoor's records, gives in its version 3, section 6.22. The parts of the gate that decide without running anything are checked by tests of Testoor's core, the main part of its program. One of them is "the points: a target is found by its seat, without regard to case", a target being the value that a refinement names. The choice of the tests is the one of chapter 21, with its own tests. All 205 tests of the core passed on 10 December 2026, at commit 0d2f46e9d of Softanza's library, the collection of ready-made code that holds Testoor's own code.</p>
 <h2>Where the usual way is better</h2>
@@ -7022,10 +7022,10 @@ count LIMIT 1
 <p><em>Run on 20 December 2026, with Haro's files at commit 854f02b: printed as shown, <code>…</code> marking what the page leaves out.</em></p>
 <p>5,000,000 again.</p>
 <p>This run also shows how one refinement follows another. Each refinement that the gate keeps leaves three files, named after the ledger that it was given: the refined ledger, the inverse and the record. A second refinement of the same ledger would replace them. So the next refinement is given the ledger that the last one left, as the undo was here, and each kept refinement then has its own three files.</p>
-<h2>What I chose not to do</h2>
-<p>I refused a gate that says only yes or no. A refused refinement names the claim that refused it, in the words of the test, so the person or the agent that proposed the change knows what it broke.</p>
-<p>I refused to keep a refinement without the means to check it again. A verdict that cannot be made again cannot be checked later; the record names the files, the tests and the seed, and <code>--again</code> uses them.</p>
-<p>I refused to let a refused refinement leave a trace. The court writes its files before the tests run, since the tests must read the refined ledger; when the tests refuse, Testoor removes those files and puts back what stood there.</p>
+<h2>The choices of the design</h2>
+<p>The gate does not say only yes or no. A refused refinement names the claim that refused it, in the words of the test, so the person or the agent that proposed the change knows what it broke.</p>
+<p>No refinement is kept without the means to check it again. A verdict that cannot be made again cannot be checked later; the record names the files, the tests and the seed, and <code>--again</code> uses them.</p>
+<p>A refused refinement leaves no trace. The court writes its files before the tests run, since the tests must read the refined ledger; when the tests refuse, Testoor removes those files and puts back what stood there.</p>
 <h2>The tests behind this chapter</h2>
 <p>Tests of Testoor's core, the main part of its program, check the decision and the record. Their names are: "the stage of evidence: what refuses every posture, what refuses an agent, what a trusted author may keep", a posture being Haro's word for an author's level of trust; "two walks compared: a claim in another state, and a claim that only one walk holds", a walk being the record's word for a run; and "the record names what was proposed, what was walked and with which seed, and reads back its claims". The core's 205 tests passed on 10 December 2026, at commit 0d2f46e9d of Softanza's library, the collection of ready-made code that holds Testoor's own code. Testoor's protocol, the document of that library that describes Testoor's records, gives the gate of this chapter in its version 3, section 6.22. Its section 6.15 gives an earlier gate of the same kind, for programs that load Softanza's library: a test of 35 claims checked that gate on 29 November 2026.</p>
 <h2>Where the usual way is better</h2>
@@ -7317,10 +7317,10 @@ evidence (line 2): trust: posture :llm below the required floor :trusted for 'te
 <p>The first is about the posture. Every verdict of this chapter rests on that one word of a refinement, and nothing in a refinement's text prevents its author from writing a higher posture than its own. Chapter 3 left that question open. So the agent must not write its own posture. Haro's charter, the document of its decisions, rules this for one sort of change: when an agent rewrites the body of a function, the program that runs the agent writes the refinement around the agent's text, with its target, its author and its posture. A team arranges the same for a change to a value, as in this chapter, where a person typed each posture: the program that receives an agent's proposal writes the posture.</p>
 <p>The second is about the policy's file. The policy's court refuses an agent's refinement of the policy. It does not guard the file itself: the gate reads any policy that the court accepts, so an agent that could edit <code>policy/team.evidence</code>, or choose the file named after <code>--policy</code>, would get a weaker policy applied. The team keeps the policy's file and the gate's command out of the agent's reach, and lets the agent reach the policy only through refinements.</p>
 <p>On those two conditions, the court and the gate judge a posture that the agent did not choose, against a policy that the agent cannot change.</p>
-<h2>What I chose not to do</h2>
-<p>I refused one level of evidence for every change. Asking every claim of every change slows the people a team trusts and teaches them to delete the claims that get in the way; asking little of every change lets an agent's thousandth change through on the evidence of its first.</p>
-<p>I refused to keep the policy in a file of settings with no court. As a sentence with its court, the policy has a floor of trust on each of its values, and a change to it is a refinement, with its author, its posture and its inverse. Who may open the file itself is still the team's to settle, as the section above says.</p>
-<p>I refused to let a policy that its court does not accept count as a policy. When the sentence is refused, or lacks a setting, the gate does not run with settings of its own choosing: it ends with a message that says why.</p>
+<h2>The choices of the design</h2>
+<p>No single level of evidence serves every change. Asking every claim of every change slows the people a team trusts and teaches them to delete the claims that get in the way; asking little of every change lets an agent's thousandth change through on the evidence of its first.</p>
+<p>The policy is not kept in a file of settings with no court. As a sentence with its court, the policy has a floor of trust on each of its values, and a change to it is a refinement, with its author, its posture and its inverse. Who may open the file itself is still the team's to settle, as the section above says.</p>
+<p>A policy that its court does not accept does not count as a policy. When the sentence is refused, or lacks a setting, the gate does not run with settings of its own choosing: it ends with a message that says why.</p>
 <h2>The tests behind this chapter</h2>
 <p>Two tests of Testoor's core, the main part of its program, check the decision and the reading of the policy: "the stage of evidence: what refuses every posture, what refuses an agent, what a trusted author may keep", and "the policy is read from its court's lines, and a sentence the court did not accept is no policy". The core's 205 tests passed on 10 December 2026, at commit 0d2f46e9d of Softanza's library, the collection of ready-made code that holds Testoor's own code. Testoor's protocol, the document of that library that describes Testoor's records, gives the gate of this chapter in its version 3, section 6.22. Its section 6.15 gives an earlier gate of the same kind, for programs that load Softanza's library, where an agent's proposal to change the policy is refused as well; a test of 35 claims checked that gate on 29 November 2026.</p>
 <h2>Where the usual way is better</h2>
@@ -7518,9 +7518,9 @@ exit 0
 <p><code>KEPT</code>, in capital letters, is the gate's verdict on the refinement: the ledger with the rule written the new way is in the file <code>ledger/bank.ledger.refined</code>, with the refinement that undoes the change and the record of this run beside it (chapter 43).</p>
 <h2>What the comparison sees</h2>
 <p>The gate compares verdicts. Two options agree, for the gate, when each claim of the tests gets the same verdict on both. It does not compare what the program printed, nor what it did between two claims. A difference that no claim states is not seen: with a test that made only the second claim, about the room left, the three ways would have agreed. The claim "a day at the limit posts ten payments" is the claim on which they differ, and somebody had to write it.</p>
-<h2>What I chose not to do</h2>
-<p>I refused to compare the options by reading them. A program that reads <code>amount &lt; daily</code> and <code>amount &lt;= daily</code> as texts can say that they are written differently, which everyone sees; whether they act alike is a question for a run.</p>
-<p>I refused to let the majority of the options decide. The first option that the court accepts is the one that the others are compared with, and the command says which one it is: the option that a team trusts goes first.</p>
+<h2>The choices of the design</h2>
+<p>The gate does not compare the options by reading them. A program that reads <code>amount &lt; daily</code> and <code>amount &lt;= daily</code> as texts can say that they are written differently, which everyone sees; whether they act alike is a question for a run.</p>
+<p>The majority of the options does not decide. The first option that the court accepts is the one that the others are compared with, and the command says which one it is: the option that a team trusts goes first.</p>
 <h2>The tests behind this chapter</h2>
 <p>Two tests of Testoor's core, the main part of its program, check the parts of this comparison that run no program. One is "an option takes the place of the refinement's TO, and of nothing else", with a refinement whose comment and whose reason also contain the word <code>TO</code>. The other is "two walks compared: a claim in another state, and a claim that only one walk holds". In these names, a walk is the record's word for a run of a test, and a state its word for a claim's verdict. On 10 December 2026, at commit 0d2f46e9d of Softanza's library, the collection of ready-made code that holds Testoor's own code, the core's 205 tests passed. Testoor's protocol, the document of that library that describes Testoor's records, gives this comparison in its version 3, section 6.22. Its section 6.15 gives an earlier comparison of the same kind, for programs that load Softanza's library: on 29 November 2026, a test gave that comparison a way of sorting with three options, and the comparison named the option that sorted backwards.</p>
 <h2>Where the usual way is better</h2>
@@ -7726,9 +7726,9 @@ testoor inherited: 1 held, 0 broken, 0 gained, 0 same, 0 moved, 1 missing; 0 tou
 <p>The command lists, and leaves the decision to a person: its exit code, the number that it gives back when it ends, is 0 whatever it lists. A claim may leave a test for good reasons: the bank dropped a product, a rule changed, two claims said the same thing. Testoor lists the claims that are no longer there, with the verdict that each had, and a person who knows why the claim was written decides whether it may go. That person now has one line to read, and a question to ask the agent.</p>
 <h2>What the comparison does not see</h2>
 <p>Testoor finds a claim by its words. An agent that leaves the words unchanged and changes what they check leaves a claim of the same name with the same verdict, and this comparison counts it as held. Such a change is in the lines of the test's file, and a person finds it by reading them. When the agent changes the test's own file, Git, a program that keeps the history of a program's files, shows the lines changed, and <code>testoor impact --diff</code>, which chapter 21 presents, puts among the tests to run each test whose own file changed (section 6.7 of Testoor's protocol, the document that describes its records, in its version 3).</p>
-<h2>What I chose not to do</h2>
-<p>I refused to let the gate refuse by itself a refinement whose tests lost a claim. Whether a claim may go is a judgment about the bank, and the list is for the person who can make it.</p>
-<p>I refused to find a claim by its place in the file. A claim placed three lines lower is the same claim; a claim found by its line would be reported missing each time someone adds a comment above it.</p>
+<h2>The choices of the design</h2>
+<p>The gate does not refuse by itself a refinement whose tests lost a claim. Whether a claim may go is a judgment about the bank, and the list is for the person who can make it.</p>
+<p>Testoor does not find a claim by its place in the file. A claim placed three lines lower is the same claim; a claim found by its line would be reported missing each time someone adds a comment above it.</p>
 <h2>The tests behind this chapter</h2>
 <p>A test of Testoor's core, the main part of its program, checks the comparison: "the library's verdicts beside the subject's: held, broken, gained, same, moved and missing". It is one of the core's 205 tests, which passed on 10 December 2026, at commit 0d2f46e9d of Softanza's library, the collection of ready-made code that holds Testoor's own code. Section 6.14 of Testoor's protocol, in its version 3, gives the comparison.</p>
 <h2>Where the usual way is better</h2>
@@ -7952,10 +7952,10 @@ exit 0
 </table>
 <p>When it ran, the draft's fifth line printed <code>answered: the treasury</code>, which this report does not show: the report shows steps and claims. The draft proved nothing. The gate reads only the files whose names end in <code>_narrated.haro</code>, and the command wrote the draft where <code>--out</code> said, under another name: writing it added no test to the team's. It becomes a test when a person, who knows who the holder of the bank's first account should be, writes the claim and gives the file such a name.</p>
 <p>That is the difference between what Testoor proposes and what a person decides. Testoor can say where to look and what to call. What the program ought to give is known by the people the program is for. A claim written by whoever wrote the code would check the code against itself.</p>
-<h2>What I chose not to do</h2>
-<p>I refused to let a proposal change a verdict. The list of suspects and the draft are read by a person or an agent; neither writes the record of a run, and each record that proposes says so in its first words.</p>
-<p>I refused to write an expected result into a draft. When it is run, the draft prints "the treasury"; a tool that wrote what the program gives as the result expected would make a test that passes today and protects whatever the program does today, right or wrong.</p>
-<p>I refused to rank suspects by a guess about the cause. The order is a count, how many functions call each one, which a reader can check against the graph: the list says where to read first, and leaves the cause to its reader.</p>
+<h2>The choices of the design</h2>
+<p>A proposal does not change a verdict. The list of suspects and the draft are read by a person or an agent; neither writes the record of a run, and each record that proposes says so in its first words.</p>
+<p>A draft holds no expected result. When it is run, the draft prints "the treasury"; a tool that wrote what the program gives as the result expected would make a test that passes today and protects whatever the program does today, right or wrong.</p>
+<p>Testoor does not rank suspects by a guess about the cause. The order is a count, how many functions call each one, which a reader can check against the graph: the list says where to read first, and leaves the cause to its reader.</p>
 <h2>The tests behind this chapter</h2>
 <p>Two tests of Testoor's core, the main part of its program, check the two proposals. One gives <code>testoor explain</code> a small run prepared for it, with one false claim, and checks the suspects, their order and their promises. The other checks a draft's load, its step, its call and its printed result, in the form shown above, plain Haro, and in a second form, for the tests that load Softanza's library. All 205 tests of the core passed on 10 December 2026, at commit 0d2f46e9d of Softanza's library, the collection of ready-made code that holds Testoor's own code. Testoor's protocol, the document of that library that describes Testoor's records, gives a larger run in its version 3, section 6.16: on 29 November 2026, on the library's tests of text run on an older state of the library, <code>testoor explain</code> named 33 functions to suspect for 137 claims. For one of those tests, the first function that it named was the cause: a function whose own comment said that its check was not written.</p>
 <h2>Where the usual way is better</h2>
@@ -8140,10 +8140,10 @@ exit 1
 </code></pre>
 <p><em>Run on 20 December 2026, with Haro's files at commit 854f02b: printed as shown, <code>…</code> marking what the page leaves out.</em></p>
 <p><code>HUNG</code>: the test was still running at its deadline. Testoor ended it, and recorded the step that it was in and the claim that it had planned. The command gives back 1. Without <code>--timeout</code>, a test started from a manifest has two minutes after its first line.</p>
-<h2>What I chose not to do</h2>
-<p>I refused to give Python a Testoor of its own. One program reads the lines of every test, in every language, and gives every verdict, so a claim means the same thing in a Python test and in a Haro test.</p>
-<p>I refused to make a test load a library of Testoor, a library being a file of ready-made code. The test prints three kinds of line with the language's own <code>print</code>. A team can write the two functions of this chapter itself.</p>
-<p>I refused to call a test passed when its plan is not complete. A test that announces four claims and prints three is never recorded as <code>KEPT</code>. When it ended with an error or at its deadline, the missing claim is <code>unreached</code> and the command gives back 1. When it ended without an error, the missing claim is <code>unjudged</code>: Testoor says that it could not judge it.</p>
+<h2>The choices of the design</h2>
+<p>Python has no Testoor of its own. One program reads the lines of every test, in every language, and gives every verdict, so a claim means the same thing in a Python test and in a Haro test.</p>
+<p>A test loads no library of Testoor, a library being a file of ready-made code. The test prints three kinds of line with the language's own <code>print</code>. A team can write the two functions of this chapter itself.</p>
+<p>A test whose plan is not complete is never called passed. A test that announces four claims and prints three is never recorded as <code>KEPT</code>. When it ended with an error or at its deadline, the missing claim is <code>unreached</code> and the command gives back 1. When it ended without an error, the missing claim is <code>unjudged</code>: Testoor says that it could not judge it.</p>
 <h2>The tests behind this chapter</h2>
 <p>Among the tests of Testoor's core, the main part of its program, several give it a tour that prints its own lines, as this Python test does, and check each verdict. Testoor's stored cases are earlier runs kept with the output that a person checked (chapter 33). They hold such a tour: a test written in Python (chapter 17). The core's 210 tests passed on 20 December 2026, at commit cf63db163 of Softanza's library, the collection of ready-made code that holds Testoor's own code. Chapter 34 prints Testoor's record of its run of this whole book, in which each chapter is a tour started from a manifest, as this test is.</p>
 <h2>Where the usual way is better</h2>
@@ -8625,10 +8625,10 @@ testoor impact: selected 3 of 3 tours; …; the record is not complete, so every
 </table>
 <p>Three words of the last rows belong to other parts of the book. Haro is a language in which other, smaller languages are made; a case is a small test of such a language (Part IX). A refinement is a change proposed to one value of a file that a program reads, and the gate is Testoor's check that keeps or refuses it (Part X).</p>
 <p>The middle column needs the Testoor program and nothing else of Softanza. Two of its cells say <code>needs Haro</code>, for one reason: to put a mistake in a program, or to check a file written in a language, Testoor must read that language, and Testoor reads Haro.</p>
-<h2>What I chose not to do</h2>
-<p>I refused to let Testoor read a Python file with Haro's rules. Haro's rules, read on Python's text, find the wrong things: two slashes begin a comment in Haro and divide a number in Python. A file that is not Haro's is never read by Haro's rules. A graph in another language is complete only on the statement of its tool, and a test in another language is read word by word.</p>
-<p>I refused to write Testoor's own reading of Python. The people who make a language have tools that read it. Testoor takes the lines of such a tool and says, in its record, whose statement the word <code>complete</code> is.</p>
-<p>I refused to count a graph as complete when nothing says so. Lines that do not say <code>LOOKED|late</code> give a graph that is not complete, and every test is selected: the run takes longer, and no test is left out wrongly.</p>
+<h2>The choices of the design</h2>
+<p>Testoor does not read a Python file with Haro's rules. Haro's rules, read on Python's text, find the wrong things: two slashes begin a comment in Haro and divide a number in Python. A file that is not Haro's is never read by Haro's rules. A graph in another language is complete only on the statement of its tool, and a test in another language is read word by word.</p>
+<p>Testoor has no reading of Python of its own. The people who make a language have tools that read it. Testoor takes the lines of such a tool and says, in its record, whose statement the word <code>complete</code> is.</p>
+<p>A graph is not counted as complete when nothing says so. Lines that do not say <code>LOOKED|late</code> give a graph that is not complete, and every test is selected: the run takes longer, and no test is left out wrongly.</p>
 <h2>The tests behind this chapter</h2>
 <p>Four tests of Testoor's core, the main part of its program, check what this chapter says. One gives the core the three statements that a tool can make: it names its language and says nothing more; it looked and found no place that it cannot follow; it looked and found one such place. One gives it a Python file with a call by a name built at run time, and the folder to read, and checks that the record is not complete. One checks that Python's <code>Total</code> and <code>total</code> are two functions. One reads the words of a Python test, among them a name after two slashes and a name with an accented letter. The core's 210 tests passed on 20 December 2026, at commit cf63db163 of Softanza's library, the collection of ready-made code that holds Testoor's own code; a commit is one saved state of those files.</p>
 <h2>Where the usual way is better</h2>
@@ -8908,12 +8908,12 @@ exit 0
 </code></pre>
 <p><em>Run on 20 December 2026, with Haro's files at commit 854f02b: printed as shown, <code>…</code> marking what the page leaves out.</em></p>
 <p>Three claims kept, no function of the reach below <code>exemplified</code>, and the command gives back 0. A rule written in a document asks a person to remember it. The floor named the function, said what was missing, and refused the change until a person wrote the claim.</p>
-<h2>What I chose not to do</h2>
-<p>I refused to ask a team to write its tests again before its first run. A test that prints none of Testoor's lines is started, and recorded by how it ended.</p>
-<p>I refused to call such a test passed. <code>UNJUDGED</code> is the true word for it: it ended without an error, and Testoor judged nothing.</p>
-<p>I refused one number for a whole program. The floor is asked of the functions that a change reaches, and a team writes a higher one for the code where a mistake would cost most.</p>
-<p>I refused to let a test be left out of a run without a record of it. A test left out is left out by name, and each record prints the name.</p>
-<p>I refused to let a floor be met when nothing was looked at. A floor that asks for a grade, given to a run that carries no record of what the change reaches, is not met.</p>
+<h2>The choices of the design</h2>
+<p>Testoor does not ask a team to write its tests again before its first run. A test that prints none of Testoor's lines is started, and recorded by how it ended.</p>
+<p>Testoor does not call such a test passed. <code>UNJUDGED</code> is the true word for it: it ended without an error, and Testoor judged nothing.</p>
+<p>No single number serves a whole program. The floor is asked of the functions that a change reaches, and a team writes a higher one for the code where a mistake would cost most.</p>
+<p>No test is left out of a run without a record of it. A test left out is left out by name, and each record prints the name.</p>
+<p>A floor is not met when nothing was looked at. A floor that asks for a grade, given to a run that carries no record of what the change reaches, is not met.</p>
 <h2>The tests behind this chapter</h2>
 <p>Testoor keeps earlier runs with the output that a person once checked as right, and must print that output again each time its own tests run (chapter 33). Among them are four runs with a floor. One is met. One is not met because too few claims are kept. Two ask for a grade over what a change reaches, one of them with a function below the grade.</p>
 <p>Tests of Testoor's core, the main part of its program, check the rest: a false claim refuses every floor, and a floor that asks for a grade is not met when the run carries no record of the change. The core's 210 tests passed on 20 December 2026, at commit cf63db163 of Softanza's library, the collection of ready-made code that holds Testoor's own code; a commit is one saved state of those files.</p>
@@ -9230,10 +9230,10 @@ exit 1
 <p>The grades changed. <code>average_test.py</code> runs <code>average</code> and <code>total</code> and ran well; <code>largest_test.py</code> runs <code>largest</code> and ran well. So the three functions are <code>exemplified</code>.</p>
 <p>Read the grade of <code>largest</code> again. <code>largest</code> is <code>exemplified</code>, and the false claim is about <code>largest</code>. Both are true. A grade says that a test that ran well ran the function. It does not say that the function is right for every input: <code>largest_test.py</code> asks for the largest of three prices and is right, and the unittest test asks for the largest of none and finds an error. The record keeps both facts, the grade on one line and the false claim on another, and the command gives back 1.</p>
 <p>A team that requires a grade before it accepts a change (chapter 50) requires it of this one record, whichever tool each test was written for.</p>
-<h2>What I chose not to do</h2>
-<p>I refused to ask a team to leave its tool. Its tests stay in the tool that they were written for, with that tool's comparisons and that tool's report.</p>
-<p>I refused to write comparison functions for other languages. A language's own tools know how to compare its values; Testoor reads whether the comparison was true.</p>
-<p>I refused to measure lines. A line that ran is not a line that a test checked.</p>
+<h2>The choices of the design</h2>
+<p>Testoor does not ask a team to leave its tool. Its tests stay in the tool that they were written for, with that tool's comparisons and that tool's report.</p>
+<p>Testoor has no comparison functions for other languages. A language's own tools know how to compare its values; Testoor reads whether the comparison was true.</p>
+<p>Testoor does not measure lines. A line that ran is not a line that a test checked.</p>
 <h2>The tests behind this chapter</h2>
 <p>Among the tests of Testoor's core, the main part of its program, several give it a tour that prints its own lines, as the team's file makes unittest do, and check each verdict. Testoor's stored cases are earlier runs kept with the output that a person checked (chapter 33). They hold a tour written in Python that prints its own lines, and a function run only by a tour whose claim is false, which gets the grade <code>observed</code>. The core's 210 tests passed on 20 December 2026, at commit cf63db163 of Softanza's library, the collection of ready-made code that holds Testoor's own code; a commit is one saved state of those files.</p>
 <h2>Where the usual way is better</h2>
@@ -9455,10 +9455,10 @@ testoor impact: selected 2 of 3 tours; the change reaches 3 node(s) by calls the
 <li>the change proposed to <code>total</code> reaches the function that no test ran.</li>
 </ul>
 <p>And that person can ask for two things before saying yes: a test of <code>receipt</code>, and a decision on what the largest price of an empty list must be. Chapter 50 shows how a team writes the first as a rule that its server, the computer that checks each change, applies every time. The rule is a floor, the least evidence that a run must give. It refuses a change to the code that handles money until a claim about that code is kept.</p>
-<h2>What I chose not to do</h2>
-<p>I refused to print a percentage. A percentage leads to one question, whether it is high enough. It hides the question that a person who decides should ask: which function is not tested?</p>
-<p>I refused to end the page on its figures. Its last section says what the figures do not show, in every report, so that no reader reads a count of examples as a proof.</p>
-<p>I refused to let Testoor write where the figures come from. The lines at the head are the team's: Testoor did not see which state of the program was run, and does not say that it did.</p>
+<h2>The choices of the design</h2>
+<p>The report prints no percentage. A percentage leads to one question, whether it is high enough. It hides the question that a person who decides should ask: which function is not tested?</p>
+<p>The page does not end on its figures. Its last section says what the figures do not show, in every report, so that no reader reads a count of examples as a proof.</p>
+<p>Testoor does not write where the figures come from. The lines at the head are the team's: Testoor did not see which state of the program was run, and does not say that it did.</p>
 <h2>The tests behind this chapter</h2>
 <p>Testoor keeps earlier reports with the text that a person once checked as right, and must write that text again, exactly, each time its own tests run. Among them: a report with two functions owed a test, and one with a function owed a test and four capped. The 210 tests of Testoor's core, the main part of its program, passed on 20 December 2026, at commit cf63db163 of Softanza's library, the collection of ready-made code that holds Testoor's own code.</p>
 <h2>Where the usual way is better</h2>

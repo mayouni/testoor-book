@@ -227,13 +227,13 @@ The second is about the policy's file. The policy's court refuses an agent's ref
 
 On those two conditions, the court and the gate judge a posture that the agent did not choose, against a policy that the agent cannot change.
 
-## What I chose not to do
+## The choices of the design
 
-I refused one level of evidence for every change. Asking every claim of every change slows the people a team trusts and teaches them to delete the claims that get in the way; asking little of every change lets an agent's thousandth change through on the evidence of its first.
+No single level of evidence serves every change. Asking every claim of every change slows the people a team trusts and teaches them to delete the claims that get in the way; asking little of every change lets an agent's thousandth change through on the evidence of its first.
 
-I refused to keep the policy in a file of settings with no court. As a sentence with its court, the policy has a floor of trust on each of its values, and a change to it is a refinement, with its author, its posture and its inverse. Who may open the file itself is still the team's to settle, as the section above says.
+The policy is not kept in a file of settings with no court. As a sentence with its court, the policy has a floor of trust on each of its values, and a change to it is a refinement, with its author, its posture and its inverse. Who may open the file itself is still the team's to settle, as the section above says.
 
-I refused to let a policy that its court does not accept count as a policy. When the sentence is refused, or lacks a setting, the gate does not run with settings of its own choosing: it ends with a message that says why.
+A policy that its court does not accept does not count as a policy. When the sentence is refused, or lacks a setting, the gate does not run with settings of its own choosing: it ends with a message that says why.
 
 ## The tests behind this chapter
 

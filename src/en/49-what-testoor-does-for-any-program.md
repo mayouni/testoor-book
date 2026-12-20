@@ -267,13 +267,13 @@ Three words of the last rows belong to other parts of the book. Haro is a langua
 
 The middle column needs the Testoor program and nothing else of Softanza. Two of its cells say `needs Haro`, for one reason: to put a mistake in a program, or to check a file written in a language, Testoor must read that language, and Testoor reads Haro.
 
-## What I chose not to do
+## The choices of the design
 
-I refused to let Testoor read a Python file with Haro's rules. Haro's rules, read on Python's text, find the wrong things: two slashes begin a comment in Haro and divide a number in Python. A file that is not Haro's is never read by Haro's rules. A graph in another language is complete only on the statement of its tool, and a test in another language is read word by word.
+Testoor does not read a Python file with Haro's rules. Haro's rules, read on Python's text, find the wrong things: two slashes begin a comment in Haro and divide a number in Python. A file that is not Haro's is never read by Haro's rules. A graph in another language is complete only on the statement of its tool, and a test in another language is read word by word.
 
-I refused to write Testoor's own reading of Python. The people who make a language have tools that read it. Testoor takes the lines of such a tool and says, in its record, whose statement the word `complete` is.
+Testoor has no reading of Python of its own. The people who make a language have tools that read it. Testoor takes the lines of such a tool and says, in its record, whose statement the word `complete` is.
 
-I refused to count a graph as complete when nothing says so. Lines that do not say `LOOKED|late` give a graph that is not complete, and every test is selected: the run takes longer, and no test is left out wrongly.
+A graph is not counted as complete when nothing says so. Lines that do not say `LOOKED|late` give a graph that is not complete, and every test is selected: the run takes longer, and no test is left out wrongly.
 
 ## The tests behind this chapter
 

@@ -143,13 +143,13 @@ In words: the court reads the ledger back as five sentences. The first and the l
 
 A treasurer who does not read Haro reads this.
 
-## What I chose not to do
+## The choices of the design
 
-I refused to write a court by hand. The court is made from the declaration, so a rule is written once: change the declaration, make the court again, and the court and the rule cannot disagree.
+A court is not written by hand. The court is made from the declaration, so a rule is written once: change the declaration, make the court again, and the court and the rule cannot disagree.
 
-I refused a declared language that can do anything. The eleventh of Haro's founding principles says that the languages declared with Haro are total: in them, nothing can repeat forever, and nothing asks the computer to act outside the language, such as reading a file or sending a message. A sentence of such a language cannot run forever and cannot act outside itself; a computation that needs more is written in Haro itself, at the level where programs are written, and named in the declaration.
+A language declared with Haro cannot do everything. The eleventh of Haro's founding principles says that the languages declared with Haro are total: in them, nothing can repeat forever, and nothing asks the computer to act outside the language, such as reading a file or sending a message. A sentence of such a language cannot run forever and cannot act outside itself; a computation that needs more is written in Haro itself, at the level where programs are written, and named in the declaration.
 
-I refused a refusal without a name. Every refusal that a declaration writes has a code, and the court gives that code each time.
+No refusal is without a name. Every refusal that a declaration writes has a code, and the court gives that code each time.
 
 ## The tests behind this chapter
 

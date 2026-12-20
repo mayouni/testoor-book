@@ -77,11 +77,11 @@ A gate cannot wait for the tests to be rewritten: it needs the tests that exist 
 
 So each habit that Testoor does not follow is a habit that a gate must not have, and Parts II to VIII all follow this idea.
 
-## What I chose not to do
+## The choices of the design
 
-I refused to call these habits mistakes. Each one serves many teams well, and each chapter of the following parts has a section, "Where the usual way is better", that says where.
+This book does not call these habits mistakes. Each one serves many teams well, and each chapter of the following parts has a section, "Where the usual way is better", that says where.
 
-I refused to forbid them. A team that uses Testoor may keep a mock, a percentage or a full run of its tests where it wants them; Testoor gives the other way beside it.
+Testoor does not forbid them. A team that uses Testoor may keep a mock, a percentage or a full run of its tests where it wants them; Testoor gives the other way beside it.
 
 ## The tests behind this chapter
 

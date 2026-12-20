@@ -145,11 +145,11 @@ exit 0
 
 The gate compares verdicts. Two options agree, for the gate, when each claim of the tests gets the same verdict on both. It does not compare what the program printed, nor what it did between two claims. A difference that no claim states is not seen: with a test that made only the second claim, about the room left, the three ways would have agreed. The claim "a day at the limit posts ten payments" is the claim on which they differ, and somebody had to write it.
 
-## What I chose not to do
+## The choices of the design
 
-I refused to compare the options by reading them. A program that reads `amount < daily` and `amount <= daily` as texts can say that they are written differently, which everyone sees; whether they act alike is a question for a run.
+The gate does not compare the options by reading them. A program that reads `amount < daily` and `amount <= daily` as texts can say that they are written differently, which everyone sees; whether they act alike is a question for a run.
 
-I refused to let the majority of the options decide. The first option that the court accepts is the one that the others are compared with, and the command says which one it is: the option that a team trusts goes first.
+The majority of the options does not decide. The first option that the court accepts is the one that the others are compared with, and the command says which one it is: the option that a team trusts goes first.
 
 ## The tests behind this chapter
 

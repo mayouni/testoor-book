@@ -187,11 +187,11 @@ testoor property: three_ways_fixed held on 200 inputs, seed 5: grade 3, generali
 
 Every run kept its claims, on all two hundred lists: grade 3, a claim true on many inputs (chapter 27), and not one expected result was written.
 
-## What I chose not to do
+## The choices of the design
 
-I refused to write the check by hand for each operation. Testoor writes it from the graph, for every operation that it finds in three ways whose methods take no parameter, so an operation added to the class tomorrow, with names of the same pattern, is checked once the graph and the test are written again.
+The check is not written by hand for each operation. Testoor writes it from the graph, for every operation that it finds in three ways whose methods take no parameter, so an operation added to the class tomorrow, with names of the same pattern, is checked once the graph and the test are written again.
 
-I refused to walk a triple whose result changes from one call to the next. An operation whose name holds `random` or `shuffle` gives another result at each call, so its three ways cannot agree, and Testoor names it in its record as of chance instead of walking it.
+Testoor does not walk a triple whose result changes from one call to the next. An operation whose name holds `random` or `shuffle` gives another result at each call, so its three ways cannot agree, and Testoor names it in its record as of chance instead of walking it.
 
 ## The tests behind this chapter
 

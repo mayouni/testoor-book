@@ -49,7 +49,10 @@ The Aicha book's ten elements (its SHAPE-02 and SHAPE-03):
    teams that test software, the people who write testing tools, the AI industry. Never "the field".
 3. `## The principle of this chapter`: opens on one bold sentence, which the contents print.
 4. Free sections (a title of six words at most) that run, then read.
-5. `## What I chose not to do`: each paragraph begins "I refused".
+5. `## The choices of the design`: each paragraph states one choice of Testoor, Haro, the gate or the page, in the third
+   person ("Testoor does not...", "The gate never..."), then its reason. Never "I refused": the book is written in the
+   name of its human author, and never from the side of the AI agent that drafted it (the author's AICHA-D25, said again
+   for this book on 2026-12-20, RULINGS.md TESTOOR-D23).
 6. `## The tests behind this chapter`: the tests that hold what the chapter says of the programs.
 7. `## Where the usual way is better`: the loss printed beside the win.
 8. `## What is built, what is designed`: from the front matter's `stage`, in affirmative sentences.

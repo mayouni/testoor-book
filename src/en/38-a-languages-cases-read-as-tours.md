@@ -108,11 +108,11 @@ The word at the head of each line is the tour's verdict: `KEPT`, every claim of 
 
 Each folder is named for the version of Haro that first made its language; the folders between them hold other files of Haro's. The ten tours have 144 steps: ten for the languages and 134 for the cases. All 349 claims were kept: 339 are what the cases state, and 10 are Testoor's own, one for each language's court. `owned` counts the tours that the walk found and `run` the tours that it ran, two figures that Testoor keeps apart (chapter 13), so that a tour found and not run is seen. Chapter 39 shows a claim that fails.
 
-## What I chose not to do
+## The choices of the design
 
-I refused to change a file of cases to make Testoor read it. The files are Haro's, written, as their comments say, before their court's code, with any case added later named as such; Testoor reads each case as it stands, and a case written for Haro's guard is a test for Testoor without a line changed.
+No file of cases is changed to make Testoor read it. The files are Haro's, written, as their comments say, before their court's code, with any case added later named as such; Testoor reads each case as it stands, and a case written for Haro's guard is a test for Testoor without a line changed.
 
-I refused to judge a case by rules of my own. A first line, a count, a word, a refusal's name: each claim reads the court's output by the rules by which Haro's guard reads it, so the two judge a case alike.
+Testoor does not judge a case by rules of its own. A first line, a count, a word, a refusal's name: each claim reads the court's output by the rules by which Haro's guard reads it, so the two judge a case alike.
 
 ## The tests behind this chapter
 

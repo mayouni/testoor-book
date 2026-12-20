@@ -165,13 +165,13 @@ exit 1
 
 `HUNG`: the test was still running at its deadline. Testoor ended it, and recorded the step that it was in and the claim that it had planned. The command gives back 1. Without `--timeout`, a test started from a manifest has two minutes after its first line.
 
-## What I chose not to do
+## The choices of the design
 
-I refused to give Python a Testoor of its own. One program reads the lines of every test, in every language, and gives every verdict, so a claim means the same thing in a Python test and in a Haro test.
+Python has no Testoor of its own. One program reads the lines of every test, in every language, and gives every verdict, so a claim means the same thing in a Python test and in a Haro test.
 
-I refused to make a test load a library of Testoor, a library being a file of ready-made code. The test prints three kinds of line with the language's own `print`. A team can write the two functions of this chapter itself.
+A test loads no library of Testoor, a library being a file of ready-made code. The test prints three kinds of line with the language's own `print`. A team can write the two functions of this chapter itself.
 
-I refused to call a test passed when its plan is not complete. A test that announces four claims and prints three is never recorded as `KEPT`. When it ended with an error or at its deadline, the missing claim is `unreached` and the command gives back 1. When it ended without an error, the missing claim is `unjudged`: Testoor says that it could not judge it.
+A test whose plan is not complete is never called passed. A test that announces four claims and prints three is never recorded as `KEPT`. When it ended with an error or at its deadline, the missing claim is `unreached` and the command gives back 1. When it ended without an error, the missing claim is `unjudged`: Testoor says that it could not judge it.
 
 ## The tests behind this chapter
 

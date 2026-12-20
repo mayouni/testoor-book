@@ -196,13 +196,13 @@ count LIMIT 1
 
 This run also shows how one refinement follows another. Each refinement that the gate keeps leaves three files, named after the ledger that it was given: the refined ledger, the inverse and the record. A second refinement of the same ledger would replace them. So the next refinement is given the ledger that the last one left, as the undo was here, and each kept refinement then has its own three files.
 
-## What I chose not to do
+## The choices of the design
 
-I refused a gate that says only yes or no. A refused refinement names the claim that refused it, in the words of the test, so the person or the agent that proposed the change knows what it broke.
+The gate does not say only yes or no. A refused refinement names the claim that refused it, in the words of the test, so the person or the agent that proposed the change knows what it broke.
 
-I refused to keep a refinement without the means to check it again. A verdict that cannot be made again cannot be checked later; the record names the files, the tests and the seed, and `--again` uses them.
+No refinement is kept without the means to check it again. A verdict that cannot be made again cannot be checked later; the record names the files, the tests and the seed, and `--again` uses them.
 
-I refused to let a refused refinement leave a trace. The court writes its files before the tests run, since the tests must read the refined ledger; when the tests refuse, Testoor removes those files and puts back what stood there.
+A refused refinement leaves no trace. The court writes its files before the tests run, since the tests must read the refined ledger; when the tests refuse, Testoor removes those files and puts back what stood there.
 
 ## The tests behind this chapter
 

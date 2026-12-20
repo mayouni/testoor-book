@@ -154,11 +154,11 @@ A team does not need grade 4 everywhere. A gate can ask for a grade over the fun
 
 A floor reads the grades that the run's own tours give. A tour gives grades 3 and 4 when its test tries many inputs inside its own run, as a test that loads Softanza's library does (chapter 28). `testoor property`, which runs the test once for each input, writes its grade in its own record, which a floor does not read. So in a run, the tests of this chapter reach grade 2 at most; a gate that asks for grade 4 of them reads the record of `testoor property` itself.
 
-## What I chose not to do
+## The choices of the design
 
-I refused to give one figure for the whole program. A share of lines run puts `Receipt()`, which ran under a wrong claim, and `Total()`, run by a test whose claim was true, in the same count. Testoor gives each function its grade, and a person reads which ones stand low.
+Testoor gives no single figure for the whole program. A share of lines run puts `Receipt()`, which ran under a wrong claim, and `Total()`, run by a test whose claim was true, in the same count. Testoor gives each function its grade, and a person reads which ones stand low.
 
-I refused to let a grade say more than its evidence. Grade 4 covers every input inside the limit; a list of four items is outside it, and the grade says nothing of it.
+A grade says no more than its evidence. Grade 4 covers every input inside the limit; a list of four items is outside it, and the grade says nothing of it.
 
 ## The tests behind this chapter
 

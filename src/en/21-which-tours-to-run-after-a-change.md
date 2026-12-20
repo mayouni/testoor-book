@@ -119,11 +119,11 @@ testoor impact: selected 2 of 2 tours; …; the record is not complete, so every
 
 The test of `Average()` does not run `Largest()`, and Testoor selects it all the same. A graph that says it does not show every call cannot say which tours a change cannot affect, so Testoor lists them all: where the graph says that it cannot follow a call, Testoor never guesses.
 
-## What I chose not to do
+## The choices of the design
 
-I refused to leave a tour out of the list on a graph that is not complete. A choice made from a graph that is missing calls could leave out the one tour that the change breaks. Testoor's record says that the graph is not complete, and the list then holds every tour.
+Testoor leaves no tour out of the list on a graph that is not complete. A choice made from a graph that is missing calls could leave out the one tour that the change breaks. Testoor's record says that the graph is not complete, and the list then holds every tour.
 
-I refused to choose the tours by the files that they bring in, as Jest does. Every tour of the folder `shop` brings in the same file, `prices.haro`, and a choice by files would run all three after any change to it. Testoor chooses by function.
+Testoor does not choose the tours by the files that they bring in, as Jest does. Every tour of the folder `shop` brings in the same file, `prices.haro`, and a choice by files would run all three after any change to it. Testoor chooses by function.
 
 ## The tests behind this chapter
 

@@ -145,11 +145,11 @@ At the top, `entries` gives the same function for the whole run: `Largest`, whic
 
 What is the comparison for, then? It names two functions: `Ask`, where the graph cannot see, and `Largest`, which the run reached through it. A team that reads them can write the call with the function's name, as `Receipt()` does, and the graph is complete again; the choice of tours after a change then narrows again.
 
-## What I chose not to do
+## The choices of the design
 
-I refused to guess which function a name built while the program runs calls. A guess could leave out the one function that it got wrong, and a choice of tours made from it would leave out a tour with it. Testoor's record of the graph says that it is not complete, and why, and every choice made from it takes every tour (chapter 21).
+Testoor does not guess which function a name built while the program runs calls. A guess could leave out the one function that it got wrong, and a choice of tours made from it would leave out a tour with it. Testoor's record of the graph says that it is not complete, and why, and every choice made from it takes every tour (chapter 21).
 
-I refused to take the run as the graph. A run shows the calls that one run made, with its inputs: `Ask("Total", …)` calls another function than `Ask("Largest", …)`. Testoor keeps the two records apart, and compares them.
+Testoor does not take the run as the graph. A run shows the calls that one run made, with its inputs: `Ask("Total", …)` calls another function than `Ask("Largest", …)`. Testoor keeps the two records apart, and compares them.
 
 ## The tests behind this chapter
 

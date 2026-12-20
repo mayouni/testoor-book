@@ -86,11 +86,11 @@ Each folder is named for the version of Haro that first made its language, and e
 
 The checks of the checked build are those of Zig, so the mistakes that they catch are in Haro's program itself, the part written in Zig that reads and runs a court: an index past the end of a list, or a number grown past the size that holds it. Where the checked build halts on such a mistake, the fast build may go on with a wrong value. The checked build then writes the mistake on its error stream, which the claim does not compare, nor does it compare the exit code; but it prints nothing more on its standard output. When it halts before the end of the output, the claim sees the bytes missing from that point on, and fails, naming the case. When the two print the same bytes, the fast build's verdict on that sentence is the checked build's too.
 
-## What I chose not to do
+## The choices of the design
 
-I refused to compare only the verdicts of the two builds. The claim compares every byte that each printed for the case, its first line and all the lines after it, so a difference in a count or in a word is seen even when both builds accept the sentence.
+Testoor does not compare only the verdicts of the two builds. The claim compares every byte that each printed for the case, its first line and all the lines after it, so a difference in a count or in a word is seen even when both builds accept the sentence.
 
-I refused to make the claim of the two builds a test of its own. It is one more claim of each case, in the same tour, so a case that fails on one build fails in the report beside its other claims.
+The claim of the two builds is not a test of its own. It is one more claim of each case, in the same tour, so a case that fails on one build fails in the report beside its other claims.
 
 ## The tests behind this chapter
 

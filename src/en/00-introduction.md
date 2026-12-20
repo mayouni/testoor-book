@@ -162,7 +162,7 @@ Every chapter is built the same way, so that you always know where you are.
 |---|---|
 | What is usually done | How the subject is handled today, by programmers, by the teams that test software, or by the people who write testing tools. I describe it from my own experience, and I cite no book or article for it. |
 | The principle of this chapter | The idea of the chapter, in one sentence. Then the chapter shows the programs at work, in sections with titles of their own. |
-| What I chose not to do | The choices I did not make when I designed Testoor, and why. |
+| The choices of the design | What Testoor, Haro and the gate do not do, and why. |
 | The tests behind this chapter | The tests that keep true what the chapter says about the programs. |
 | Where the usual way is better | What other ways of testing do better, said plainly. |
 | What is built, what is designed | What runs today, and what is planned. |

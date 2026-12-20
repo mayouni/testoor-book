@@ -77,13 +77,13 @@ And it needs a run that gives the same verdict when it is run again. A gate that
 
 So the four needs of Softanza's programmers, in October 2026, were already the four needs of a gate. Testoor was made for the needs of the library's programmers, and it serves the needs of the gate.
 
-## What I chose not to do
+## The choices of the design
 
-I refused to rewrite the library's tests. A file that Testoor cannot read is named in its record, by name, and stays as it is.
+Testoor does not rewrite the library's tests. A file that Testoor cannot read is named in its record, by name, and stays as it is.
 
-I refused to add a sixth program with a summary of its own. Testoor is made to replace the five with one, and its record has one form for a person and one for a program, with the same content.
+Testoor is not a sixth program with a summary of its own. Testoor is made to replace the five with one, and its record has one form for a person and one for a program, with the same content.
 
-I refused to give one percentage in place of the list of what ran. A percentage says how much; a list says what, and a gate needs to know what.
+Testoor gives no single percentage in place of the list of what ran. A percentage says how much; a list says what, and a gate needs to know what.
 
 ## The tests behind this chapter
 

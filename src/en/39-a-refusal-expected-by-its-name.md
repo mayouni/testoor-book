@@ -85,11 +85,11 @@ A case's cites are compared whole, in their order: the same code with the same c
 
 The right case R4 expects `RATIONALE`, citing `article:1`, the code and the cite that the court gave.
 
-## What I chose not to do
+## The choices of the design
 
-I refused to read a refusal's rule from its message. A message is rewritten more often than a rule, and two rules can have messages that share their words; the code is the rule's own name.
+Testoor does not read a refusal's rule from its message. A message is rewritten more often than a rule, and two rules can have messages that share their words; the code is the rule's own name.
 
-I refused to call a case with the wrong name a broken test. Its claim's result is different, as any claim of chapter 13 whose result differs from the one expected: the file of cases stands as written, and the person who reads the report decides whether the case or the court is wrong.
+Testoor does not call a case with the wrong name a broken test. Its claim's result is different, as any claim of chapter 13 whose result differs from the one expected: the file of cases stands as written, and the person who reads the report decides whether the case or the court is wrong.
 
 ## The tests behind this chapter
 

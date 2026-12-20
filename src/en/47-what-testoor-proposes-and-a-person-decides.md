@@ -178,13 +178,13 @@ When it ran, the draft's fifth line printed `answered: the treasury`, which this
 
 That is the difference between what Testoor proposes and what a person decides. Testoor can say where to look and what to call. What the program ought to give is known by the people the program is for. A claim written by whoever wrote the code would check the code against itself.
 
-## What I chose not to do
+## The choices of the design
 
-I refused to let a proposal change a verdict. The list of suspects and the draft are read by a person or an agent; neither writes the record of a run, and each record that proposes says so in its first words.
+A proposal does not change a verdict. The list of suspects and the draft are read by a person or an agent; neither writes the record of a run, and each record that proposes says so in its first words.
 
-I refused to write an expected result into a draft. When it is run, the draft prints "the treasury"; a tool that wrote what the program gives as the result expected would make a test that passes today and protects whatever the program does today, right or wrong.
+A draft holds no expected result. When it is run, the draft prints "the treasury"; a tool that wrote what the program gives as the result expected would make a test that passes today and protects whatever the program does today, right or wrong.
 
-I refused to rank suspects by a guess about the cause. The order is a count, how many functions call each one, which a reader can check against the graph: the list says where to read first, and leaves the cause to its reader.
+Testoor does not rank suspects by a guess about the cause. The order is a count, how many functions call each one, which a reader can check against the graph: the list says where to read first, and leaves the cause to its reader.
 
 ## The tests behind this chapter
 

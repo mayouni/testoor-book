@@ -123,11 +123,11 @@ Run it, wait a few seconds, and run it again.
 
 Compare the two runs on your screen. When no seed is written down, Haro takes its starting number from the time at which the run begins, counted in whole seconds: two runs a second or more apart start from different numbers, and so almost always throw differently; two runs started within the same second throw the same. Nothing in the program or in a test says from which number a run started. Chapter 26 shows how Testoor lists a test that reaches chance and sets no seed.
 
-## What I chose not to do
+## The choices of the design
 
-I refused to let a test that chooses at random run without saying from which number. `Seed()` prints the seed, and Testoor keeps it in the record of the run, beside the claims: a failure found with the seed 7 is found again with the seed 7.
+A test that chooses at random does not run without saying from which number. `Seed()` prints the seed, and Testoor keeps it in the record of the run, beside the claims: a failure found with the seed 7 is found again with the seed 7.
 
-I refused to count the same throws at two runs as proof that a test controls chance. Two runs started a moment apart can agree, because Haro took the same starting number from the time both times; Testoor counts a test as controlling chance when the test itself names the seed.
+Testoor does not count the same throws at two runs as proof that a test controls chance. Two runs started a moment apart can agree, because Haro took the same starting number from the time both times; Testoor counts a test as controlling chance when the test itself names the seed.
 
 ## The tests behind this chapter
 

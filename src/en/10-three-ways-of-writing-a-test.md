@@ -105,11 +105,11 @@ The two tests in the second and third ways have no scenario. Testoor gave each o
 
 A test written for another testing tool, such as pytest, is written in that tool's way, and keeps running in that tool: Testoor does not ask a team to rewrite it. A test in another language can also print its claims in lines of Testoor's own form; Part XI shows a test written in Python that prints its claims that way, run by Testoor.
 
-## What I chose not to do
+## The choices of the design
 
-I refused to give Testoor a way of writing tests of its own. A way of its own would ask every team to rewrite its tests: rewriting the tests that exist is the first of the six habits that chapter 7 named.
+Testoor has no way of writing tests of its own. A way of its own would ask every team to rewrite its tests: rewriting the tests that exist is the first of the six habits that chapter 7 named.
 
-I refused to make the three ways one. Each way has a reason: a scenario reads as a story, a list of claims is short to write, and an expected result written under the code reads as an example. Testoor reads them as they are.
+The three ways are not made into one. Each way has a reason: a scenario reads as a story, a list of claims is short to write, and an expected result written under the code reads as an example. Testoor reads them as they are.
 
 ## The tests behind this chapter
 

@@ -95,11 +95,11 @@ testoor perceive: sound.tone-wrong is unperceived in sound/perceptions.json
 
 The registry did not exist, and `testoor perceive` began it. Its one entry now waits for a person, as the formant voice of chapter 35 does.
 
-## What I chose not to do
+## The choices of the design
 
-I refused to let a counter written after the fact stand in for the listener. The sound plane holds its repaired rate with a test that times a buffer of 22050 samples a second against its own duration, and that test now sees the first mistake; a claim of a sense stays open until a person has listened.
+A counter written after the mistake does not take the listener's place. The sound plane holds its repaired rate with a test that times a buffer of 22050 samples a second against its own duration, and that test now sees the first mistake; a claim of a sense stays open until a person has listened.
 
-I refused to write a verdict for you. The page gives the arithmetic and records what is owed to a listener; whether `tone_wrong.wav` sounds for one second is yours to say, in your words.
+The page writes no verdict for you. The page gives the arithmetic and records what is owed to a listener; whether `tone_wrong.wav` sounds for one second is yours to say, in your words.
 
 ## The tests behind this chapter
 

@@ -127,11 +127,11 @@ Haro's design goes further, with two words written on a function. A function dec
 
 Testoor is designed to keep such a proof as grade 5, `proved` (chapter 27): a claim proved for every input, kept with the exact bytes of the code that it proves, so that, once the code changes, the proof no longer counts.
 
-## What I chose not to do
+## The choices of the design
 
-I refused to let Testoor check a proof. A proof is a checker's work, Haro's or another prover's; Testoor is designed to keep what the checker established, with the code that it was about, and a proof of other bytes is not kept.
+Testoor does not check a proof. A proof is a checker's work, Haro's or another prover's; Testoor is designed to keep what the checker established, with the code that it was about, and a proof of other bytes is not kept.
 
-I refused to call a function proved because its tests passed. Grade 4 tried every input inside a limit; grade 5 needs no limit, and no run gives it.
+A function is not called proved because its tests passed. Grade 4 tried every input inside a limit; grade 5 needs no limit, and no run gives it.
 
 ## The tests behind this chapter
 

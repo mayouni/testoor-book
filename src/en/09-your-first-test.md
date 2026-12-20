@@ -169,11 +169,11 @@ Notice what happened. The program is right: 5 and 10 make 15. The test is wrong:
 
 Save the test with 15 again before you go on.
 
-## What I chose not to do
+## The choices of the design
 
-I refused to give Testoor a way of writing tests of its own. The functions of this chapter follow the library's own, and Testoor reads the lines that they print.
+Testoor has no way of writing tests of its own. The functions of this chapter follow the library's own, and Testoor reads the lines that they print.
 
-I refused to start with a test that is only seen passing. A first test should also be seen with a claim that differs, named, so that its reader knows from the first day what a different result looks like.
+The first test of this chapter is not only seen passing. A first test should also be seen with a claim that differs, named, so that its reader knows from the first day what a different result looks like.
 
 ## The tests behind this chapter
 

@@ -146,13 +146,13 @@ A person reads `3 kept, 1 unreached`; a program that checks changes reads `"exit
 
 So each can check what the others were told. When an AI agent tells a person "the tests of my change pass", the person can read the record that the agent read, if the agent kept it, or run the same command and read the same record. And the program that checks the change reads the same number from the same record.
 
-## What I chose not to do
+## The choices of the design
 
-I refused to write a Testoor for each language. A test in any language prints its claims in Testoor's form, and the one program judges it; for a test written in Haro, Testoor does more, because it reads the test before the run.
+There is no Testoor for each language. A test in any language prints its claims in Testoor's form, and the one program judges it; for a test written in Haro, Testoor does more, because it reads the test before the run.
 
-I refused to give an AI agent a record of its own. An agent reads the record that a person reads, as data, and a person can read what the agent was told.
+An AI agent has no record of its own. An agent reads the record that a person reads, as data, and a person can read what the agent was told.
 
-I refused to make the text the only form of the record, or the JSON the only form. A person should not have to read data, and a program should not have to read sentences.
+The text is not the only form of the record, and neither is the JSON. A person should not have to read data, and a program should not have to read sentences.
 
 ## The tests behind this chapter
 

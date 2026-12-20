@@ -128,11 +128,11 @@ Look at what Testoor gave after the second refinement: a record that names the c
 
 In this chapter you ran the court and the tests one after the other, by hand, and you read the two results yourself. Part X shows the gate that asks Testoor as one of its checks: it finds the tests that a refinement concerns, runs them on the program as the refinement would leave it, and keeps or refuses the refinement on their record. That is what Testoor was made for, and the seven principles of this book, one in each of Parts II to VIII, are what make its record trustworthy.
 
-## What I chose not to do
+## The choices of the design
 
-I refused a gate of rules alone. A refinement that respects every rule and breaks the program would be kept, and found later, by the people who use the program.
+The gate does not rest on rules alone. A refinement that respects every rule and breaks the program would be kept, and found later, by the people who use the program.
 
-I refused to give the gate a record of its own, apart from the one a person reads. The gate reads the same record as the person, in its form for a program, so that what the gate decided can be read by the person, line by line.
+The gate has no record of its own, apart from the one a person reads. The gate reads the same record as the person, in its form for a program, so that what the gate decided can be read by the person, line by line.
 
 ## The tests behind this chapter
 

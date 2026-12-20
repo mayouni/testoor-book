@@ -227,17 +227,17 @@ exit 0
 
 Three claims kept, no function of the reach below `exemplified`, and the command gives back 0. A rule written in a document asks a person to remember it. The floor named the function, said what was missing, and refused the change until a person wrote the claim.
 
-## What I chose not to do
+## The choices of the design
 
-I refused to ask a team to write its tests again before its first run. A test that prints none of Testoor's lines is started, and recorded by how it ended.
+Testoor does not ask a team to write its tests again before its first run. A test that prints none of Testoor's lines is started, and recorded by how it ended.
 
-I refused to call such a test passed. `UNJUDGED` is the true word for it: it ended without an error, and Testoor judged nothing.
+Testoor does not call such a test passed. `UNJUDGED` is the true word for it: it ended without an error, and Testoor judged nothing.
 
-I refused one number for a whole program. The floor is asked of the functions that a change reaches, and a team writes a higher one for the code where a mistake would cost most.
+No single number serves a whole program. The floor is asked of the functions that a change reaches, and a team writes a higher one for the code where a mistake would cost most.
 
-I refused to let a test be left out of a run without a record of it. A test left out is left out by name, and each record prints the name.
+No test is left out of a run without a record of it. A test left out is left out by name, and each record prints the name.
 
-I refused to let a floor be met when nothing was looked at. A floor that asks for a grade, given to a run that carries no record of what the change reaches, is not met.
+A floor is not met when nothing was looked at. A floor that asks for a grade, given to a run that carries no record of what the change reaches, is not met.
 
 ## The tests behind this chapter
 

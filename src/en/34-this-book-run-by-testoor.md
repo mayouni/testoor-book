@@ -49,11 +49,11 @@ Each row is a chapter, read by Testoor as one tour: its verdict, `KEPT` when eve
 
 This chapter is in the record too, with one claim, its record block. When Testoor runs this chapter's tour, the record on the book's disk is the one that an earlier run wrote, and the claim is that a record is there to be printed; when the run ends, Testoor's new record takes its place, and that new record, this chapter's row included, is what the page prints. What the record says is Testoor's.
 
-## What I chose not to do
+## The choices of the design
 
-I refused to type a result that a program prints. Every line under a run block is a line that the command printed when the book was made, `…` standing for what the page leaves out, and a command that does not print what its page shows makes the build end with the exit code 1.
+The book types no result that a program prints. Every line under a run block is a line that the command printed when the book was made, `…` standing for what the page leaves out, and a command that does not print what its page shows makes the build end with the exit code 1.
 
-I refused to let the book give its own verdict. The book's programs decide each block's claim, and Testoor gives each chapter its verdict, the record and the exit code, with the same judge as for any program's tests; the page only sets that record out as a table.
+The book does not give its own verdict. The book's programs decide each block's claim, and Testoor gives each chapter its verdict, the record and the exit code, with the same judge as for any program's tests; the page only sets that record out as a table.
 
 ## The tests behind this chapter
 

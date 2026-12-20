@@ -140,13 +140,13 @@ So Testoor does not give the court Haro's ledger. For each case that is a refine
 
 It holds the files that it held before, and no file whose name ends in `.refined` or in `.revert.rfn`. The next case, and the next tour, start from the same folder.
 
-## What I chose not to do
+## The choices of the design
 
-I refused to run a refinement in the folder of the sentence that the case names. A tour that leaves files in the folder that it tests gives the next tour another folder, and the order of the tours would then decide their verdicts.
+Testoor does not run a refinement in the folder of the sentence that the case names. A tour that leaves files in the folder that it tests gives the next tour another folder, and the order of the tours would then decide their verdicts.
 
-I refused to believe an undo that was not run. The court says that it wrote an inverse; the claim is that the inverse works, so Testoor runs it and compares bytes.
+Testoor does not trust an undo that was not run. The court says that it wrote an inverse; the claim is that the inverse works, so Testoor runs it and compares bytes.
 
-I refused a claim of refusal that an acceptance could satisfy. An accepted refinement's first line begins with `admitted:`, which is not `ok` either: a claim that asked only for a first line other than `ok` would be true of it.
+No claim of refusal can be satisfied by an acceptance. An accepted refinement's first line begins with `admitted:`, which is not `ok` either: a claim that asked only for a first line other than `ok` would be true of it.
 
 ## The tests behind this chapter
 

@@ -125,13 +125,13 @@ count LIMIT 1
 
 The ceiling of `main` is 5,000,000 again. The ledger is the one you started from.
 
-## What I chose not to do
+## The choices of the design
 
-I refused to keep the rules of a value away from the value. A ceiling and the trust that may change it are declared in the same place, and the gate reads them there. A rule written in a document is a rule that a program cannot check.
+The rules of a value are not kept away from the value. A ceiling and the trust that may change it are declared in the same place, and the gate reads them there. A rule written in a document is a rule that a program cannot check.
 
-I refused to let a change be kept without its author and its reason. The governance stage refuses a refinement that lacks its author or its reason, and every refinement, as a text, says who proposed it, at which level of trust, and why.
+No change is kept without its author and its reason. The governance stage refuses a refinement that lacks its author or its reason, and every refinement, as a text, says who proposed it, at which level of trust, and why.
 
-I refused to write the undo after the fact. The inverse is written in the same step as the change, so the way to undo a change exists from the moment the change is kept.
+The undo is not written later. The inverse is written in the same step as the change, so the way to undo a change exists from the moment the change is kept.
 
 ## The tests behind this chapter
 

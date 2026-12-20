@@ -116,11 +116,11 @@ The clock file prints a line for each thing that a test sets: `[testoor seed 7]`
 
 A test that sets the clock and the seed it depends on is a test whose run can be repeated: the same run, and the same evidence, on the same system, whenever it is asked for.
 
-## What I chose not to do
+## The choices of the design
 
-I refused to wait for a test to fail before naming what it depends on. The first test above has passed at every run so far; Testoor lists it from what it reached and what it set, not from what it did.
+Testoor does not wait for a test to fail before naming what it depends on. The first test above has passed at every run so far; Testoor lists it from what it reached and what it set, not from what it did.
 
-I refused to count a test as setting what Testoor has no line for. Testoor's record holds a line for the seed and a line for the clock, which a test prints to say what it set. A tour that reaches a file, what a person types, another program or code loaded while running is always listed, with the reason that nothing it prints sets them.
+Testoor does not count a test as setting something for which Testoor has no line. Testoor's record holds a line for the seed and a line for the clock, which a test prints to say what it set. A tour that reaches a file, what a person types, another program or code loaded while running is always listed, with the reason that nothing it prints sets them.
 
 ## The tests behind this chapter
 

@@ -97,11 +97,11 @@ The picture answers two questions that a person who tests the program asks. The 
 
 Chapter 19 shows which functions the tests of this program ran, and chapter 21 which tests a change concerns.
 
-## What I chose not to do
+## The choices of the design
 
-I refused to find the calls of a program by searching its text for names followed by parentheses. Testoor takes the graph from Haro's compiler, which reads the program as the computer reads it when it runs it: it knows which name is a function of the program, which is a function of Haro, and which is only a word between quotation marks, a text and not a call.
+Testoor does not find the calls of a program by searching its text for names followed by parentheses. Testoor takes the graph from Haro's compiler, which reads the program as the computer reads it when it runs it: it knows which name is a function of the program, which is a function of Haro, and which is only a word between quotation marks, a text and not a call.
 
-I refused to let a call by a name that the program builds while it runs pass without a word. A function can take a word, such as `"Total"`, and call the function of that name: Haro cannot see from the code which function that is. The record then says that it is not complete, and why (chapter 20).
+A call by a name that the program builds while it runs does not pass without a word. A function can take a word, such as `"Total"`, and call the function of that name: Haro cannot see from the code which function that is. The record then says that it is not complete, and why (chapter 20).
 
 ## The tests behind this chapter
 

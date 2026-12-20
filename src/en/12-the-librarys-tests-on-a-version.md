@@ -111,13 +111,13 @@ The broken claim is not a mistake of the team. It is a claim of the library that
 
 What the team did not do is test its copy against a stand-in. The claims that it checked are the library's own, written by the people who made the library.
 
-## What I chose not to do
+## The choices of the design
 
-I refused to test a version of a library against a stand-in that its own team wrote. A stand-in gives the results its author expected; the library's own tests say what the library claims.
+A version of a library is not tested against a stand-in that its own team wrote. A stand-in gives the results its author expected; the library's own tests say what the library claims.
 
-I refused to rewrite the library's tests for the version. Testoor changes the lines that load the library, and nothing else, and says in how many tests it changed them.
+Testoor does not rewrite the library's tests for the version. Testoor changes the lines that load the library, and nothing else, and says in how many tests it changed them.
 
-I refused to call a broken claim a mistake. The record says that a claim of the library is not kept by the version, and the team decides what that means.
+Testoor does not call a broken claim a mistake. The record says that a claim of the library is not kept by the version, and the team decides what that means.
 
 ## The tests behind this chapter
 

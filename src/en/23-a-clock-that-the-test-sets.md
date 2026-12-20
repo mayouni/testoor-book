@@ -129,11 +129,11 @@ SCENARIO: Three throws on a clock moved by steps
 
 `[testoor clock stepped]` is the line that `ClockTo()` prints, and `[PASS]` is what the test prints after a claim that was true. Testoor reads the line `[testoor clock stepped]` as what the test controls, and keeps it in its record of the run, the account that it writes of each run, when the run is made with the program's graph, the record of which function calls which (chapter 18): chapter 26 uses it to see which tests set the clock.
 
-## What I chose not to do
+## The choices of the design
 
-I refused to change the computer's clock for a test. The computer's clock serves every program running on it; a test that moved it would move them all. The clock file is the program's own clock, and a test sets it for its own run.
+A test does not change the computer's clock. The computer's clock serves every program running on it; a test that moved it would move them all. The clock file is the program's own clock, and a test sets it for its own run.
 
-I refused to let the clock move by itself in a test that steps it. A stepped clock moves only at `ClockTick()`, at `ClockAdvance()`, and at a jump that the test writes before the run (chapter 25): a test that measures a duration measures the steps that it made, and not how fast the computer was that day.
+In a test that steps the clock, the clock does not move by itself. A stepped clock moves only at `ClockTick()`, at `ClockAdvance()`, and at a jump that the test writes before the run (chapter 25): a test that measures a duration measures the steps that it made, and not how fast the computer was that day.
 
 ## The tests behind this chapter
 

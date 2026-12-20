@@ -156,11 +156,11 @@ The same holds for the parts of a program. The program of the introduction has t
 
 And a test that passed says what was true on the day it ran, of the program as it was that day. After a change, only a new run says whether its claims still hold.
 
-## What I chose not to do
+## The choices of the design
 
-I refused to put the word "success" in Testoor's record, or any word about the program as a whole. Testoor writes `KEPT`, the verdict of a test's claims: it says that the claims were true, and nothing more.
+Testoor's record holds no word "success", and no word about the program as a whole. Testoor writes `KEPT`, the verdict of a test's claims: it says that the claims were true, and nothing more.
 
-I refused to sum up the tests of a program as a share of its lines. The first run of this chapter ran every line of both programs, and each has a mistake: a share of lines run would have been the same for both. Part IV gives, instead, the functions that the tests ran and those that they did not, by name.
+Testoor does not sum up the tests of a program as a share of its lines. The first run of this chapter ran every line of both programs, and each has a mistake: a share of lines run would have been the same for both. Part IV gives, instead, the functions that the tests ran and those that they did not, by name.
 
 ## The tests behind this chapter
 

@@ -181,11 +181,11 @@ exit: 0
 
 All thirty-six: grade 4. For every pair of steps from 1 to 6, the worker is started again once for each stop.
 
-## What I chose not to do
+## The choices of the design
 
-I refused to sample a domain that can be tried whole. When the domain holds no more values than Testoor is asked to try, it tries every one, and, when the claim held on each, says so, `"exhaustive":true`; a draw at random could miss the empty list, the one that failed above.
+Testoor does not sample a domain that can be tried whole. When the domain holds no more values than Testoor is asked to try, it tries every one, and, when the claim held on each, says so, `"exhaustive":true`; a draw at random could miss the empty list, the one that failed above.
 
-I refused to let a limit cover more than what is tried. `testoor exhaust` refuses a limit of more than 4,096 schedules, and a depth above 6, rather than try some of the schedules: a grade 4 that rests on a part of the schedules would say more than its evidence.
+A limit covers no more than what is tried. `testoor exhaust` refuses a limit of more than 4,096 schedules, and a depth above 6, rather than try some of the schedules: a grade 4 that rests on a part of the schedules would say more than its evidence.
 
 ## The tests behind this chapter
 

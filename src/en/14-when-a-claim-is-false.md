@@ -178,11 +178,11 @@ exit 0
 In words: each of the four claims was true, and Testoor ends with the number 0.
 :::
 
-## What I chose not to do
+## The choices of the design
 
-I refused to give Testoor a command that copies the result that the program gave into the test, as its new result expected. Such a command makes every claim true in one step, and each claim that it corrects then checks only that the program keeps giving what it gave. The decision between the program and the test is yours.
+Testoor has no command that copies the result that the program gave into the test, as its new result expected. Such a command makes every claim true in one step, and each claim that it corrects then checks only that the program keeps giving what it gave. The decision between the program and the test is yours.
 
-I refused to compute the two results in Testoor. Testoor shows what the test printed under the claim, and only what it printed: a value that Testoor computed itself could differ from the one that the test compared.
+Testoor does not compute the two results. Testoor shows what the test printed under the claim, and only what it printed: a value that Testoor computed itself could differ from the one that the test compared.
 
 ## The tests behind this chapter
 

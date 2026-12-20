@@ -132,11 +132,11 @@ testoor perceptions: 3 entr(ies) on 2027-01-02: 2 yes, 0 no, 1 unperceived; 1 fi
 
 After its due date, the claim still owed is a finding, a warning in the same shape as the findings of chapter 31, `testoor-unperceived-past-due`, naming the claim. Testoor's protocol also writes a finding for a `yes` or a `no` that names no person or no words, if one reaches the registry by another way than `testoor perceive` (section 6.13).
 
-## What I chose not to do
+## The choices of the design
 
-I refused to call a claim of a sense verified because the file was produced. A sound of the right length can play at the wrong speed, and a test that counts its bytes passes on both; the claim stays `unperceived` until a person has listened.
+A claim of a sense is not called verified because the file was produced. A sound of the right length can play at the wrong speed, and a test that counts its bytes passes on both; the claim stays `unperceived` until a person has listened.
 
-I refused to fail a run on a claim that waits for a person. `unperceived` is a state, and the run ends with the exit code 0: a sound that waits for a listener is no mistake of the program, and if a waiting claim failed the run, people would delete the claim to make the run pass.
+A claim that waits for a person does not fail the run. `unperceived` is a state, and the run ends with the exit code 0: a sound that waits for a listener is no mistake of the program, and if a waiting claim failed the run, people would delete the claim to make the run pass.
 
 ## The tests behind this chapter
 

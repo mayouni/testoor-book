@@ -115,11 +115,11 @@ exit 0
 
 `KEPT`, on the line of a test, says that it ran to its end with each of its claims true; `1 stops` is Testoor's count of the steps of a test, which it calls stops, and has nothing to do with a worker that stopped. The clock started at 1000 milliseconds and jumped by 60,000; it moves by 250 only at a tick, and this test makes none, so the throw is stamped at 61,000, at every run.
 
-## What I chose not to do
+## The choices of the design
 
-I refused to interrupt a run at a moment that Testoor chooses while the program runs. An interruption that comes when it comes makes a failure that cannot be repeated. A test writes each interruption before the program runs, with the step where it falls, or with a seed (chapter 24) from which the clock file chooses that step when the test writes it, and the record keeps it.
+Testoor does not interrupt a run at a moment that it chooses while the program runs. An interruption that comes when it comes makes a failure that cannot be repeated. A test writes each interruption before the program runs, with the step where it falls, or with a seed (chapter 24) from which the clock file chooses that step when the test writes it, and the record keeps it.
 
-I refused to let an interruption fall twice. The clock gives each interruption back once, at its tick; a program that asks again at the next tick is told nothing more.
+An interruption does not fall twice. The clock gives each interruption back once, at its tick; a program that asks again at the next tick is told nothing more.
 
 ## The tests behind this chapter
 

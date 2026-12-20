@@ -170,13 +170,13 @@ exit 2
 
 Testoor refuses the run, and prints why: no such root, that is, no such folder. `FileNotFound` is the name of the error: no file or folder has that name.
 
-## What I chose not to do
+## The choices of the design
 
-I refused to let a test that never ends stop the run. Testoor stops the test at its deadline, names it `HUNG`, and writes the record of every test, the one that did not end among them.
+A test that never ends does not stop the run. Testoor stops the test at its deadline, names it `HUNG`, and writes the record of every test, the one that did not end among them.
 
-I refused to add the two numbers, the tests owned and the tests run, or to print one as a share of the other. The record prints both, and says that they are never added.
+Testoor does not add the two numbers, the tests owned and the tests run, or print one as a share of the other. The record prints both, and says that they are never added.
 
-I refused to leave out of the record a test that did not run. A test that Testoor could not read or start is counted as owned and named, and a test that a team leaves out is named. A count of the tests that passed, beside no count of the tests that did not run, says more than it knows.
+No test that did not run is left out of the record. A test that Testoor could not read or start is counted as owned and named, and a test that a team leaves out is named. A count of the tests that passed, beside no count of the tests that did not run, says more than it knows.
 
 ## The tests behind this chapter
 

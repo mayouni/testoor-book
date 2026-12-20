@@ -95,11 +95,11 @@ Testoor's protocol, the document that describes its records, gives the same comm
 
 A person who reads those 189 functions one by one would have to follow every call of each. On that day, Testoor followed them in half a second.
 
-## What I chose not to do
+## The choices of the design
 
-I refused to mark a function as safe because the checker did not mark it. The checker looks at each function's own lines; a function that calls a marked one varies as much as it does, and Testoor names it, with the chain that shows why.
+Testoor does not mark a function as safe because the checker did not mark it. The checker looks at each function's own lines; a function that calls a marked one varies as much as it does, and Testoor names it, with the chain that shows why.
 
-I refused to claim more than the facts give. The checker gives one reason for each function, the first that it meets. A function whose first reason is that it writes a global may also read a file; Testoor counts it as one that may vary, apart from those that can.
+Testoor claims no more than the facts give. The checker gives one reason for each function, the first that it meets. A function whose first reason is that it writes a global may also read a file; Testoor counts it as one that may vary, apart from those that can.
 
 ## The tests behind this chapter
 

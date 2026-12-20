@@ -100,11 +100,11 @@ The counts are the same, one claim kept and one diverged, since both claims prin
 
 The run above changed the rules stored in the case, not Testoor. Testoor's code is checked against the case in two ways. A test of Testoor's core, the main part of its program, compares the reading rules for Haro written in Testoor's code with the rules stored in this case, so the code losing the rule `detail` fails that test. And the judge's code, which turns the lines and the rules into a verdict, judges every stored case at each run of Testoor's tests: a change to it that alters one verdict shows as a case that differs.
 
-## What I chose not to do
+## The choices of the design
 
-I refused to store a verdict that no person read. The first cases' expected files were written by an earlier version of the judge, and a person checked each with what the case was meant to show; the cases of version 2 of the protocol were written by hand from the protocol before any code. So says the golden harness, the part of Testoor's tests that reads the stored cases. A case whose verdict nobody read would keep the judge to its own mistakes.
+Testoor stores no verdict that no person read. The first cases' expected files were written by an earlier version of the judge, and a person checked each with what the case was meant to show; the cases of version 2 of the protocol were written by hand from the protocol before any code. So says the golden harness, the part of Testoor's tests that reads the stored cases. A case whose verdict nobody read would keep the judge to its own mistakes.
 
-I refused to put the judge's code in a case. A case contains what the tour printed, the rules it was read with, as data, and the verdict, so the judge can be written again, in another language, and compared with the same cases.
+A case holds none of the judge's code. A case contains what the tour printed, the rules it was read with, as data, and the verdict, so the judge can be written again, in another language, and compared with the same cases.
 
 ## The tests behind this chapter
 

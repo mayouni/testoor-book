@@ -146,11 +146,11 @@ The report is written in Markdown, a format of text in which `#` begins a title 
 
 The report names `Receipt()`, the function that no tour ran, with its line and its callers. A percentage of the lines that ran would have given one number for the whole program, and `Receipt()` would have been in it as one line among the others.
 
-## What I chose not to do
+## The choices of the design
 
-I refused to give a percentage of the program that the tours ran. A percentage says how much and not what: two runs that leave out two different functions can give the same number. Testoor names each function that no tour ran.
+Testoor gives no percentage of the program that the tours ran. A percentage says how much and not what: two runs that leave out two different functions can give the same number. Testoor names each function that no tour ran.
 
-I refused to place the probes in a folder that Git keeps, where a team's own files are. A probe changes a file, and a change that a test makes to the program it tests must never reach the program that the team uses. Testoor refuses such a folder, such as Haro's (chapter 9), unless it makes the copy itself, with `--into`; a folder that no repository holds is probed where it stands, as a copy that its owner made.
+Testoor does not place the probes in a folder that Git keeps, where a team's own files are. A probe changes a file, and a change that a test makes to the program it tests must never reach the program that the team uses. Testoor refuses such a folder, such as Haro's (chapter 9), unless it makes the copy itself, with `--into`; a folder that no repository holds is probed where it stands, as a copy that its owner made.
 
 ## The tests behind this chapter
 

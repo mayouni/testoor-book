@@ -189,13 +189,13 @@ Read the grade of `largest` again. `largest` is `exemplified`, and the false cla
 
 A team that requires a grade before it accepts a change (chapter 50) requires it of this one record, whichever tool each test was written for.
 
-## What I chose not to do
+## The choices of the design
 
-I refused to ask a team to leave its tool. Its tests stay in the tool that they were written for, with that tool's comparisons and that tool's report.
+Testoor does not ask a team to leave its tool. Its tests stay in the tool that they were written for, with that tool's comparisons and that tool's report.
 
-I refused to write comparison functions for other languages. A language's own tools know how to compare its values; Testoor reads whether the comparison was true.
+Testoor has no comparison functions for other languages. A language's own tools know how to compare its values; Testoor reads whether the comparison was true.
 
-I refused to measure lines. A line that ran is not a line that a test checked.
+Testoor does not measure lines. A line that ran is not a line that a test checked.
 
 ## The tests behind this chapter
 

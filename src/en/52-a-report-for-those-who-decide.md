@@ -173,13 +173,13 @@ A person who decides can now say, without having read a line of code:
 
 And that person can ask for two things before saying yes: a test of `receipt`, and a decision on what the largest price of an empty list must be. Chapter 50 shows how a team writes the first as a rule that its server, the computer that checks each change, applies every time. The rule is a floor, the least evidence that a run must give. It refuses a change to the code that handles money until a claim about that code is kept.
 
-## What I chose not to do
+## The choices of the design
 
-I refused to print a percentage. A percentage leads to one question, whether it is high enough. It hides the question that a person who decides should ask: which function is not tested?
+The report prints no percentage. A percentage leads to one question, whether it is high enough. It hides the question that a person who decides should ask: which function is not tested?
 
-I refused to end the page on its figures. Its last section says what the figures do not show, in every report, so that no reader reads a count of examples as a proof.
+The page does not end on its figures. Its last section says what the figures do not show, in every report, so that no reader reads a count of examples as a proof.
 
-I refused to let Testoor write where the figures come from. The lines at the head are the team's: Testoor did not see which state of the program was run, and does not say that it did.
+Testoor does not write where the figures come from. The lines at the head are the team's: Testoor did not see which state of the program was run, and does not say that it did.
 
 ## The tests behind this chapter
 

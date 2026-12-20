@@ -93,11 +93,11 @@ Testoor looks for the first promise in the lines that the test printed, from the
 
 These rules come from an older program of the library that compared promises before Testoor: each one was added when that program reported a mistake that was not there. They are written at the top of the file of Testoor that applies them.
 
-## What I chose not to do
+## The choices of the design
 
-I refused to let a note become false without anyone knowing. An expected result written in the code is a claim, and Testoor judges it at every run, as it judges a claim written with `Then`.
+A note does not become false without anyone knowing. An expected result written in the code is a claim, and Testoor judges it at every run, as it judges a claim written with `Then`.
 
-I refused to ask the library to rewrite its notes as tests of another kind. A note in a Haro test is read where it is, as it is.
+The library is not asked to rewrite its notes as tests of another kind. A note in a Haro test is read where it is, as it is.
 
 ## The tests behind this chapter
 

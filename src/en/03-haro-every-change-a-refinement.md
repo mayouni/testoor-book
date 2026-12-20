@@ -112,13 +112,13 @@ The court did not reach the trust stage. It stopped on the text: `rfn`, the lang
 
 This is what Haro's principle means when it says that a refinement is a sentence of Haro. The part of Haro that reads a text and finds its parts, called its parser, reads a ledger and a refinement alike, and the same kind of court judges both.
 
-## What I chose not to do
+## The choices of the design
 
-I refused to make the level of trust a property of a person. A posture says where a proposal comes from: the same person, writing a proposal with an AI model, proposes at the level `llm`. The notes of Haro's grammar, the document that describes its languages, say it in four words: "origin is not identity".
+The level of trust is not a property of a person. A posture says where a proposal comes from: the same person, writing a proposal with an AI model, proposes at the level `llm`. The notes of Haro's grammar, the document that describes its languages, say it in four words: "origin is not identity".
 
-I refused a refusal of the gate without its reason. Each one names its stage and carries the four parts: what was refused, why, what to do next, and where to learn about the rule, so that whoever proposed the change, a person or an agent, can act on it.
+The gate never refuses without its reason. Each one names its stage and carries the four parts: what was refused, why, what to do next, and where to learn about the rule, so that whoever proposed the change, a person or an agent, can act on it.
 
-I refused to let an AI model change a rule. In the bank's declaration the rule of a limit has the floor `trusted`; the notes of Haro's grammar add that a rule is never changed by a proposal composed by a model, "not by convention, by construction".
+An AI model does not change a rule. In the bank's declaration the rule of a limit has the floor `trusted`; the notes of Haro's grammar add that a rule is never changed by a proposal composed by a model, "not by convention, by construction".
 
 ## The tests behind this chapter
 

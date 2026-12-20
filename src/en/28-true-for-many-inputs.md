@@ -149,11 +149,11 @@ testoor property: largest_first_property held on 200 inputs, seed 5: grade 3, ge
 
 The claim held on all 200 lists: grade 3, which Testoor's record calls `generalised` (chapter 27). `"exhaustive":false` says that Testoor did not try every list of the domain. Grade 3 says that no list among the 200 refuted the claim, and no more: the domain holds about 14,000,000,000,000,000 lists, too many for Testoor to count, so its record gives no `"of"`.
 
-## What I chose not to do
+## The choices of the design
 
-I refused to report the first list that failed as the result for a person to read. The eleventh list was `[-14]`; with the seed 42, the thirteenth was a list of four price cuts. Testoor shrinks each to `[-1]`, which holds the mistake and nothing else, and keeps both in its record, with the seed, so the same command makes the same lists and ends on the same list again.
+Testoor does not report the first list that failed as the result for a person to read. The eleventh list was `[-14]`; with the seed 42, the thirteenth was a list of four price cuts. Testoor shrinks each to `[-1]`, which holds the mistake and nothing else, and keeps both in its record, with the seed, so the same command makes the same lists and ends on the same list again.
 
-I refused to let each programming language shrink in its own way. The candidates come from Testoor's core, in its order, whatever language the test is written in: a test written in Haro that loads nothing of Softanza's library gets the same inputs and the same shrink as a test that loads it (Testoor's protocol, version 3, section 4.7).
+The shrinking is the same in every programming language. The candidates come from Testoor's core, in its order, whatever language the test is written in: a test written in Haro that loads nothing of Softanza's library gets the same inputs and the same shrink as a test that loads it (Testoor's protocol, version 3, section 4.7).
 
 ## The tests behind this chapter
 

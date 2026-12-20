@@ -109,11 +109,11 @@ A team in which every change waits for a person's reading has two choices when t
 
 Softanza's answer is another way of programming. The Softanza site says it in one sentence: "The bottleneck of the agentic age is review, and review becomes structure." A bottleneck is the slowest step, where the work waits; review is the reading of each change by a person. Age here means the same as era. The sentence means that the reading becomes the step where everything waits, and that the check must be written into the way the program is made: as written rules for each value that may change, such as the floor of chapter 2, and as tests, which a program applies to every change. Every change waits for a check made by a program, which checks it against written rules and runs its tests, every time, in the same way. A person reads what that check refuses, and what only a person can judge. That is what is new. Chapter 2 says how that check is made.
 
-## What I chose not to do
+## The choices of the design
 
-I refused to make a person's reading the last check of every change. A person reads where a person is needed: a change that the check refused, a claim that no program can judge, such as the sound of a voice or the look of a page (Part VIII).
+A person's reading is not the last check of every change. A person reads where a person is needed: a change that the check refused, a claim that no program can judge, such as the sound of a voice or the look of a page (Part VIII).
 
-I refused to let an AI model judge a change. An AI model is the part of an AI agent that has learned from very large amounts of text, and writes its answers. A model asked whether a change is right gives an answer that may differ from one time to the next, and nobody can say on which claim it rests. Testoor's verdicts come from a small program that gives the same verdict on the same run, every time, and the record says which claim each verdict is about.
+An AI model does not judge a change. An AI model is the part of an AI agent that has learned from very large amounts of text, and writes its answers. A model asked whether a change is right gives an answer that may differ from one time to the next, and nobody can say on which claim it rests. Testoor's verdicts come from a small program that gives the same verdict on the same run, every time, and the record says which claim each verdict is about.
 
 ## The tests behind this chapter
 
