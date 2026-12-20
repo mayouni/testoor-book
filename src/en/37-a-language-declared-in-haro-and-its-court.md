@@ -65,7 +65,7 @@ count ACCOUNT 2
 count LIMIT 1
 ```
 
-The first line is the court's verdict: `ok`, the sentence is accepted. The five lines after it describe the first account, `main`, seat by seat, and the last two count the accounts and the limits: 2 accounts, 1 limit.
+The first line is the court's verdict: `ok`, the sentence is accepted. The five lines after it describe the first account, `main`, seat by seat, and the last two count the accounts and the limits, 2 accounts and 1 limit.
 
 ## A sentence refused, by its words and by its name
 

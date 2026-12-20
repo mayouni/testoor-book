@@ -193,7 +193,7 @@ Built next: the small files that a team writes, such as the two functions of thi
 
 ## Try it yourself
 
-Add a fifth claim at the end of `my-prices/prices_test.py`, one that is wrong on purpose: the total of 4, 10 and 6 is 21. Change the plan to 5. Before you run the manifest, write down the count of each verdict that you expect, and the exit code. Then run it. The first word of Testoor's line is one that this page has not shown: read it, and compare it with `BROKE`.
+Add a fifth claim at the end of `my-prices/prices_test.py`, one that is wrong on purpose: the total of 4, 10 and 6 is 21. Change the plan to 5. Before you run the manifest, write down the count of each verdict that you expect, and the exit code. Then run it. The first word of Testoor's line is a new one: read it, and compare it with `BROKE`.
 
 Then a question for you: the test of this chapter prints `[testoor plan 4]` before its first claim. What would Testoor record for the first program, the one that halts on the empty list, if the test did not print its plan? Take the line out of a copy of the test, and run it.
 
