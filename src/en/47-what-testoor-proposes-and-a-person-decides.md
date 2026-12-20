@@ -132,26 +132,6 @@ testoor draft: six lines for Holder (bank.haro:98), written to branch/holder_dra
 
 Six lines. The first loads the program. The second opens a step, with a line in the form that Testoor reads, `[testoor stop Holder]`, `stop` being Testoor's printed word for a step (chapter 17). The third is the function's promise, copied from the comment above it. The fourth calls the function. The fifth prints the result after `answered:`, the draft's printed word. The sixth is a comment, where a person writes the claim. The draft calls the function and shows its result. It does not say that the result is right.
 
-## 2. What no tour ran
-…
-| function | file | line | called by | owed or capped |
-|---|---|---:|---|---|
-| Holder | bank.haro | 98 | no function of the graph | owed |
-…
-```
-
-The table has one row: of the program's twelve functions, one is run by no test. `Holder()` gives the holder of the bank's first account. `owed` says that a test can be written for it. Ask Testoor for a draft: `--node` names the function; `--root` the folder where Testoor reads the program's file, here the program as its authors wrote it; `--load` the program's file that the draft must load; and `--out` the file to write.
-
-```run err
-> testoor draft branch-probed.graph.json --node Holder --root branch --load bank.haro --out branch/holder_draft.haro
-testoor draft: six lines for Holder (bank.haro:98), written to branch/holder_draft.haro; the claim is the person's to write
-```
-
-```file branch/holder_draft.haro
-```
-
-Six lines. The first loads the program. The second opens a step, with a line in the form that Testoor reads, `[testoor stop Holder]` (chapter 17). The third is the function's promise, copied from the comment above it. The fourth calls the function. The fifth prints what it gave. The sixth is a comment, where a person writes the claim. The draft calls the function and shows its result. It does not say that the result is right.
-
 ## A draft holds no claim
 
 Run the draft as it is. `testoor walk` runs the tests of a folder; `--suffix` selects those whose file names end with the text given, here the draft alone; and `--prose` asks for Testoor's report as text for a person.

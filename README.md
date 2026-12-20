@@ -21,7 +21,8 @@ Every page is a **draft** until its author has read it; the reader says so on ea
 |---|---|
 | `src/structure.yaml` | the title block, the introduction, the eleven parts with the sentence each one says, the chapters, the conclusion |
 | `src/en/` | the introduction, the 52 chapters and the conclusion, in Markdown, in the fixed shape `CLAUDE.md` describes |
-| `en/index.html` | the reader, built and committed: one self-contained page |
+| `en/index.html` | the reader, built and committed on the AYOUNI house's reader shell: one self-contained page |
+| `reader/` | the house's reader shell, as the house carries it (the Aicha book's copy) |
 | `print/release.json` | the press edition, a PDF to print with its covers: its size and its SHA-256; the PDF itself is attached to the repository's releases |
 | `examples/` | the programs and the tests that the chapters run; chapter 9 says how to copy them into the working folder |
 | `assets/cover/` | the front and the back cover, and the illustration of Testour that they are drawn from |
@@ -39,7 +40,8 @@ Haro's repository; `HARO`, the Haro program; `TESTOOR`, the Testoor program. Cha
 ```text
 python tools/book_run.py --all     # every command of every chapter, in a fresh copy of the working folder
 python tools/book_testoor.py       # the book run by Testoor, one tour for each chapter
-python tools/build_reader.py       # the reader, en/index.html
+python tools/build_reader.py       # each page as text for a fresh reader, build/en/
+python tools/build_book.py         # the reader, en/index.html, on the house's reader shell
 python tools/print_book.py        # the PDF to print, print/testoor-en.pdf, laid out by Chrome (headless)
 ```
 

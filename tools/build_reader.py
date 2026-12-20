@@ -28,7 +28,7 @@ COLOPHON = "Copyright © 2026 Mansour Ayouni. Free to read and share under CC BY
 STAGE = {"draft": ("Draft", "Written, its commands run and judged by Testoor, read by fresh readers; awaiting the author's review")}
 
 
-def filled(stem, body, record, as_html=False):
+def filled(stem, body, record, as_html=False, keep_plates=False):
     """The page's Markdown with every block replaced by what a reader sees. A graph block is a drawing in the HTML page,
     and its words in both."""
     copy = CACHE / "run" / stem
@@ -94,7 +94,8 @@ def filled(stem, body, record, as_html=False):
     out.append(body[at:])
     text = "".join(out)
     # a plate: ::: plate TITLE ... ::: becomes a titled block with its words
-    text = re.sub(r"(?ms)^::: plate (.+?)\n(.*?)^:::[ \t]*$", lambda m: f"**{m.group(1).strip()}**\n\n{m.group(2).strip()}", text)
+    if not keep_plates:
+        text = re.sub(r"(?ms)^::: plate (.+?)\n(.*?)^:::[ \t]*$", lambda m: f"**{m.group(1).strip()}**\n\n{m.group(2).strip()}", text)
     return text
 
 
@@ -178,8 +179,6 @@ def main():
                        runs=sum(c["runs"] for c in record["chapters"].values()),
                        kept=sum(c["kept"] for c in record["chapters"].values()), pin=record["run"]["pin"][:7])
     (OUT / "index.html").write_text(page, encoding="utf-8", newline="\n")
-    PUBLIC.parent.mkdir(exist_ok=True)
-    PUBLIC.write_text(page, encoding="utf-8", newline="\n")
     print(f"built {len(pages)} pages into {OUT.relative_to(ROOT)}")
 
 

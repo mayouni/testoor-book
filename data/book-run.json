@@ -1,7 +1,7 @@
 {
   "run": {
     "date": "20 December 2026",
-    "stamp": "2026-12-20 16:54 UTC+01:00",
+    "stamp": "2026-12-20 17:40 UTC+01:00",
     "pin": "854f02b25790fce771cbc65bf1da2a80b91c16c3",
     "programs": {
       "haro": "216bad3faac253b1",
@@ -2519,12 +2519,6 @@
           "verdict": "kept"
         },
         {
-          "hash": "06e6e9f63b29",
-          "kind": "file",
-          "what": "branch/holder_draft.haro",
-          "verdict": "kept"
-        },
-        {
           "hash": "f67bd51fb69a",
           "kind": "run",
           "what": "testoor walk branch --suffix holder_draft.haro --prose",
@@ -2535,7 +2529,7 @@
       "runs": 7,
       "kept": 7,
       "ran": "20 December 2026",
-      "stamp": "2026-12-20 15:16 UTC+01:00"
+      "stamp": "2026-12-20 17:36 UTC+01:00"
     },
     "en/48-a-program-in-python-tested-by-testoor": {
       "blocks": [
