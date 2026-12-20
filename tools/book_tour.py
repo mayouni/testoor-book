@@ -9,6 +9,7 @@ one tour for each chapter with `testoor run`.
 
 It exits 0 whatever the claims: the verdict is Testoor's to give.
 """
+import pathlib
 import sys
 
 from book_common import blocks, env_path, fresh_copy, snapshot, sources
@@ -40,7 +41,8 @@ def main():
         print(f"[testoor plan 1]\n[testoor stop {key}]\n[testoor fail the chapter is in the book]")
         return 0
     exe = {"haro": env_path("HARO", "the runtime that runs Haro programs"),
-           "testoor": env_path("TESTOOR", "the Testoor program")}
+           "testoor": env_path("TESTOOR", "the Testoor program"),
+           "python": pathlib.Path(sys.executable)}
     bl = blocks(body)
     print(f"[testoor plan {len(bl)}]", flush=True)
     copy = fresh_copy(snapshot(), stem) if bl else None

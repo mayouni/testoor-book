@@ -1,0 +1,189 @@
+---
+id: a-program-in-python-tested-by-testoor
+part: 11
+number: 48
+title: A program in Python, tested by Testoor
+subject: a program written in another language than Haro, tested by Testoor
+says: "A program of two functions written in Python, a programming language that was not made by Softanza, is tested by Testoor with four claims: three are true, and the fourth is never reached, because the program stops with an error on an empty list; Testoor points to the claim that was not reached and gives the number 1, since the tour stopped before its end."
+stage:
+  built: "testoor run starts each test that a manifest lists, in any language, and judges the lines that the test prints: a step, a claim that is true or not, the number of claims planned; a test that ends with an error is recorded as broken, with the claims that it did not reach; a test that passes its deadline is ended and recorded as hung (Testoor's protocol, version 1, sections 2 to 6, and version 3, section 6.5); every run of this chapter"
+  designed: "a reader for a language other than Haro, which reads a test's claims before the test runs, so that a claim not reached is named by its words (Testoor's protocol, version 1, section 9)"
+  next: "the same choices from the same seed on every system, for a test in any language that asks Testoor's core for its random choices (the plan for Testoor, its clock and its seeds)"
+status: draft
+---
+
+This chapter is about a program that owes nothing to Softanza. Softanza is the platform of this book's programs, Haro is its programming language, and Testoor, this book's testing framework, was made for both. Until this part, every program tested in the book was written in Haro. The program of this chapter is written in Python, a programming language made by other people, for other purposes. Testoor calls one run of a test a tour, each part of a tour a step, and each result that a test says must come a claim.
+
+Chapter 17 ran this Python test once, to show that one program judges tests in two languages. Here I read it as the first test of a team that writes Python and has nothing of Softanza but the Testoor program. I show what such a test must print, what Testoor records when the program stops with an error, the same test after the program is corrected, and a test that never ends.
+
+## What is usually done
+
+Each programming language has its own testing tools, and a team takes the one that most people use for its language. A team with programs in three languages runs three tools, reads three kinds of report, and writes three sets of rules for the server that checks its changes. What "passed" means is decided three times, by three programs.
+
+## The principle of this chapter
+
+**A program of two functions written in Python, a programming language that was not made by Softanza, is tested by Testoor with four claims: three are true, and the fourth is never reached, because the program stops with an error on an empty list; Testoor points to the claim that was not reached and gives the number 1, since the tour stopped before its end.**
+
+## Before the first command
+
+This chapter needs two programs on your computer: Testoor, which chapter 9 builds, and Python 3, the program that runs programs written in Python; the runs on this page used Python 3.13. It needs nothing of Haro. Its files are in the folder `prices-python` of this book's examples, which chapter 9 puts in the working folder of the book, the folder `spike` of Haro's repository; any folder that holds `prices-python` would do. Type each command in a command window opened in that folder, without the sign `>` that the page puts before it. Under each run, the page gives its day, and the commit of Haro's files that the working folder holds, a commit being one saved state of them. In what Testoor prints, `…` stands for a part that changes from one run to the next, or, alone on a line, for lines left out.
+
+## The program, and what its test prints
+
+The program has two functions. `def` begins a function in Python; `sum` and `max` are functions of Python that give the total and the largest of a list.
+
+```file prices-python/prices.py
+```
+
+Its test is a Python program too.
+
+```file prices-python/prices_test.py
+```
+
+Line 1 brings in the two functions of the program. Lines 3 and 4 are everything that the test needs from Testoor: two small functions that print a line each. `stop()` prints `[testoor stop ...]` with a title: it opens a step, `stop` being Testoor's printed word for a step. `check()` prints `[testoor ok ...]` with the words of a claim when its check is true, and `[testoor fail ...]` when it is not. Line 6 prints `[testoor plan 4]`: the test will make four claims. These three kinds of line are what Testoor reads. A test in any language that can print a line can print them.
+
+The test loads no file of Softanza. Testoor is told how to start it by a manifest, a list of tests written in JSON, a format of text for data.
+
+```file prices-python/manifest.json
+```
+
+`by` names who starts the run, and `root` and `topic` its folder and its subject. For the one test, `file` names it, `argv` is the command that starts it, `python prices_test.py`, `cwd` is the folder in which to start it, and `"readable": 1` says that it can be started.
+
+## Three claims true, one not reached
+
+Run the manifest. `testoor run` starts each test of a manifest, and `--prose` asks for the record of the run as text for a person.
+
+```run
+> testoor run prices-python/manifest.json --prose
+BROKE       prices-python/prices_test.py  2 stops: 3 kept, 1 unreached  seed …  (… s)
+    unreached  An empty list  (… s)
+        unreached  (planned claim 4)
+owned 1 tours, run 1 (two figures, never summed)
+  claims: 3 kept, 0 diverged, 1 unreached, 0 unjudged
+…
+exit 1
+```
+
+| The line | What it says |
+|---|---|
+| `BROKE` | how the tour ended: the test stopped with an error before its end |
+| `2 stops: 3 kept, 1 unreached` | two steps; three claims are true, `kept`, and one was not reached |
+| `seed …` | a number that Testoor draws for each run and gives to the test, for tests that make random choices (chapter 24); this test makes none |
+| `unreached  An empty list` | the step in which the test stopped |
+| `unreached  (planned claim 4)` | the claim not reached. The test announced four claims and printed three, so Testoor knows that a fourth exists, and names it by its number |
+| `owned 1 tours, run 1` | one test in the manifest, one test started; Testoor prints the two numbers apart, and they are not to be added |
+| `claims: 3 kept, 0 diverged, 1 unreached, 0 unjudged` | the claims by verdict: `diverged` counts claims whose result was different from the one expected, `unjudged` claims that a test went past without checking |
+| `exit 1` | the exit code, the number that the command gives back when it ends: 1, since a tour did not run to its end |
+
+The fourth claim asks for the largest price of an empty list. Python's `max` stops the program with an error on an empty list, and the test stops with it. Testoor did not read Python's error. It read the lines printed before it, saw that the plan announced one claim more, and saw that Python ended with an exit code other than 0. That is enough to say three true, one not reached, and to refuse the number 0.
+
+## The program corrected
+
+The team decides that the largest price of no price is 0. Write the corrected program and its test in a folder of your own, `my-prices`: three files.
+
+```save my-prices/prices.py
+def total(prices):
+    return sum(prices)
+
+def largest(prices):
+    return max(prices, default=0)
+```
+
+`default=0` tells `max` what to give for an empty list. The test is the same as before, line for line.
+
+```save my-prices/prices_test.py
+from prices import total, largest
+
+def stop(title):  print("[testoor stop %s]" % title)
+def check(text, cond):  print("[testoor %s %s]" % ("ok" if cond else "fail", text))
+
+print("[testoor plan 4]")
+stop("Three prices")
+prices = [4, 10, 6]
+check("their total is 20", total(prices) == 20)
+check("their largest is 10", largest(prices) == 10)
+stop("An empty list")
+check("its total is 0", total([]) == 0)
+check("its largest is 0", largest([]) == 0)
+```
+
+```save my-prices/manifest.json
+{"run":{"by":"a person","root":"my-prices","topic":"prices"},
+ "tours":[{"file":"my-prices/prices_test.py","cwd":"my-prices","argv":["python","prices_test.py"],"readable":1}]}
+```
+
+```run
+> testoor run my-prices/manifest.json --prose
+KEPT        my-prices/prices_test.py  2 stops: 4 kept  (… s)
+owned 1 tours, run 1 (two figures, never summed)
+  claims: 4 kept, 0 diverged, 0 unreached, 0 unjudged
+…
+exit 0
+```
+
+`KEPT`: the tour ran to its end and its four claims are true. The exit code is 0. The words are those of every record in this book: a person who read the records of the Haro chapters reads this one without learning anything new.
+
+## A test that never ends
+
+A test can also fail by not ending. Save a test that waits for ever, and a manifest for it.
+
+```save my-prices/slow_test.py
+print("[testoor plan 1]")
+print("[testoor stop Waiting for a price]", flush=True)
+while True:
+    pass
+```
+
+`while True: pass` repeats nothing, without end. `flush=True` makes Python send the line at once, where it would otherwise keep it for later.
+
+```save my-prices/slow.json
+{"run":{"by":"a person","root":"my-prices","topic":"prices"},
+ "tours":[{"file":"my-prices/slow_test.py","cwd":"my-prices","argv":["python","slow_test.py"],"readable":1}]}
+```
+
+Run it with a deadline: `--timeout 2000` gives each test 2,000 milliseconds, two seconds.
+
+```run
+> testoor run my-prices/slow.json --timeout 2000 --prose
+HUNG        my-prices/slow_test.py  1 stops: 0 kept, 1 unreached  seed …  (… s)
+    unreached  Waiting for a price  (… s)
+        unreached  (planned claim 1)
+owned 1 tours, run 1 (two figures, never summed)
+  claims: 0 kept, 0 diverged, 1 unreached, 0 unjudged
+…
+exit 1
+```
+
+`HUNG`: the test passed its deadline, Testoor ended it, and recorded the step that it was in and the claim that it had planned. The run gives back 1. Without `--timeout`, a test started from a manifest has two minutes.
+
+## What I chose not to do
+
+I refused to give Python a Testoor of its own. One program reads the lines of every test, in every language, and gives every verdict, so a claim means the same thing in a Python test and in a Haro test.
+
+I refused to make a test load a library of Testoor. The test prints three kinds of line with the language's own `print`. A team can write the two functions of this chapter itself, in the minute that it takes to read them.
+
+I refused to trust a test that says nothing. A test that stops before its plan is complete is not counted as passed with the claims that it made: the plan says how many claims it owes, and Testoor counts the missing ones.
+
+## The tests behind this chapter
+
+Among the tests of Testoor's core, the main part of its program, several give it a tour that prints its own lines, as this Python test does, and check each verdict; and Testoor's stored cases hold such tours with the verdicts that a person decided for them (chapter 33). The core's 207 tests passed on 20 December 2026, at commit bfb469ef6 of Softanza's library, the collection of ready-made code that holds Testoor's own code. Chapter 34 prints Testoor's record of its run of this whole book, in which each chapter is a tour started from a manifest, as this test is.
+
+## Where the usual way is better
+
+Python's own testing tools know Python: they find the tests of a folder without a list, show the two values of a comparison that failed, and stop inside the program where it failed. Testoor reads lines. A team that tests only Python programs, and is content with its tool's report, gains from Testoor what chapters 49 to 52 show, and a team with programs in several languages gains one record for all of them.
+
+## What is built, what is designed
+
+`testoor run`, used above, is built: it starts each test that a manifest lists, in any language, and judges the lines that the test prints. A test that ends with an error is recorded as broken, with the claims that it did not reach. A test that passes its deadline is ended and recorded as hung.
+
+For a test written in Haro, Testoor reads the test's file before it runs it, and names a claim not reached by its words (chapter 8). Testoor's protocol, the document that describes its lines and its records, names in its first version the same reading for another language: a reader, a small program that finds a test's claims before the test runs. No such reader exists for Python: this one is designed.
+
+The plan for Testoor names what is built next for tests in any language: random choices that are the same from the same seed on every system, given by Testoor's core to a test that asks for them (chapter 24).
+
+## Try it yourself
+
+Add a fifth claim to `my-prices/prices_test.py` that is wrong on purpose: the total of 4, 10 and 6 is 21. Change the plan to 5. Before you run the manifest, write down the first word of Testoor's line and the count of each verdict that you expect. Then run it, and read the exit code.
+
+Then a question for you: the test of this chapter prints `[testoor plan 4]` before its first claim. What would Testoor record for the first program, the one that stops on the empty list, if the test did not print its plan?
+
+The next chapter sets out what Testoor does for a program in any language, and what it does more for a program written in Haro.

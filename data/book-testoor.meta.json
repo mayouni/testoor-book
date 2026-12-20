@@ -1,9 +1,9 @@
 {
-  "date": "10 December 2026",
-  "stamp": "2026-12-10 08:23 UTC+01:00",
+  "date": "20 December 2026",
+  "stamp": "2026-12-20 13:29 UTC+01:00",
   "programs": {
-    "haro": "bcc85b6242ff192a",
-    "testoor": "52aad81b116f2306"
+    "haro": "216bad3faac253b1",
+    "testoor": "2344b21b21302bc4"
   },
   "exit": 0
 }

@@ -15,6 +15,7 @@ pinned runtime, as a reader's machine gives them, and nothing else of the machin
 Writes data/book-run.json. Exit status: 0 when every promise is kept, 1 when one is broken.
 """
 import hashlib
+import pathlib
 import json
 import os
 import re
@@ -53,7 +54,7 @@ def judge(block, output, code):
 
 def run_one(block, copy, exe):
     if not block["command"]:
-        return {"verdict": "differs", "why": "a run opens with a line '> haro ...' or '> testoor ...'", "exit": None}
+        return {"verdict": "differs", "why": "a run opens with a line '> haro ...', '> testoor ...' or '> python ...'", "exit": None}
     args = shlex.split(block["command"], posix=True)
     # `> FILE` at the end of a command saves what the program prints to that file, as a command window does
     into = None
@@ -124,7 +125,8 @@ def act(block, copy, exe):
 def main():
     everything = "--all" in sys.argv
     exe = {"haro": env_path("HARO", "the runtime that runs Haro programs"),
-           "testoor": env_path("TESTOOR", "the Testoor program")}
+           "testoor": env_path("TESTOOR", "the Testoor program"),
+           "python": pathlib.Path(sys.executable)}
     snap = snapshot()
     t = now()
     sums = {k: hashlib.sha256(v.read_bytes()).hexdigest()[:16] for k, v in exe.items()}

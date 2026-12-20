@@ -1,14 +1,15 @@
 {
   "run": {
-    "date": "10 December 2026",
-    "stamp": "2026-12-10 08:25 UTC+01:00",
+    "date": "20 December 2026",
+    "stamp": "2026-12-20 13:32 UTC+01:00",
     "pin": "854f02b25790fce771cbc65bf1da2a80b91c16c3",
     "programs": {
-      "haro": "bcc85b6242ff192a",
-      "testoor": "52aad81b116f2306",
-      "haro_checked": "04793b44f06ed497"
+      "haro": "216bad3faac253b1",
+      "testoor": "2344b21b21302bc4",
+      "python": "85b71d8c6ec19059",
+      "haro_checked": "141260cff2287587"
     },
-    "examples": "104f87ae537c"
+    "examples": "75f6c9d0297f"
   },
   "chapters": {
     "en/00-introduction": {
@@ -42,8 +43,8 @@
       ],
       "runs": 2,
       "kept": 2,
-      "ran": "10 December 2026",
-      "stamp": "2026-12-10 08:20 UTC+01:00"
+      "ran": "20 December 2026",
+      "stamp": "2026-12-20 13:25 UTC+01:00"
     },
     "en/01-why-the-agentic-era-needs-another-way": {
       "blocks": [
@@ -63,8 +64,8 @@
       ],
       "runs": 1,
       "kept": 1,
-      "ran": "10 December 2026",
-      "stamp": "2026-12-10 08:20 UTC+01:00"
+      "ran": "20 December 2026",
+      "stamp": "2026-12-20 13:25 UTC+01:00"
     },
     "en/02-a-refinement-and-its-gate": {
       "blocks": [
@@ -116,8 +117,8 @@
       ],
       "runs": 3,
       "kept": 3,
-      "ran": "10 December 2026",
-      "stamp": "2026-12-10 08:20 UTC+01:00"
+      "ran": "20 December 2026",
+      "stamp": "2026-12-20 13:25 UTC+01:00"
     },
     "en/03-haro-every-change-a-refinement": {
       "blocks": [
@@ -163,8 +164,8 @@
       ],
       "runs": 3,
       "kept": 3,
-      "ran": "10 December 2026",
-      "stamp": "2026-12-10 08:20 UTC+01:00"
+      "ran": "20 December 2026",
+      "stamp": "2026-12-20 13:25 UTC+01:00"
     },
     "en/04-haro-a-language-of-languages": {
       "blocks": [
@@ -231,8 +232,8 @@
       ],
       "runs": 6,
       "kept": 6,
-      "ran": "10 December 2026",
-      "stamp": "2026-12-10 08:20 UTC+01:00"
+      "ran": "20 December 2026",
+      "stamp": "2026-12-20 13:25 UTC+01:00"
     },
     "en/05-why-a-gate-needs-tests": {
       "blocks": [
@@ -285,8 +286,8 @@
       ],
       "runs": 4,
       "kept": 4,
-      "ran": "10 December 2026",
-      "stamp": "2026-12-10 08:20 UTC+01:00"
+      "ran": "20 December 2026",
+      "stamp": "2026-12-20 13:25 UTC+01:00"
     },
     "en/06-softanza-needed-it-first": {
       "blocks": [
@@ -300,8 +301,8 @@
       ],
       "runs": 1,
       "kept": 1,
-      "ran": "10 December 2026",
-      "stamp": "2026-12-10 08:20 UTC+01:00"
+      "ran": "20 December 2026",
+      "stamp": "2026-12-20 13:25 UTC+01:00"
     },
     "en/07-six-habits-testoor-does-not-follow": {
       "blocks": [
@@ -315,8 +316,8 @@
       ],
       "runs": 1,
       "kept": 1,
-      "ran": "10 December 2026",
-      "stamp": "2026-12-10 08:20 UTC+01:00"
+      "ran": "20 December 2026",
+      "stamp": "2026-12-20 13:25 UTC+01:00"
     },
     "en/08-a-test-read-as-a-tour": {
       "blocks": [
@@ -349,8 +350,8 @@
       ],
       "runs": 2,
       "kept": 2,
-      "ran": "10 December 2026",
-      "stamp": "2026-12-10 08:20 UTC+01:00"
+      "ran": "20 December 2026",
+      "stamp": "2026-12-20 13:25 UTC+01:00"
     },
     "en/09-your-first-test": {
       "blocks": [
@@ -408,8 +409,8 @@
       ],
       "runs": 3,
       "kept": 3,
-      "ran": "10 December 2026",
-      "stamp": "2026-12-10 08:20 UTC+01:00"
+      "ran": "20 December 2026",
+      "stamp": "2026-12-20 13:25 UTC+01:00"
     },
     "en/10-three-ways-of-writing-a-test": {
       "blocks": [
@@ -441,8 +442,8 @@
       ],
       "runs": 1,
       "kept": 1,
-      "ran": "10 December 2026",
-      "stamp": "2026-12-10 08:20 UTC+01:00"
+      "ran": "20 December 2026",
+      "stamp": "2026-12-20 13:25 UTC+01:00"
     },
     "en/11-expected-results-in-the-code": {
       "blocks": [
@@ -475,8 +476,8 @@
       ],
       "runs": 2,
       "kept": 2,
-      "ran": "10 December 2026",
-      "stamp": "2026-12-10 08:20 UTC+01:00"
+      "ran": "20 December 2026",
+      "stamp": "2026-12-20 13:25 UTC+01:00"
     },
     "en/12-the-librarys-tests-on-a-version": {
       "blocks": [
@@ -535,8 +536,8 @@
       ],
       "runs": 4,
       "kept": 4,
-      "ran": "10 December 2026",
-      "stamp": "2026-12-10 08:20 UTC+01:00"
+      "ran": "20 December 2026",
+      "stamp": "2026-12-20 13:25 UTC+01:00"
     },
     "en/13-five-verdicts-on-one-claim": {
       "blocks": [
@@ -575,8 +576,8 @@
       ],
       "runs": 2,
       "kept": 2,
-      "ran": "10 December 2026",
-      "stamp": "2026-12-10 08:20 UTC+01:00"
+      "ran": "20 December 2026",
+      "stamp": "2026-12-20 13:25 UTC+01:00"
     },
     "en/14-when-a-claim-is-false": {
       "blocks": [
@@ -628,8 +629,8 @@
       ],
       "runs": 3,
       "kept": 3,
-      "ran": "10 December 2026",
-      "stamp": "2026-12-10 08:20 UTC+01:00"
+      "ran": "20 December 2026",
+      "stamp": "2026-12-20 13:25 UTC+01:00"
     },
     "en/15-what-a-passing-tour-tells-you": {
       "blocks": [
@@ -686,8 +687,8 @@
       ],
       "runs": 2,
       "kept": 2,
-      "ran": "10 December 2026",
-      "stamp": "2026-12-10 08:20 UTC+01:00"
+      "ran": "20 December 2026",
+      "stamp": "2026-12-20 13:25 UTC+01:00"
     },
     "en/16-a-record-of-every-run": {
       "blocks": [
@@ -747,8 +748,8 @@
       ],
       "runs": 5,
       "kept": 5,
-      "ran": "10 December 2026",
-      "stamp": "2026-12-10 08:20 UTC+01:00"
+      "ran": "20 December 2026",
+      "stamp": "2026-12-20 13:25 UTC+01:00"
     },
     "en/17-the-same-verdicts-for-everyone": {
       "blocks": [
@@ -819,8 +820,8 @@
       ],
       "runs": 4,
       "kept": 4,
-      "ran": "10 December 2026",
-      "stamp": "2026-12-10 08:20 UTC+01:00"
+      "ran": "20 December 2026",
+      "stamp": "2026-12-20 13:25 UTC+01:00"
     },
     "en/18-functions-as-dots-calls-as-lines": {
       "blocks": [
@@ -853,8 +854,8 @@
       ],
       "runs": 2,
       "kept": 2,
-      "ran": "10 December 2026",
-      "stamp": "2026-12-10 08:20 UTC+01:00"
+      "ran": "20 December 2026",
+      "stamp": "2026-12-20 13:25 UTC+01:00"
     },
     "en/19-the-paths-that-a-tour-takes": {
       "blocks": [
@@ -920,8 +921,8 @@
       ],
       "runs": 5,
       "kept": 5,
-      "ran": "10 December 2026",
-      "stamp": "2026-12-10 08:20 UTC+01:00"
+      "ran": "20 December 2026",
+      "stamp": "2026-12-20 13:25 UTC+01:00"
     },
     "en/20-checking-the-graph-against-a-run": {
       "blocks": [
@@ -988,8 +989,8 @@
       ],
       "runs": 6,
       "kept": 6,
-      "ran": "10 December 2026",
-      "stamp": "2026-12-10 08:20 UTC+01:00"
+      "ran": "20 December 2026",
+      "stamp": "2026-12-20 13:25 UTC+01:00"
     },
     "en/21-which-tours-to-run-after-a-change": {
       "blocks": [
@@ -1043,8 +1044,8 @@
       ],
       "runs": 5,
       "kept": 5,
-      "ran": "10 December 2026",
-      "stamp": "2026-12-10 08:20 UTC+01:00"
+      "ran": "20 December 2026",
+      "stamp": "2026-12-20 13:25 UTC+01:00"
     },
     "en/22-what-can-make-two-runs-differ": {
       "blocks": [
@@ -1071,8 +1072,8 @@
       ],
       "runs": 2,
       "kept": 2,
-      "ran": "10 December 2026",
-      "stamp": "2026-12-10 08:20 UTC+01:00"
+      "ran": "20 December 2026",
+      "stamp": "2026-12-20 13:25 UTC+01:00"
     },
     "en/23-a-clock-that-the-test-sets": {
       "blocks": [
@@ -1131,8 +1132,8 @@
       ],
       "runs": 4,
       "kept": 4,
-      "ran": "10 December 2026",
-      "stamp": "2026-12-10 08:20 UTC+01:00"
+      "ran": "20 December 2026",
+      "stamp": "2026-12-20 13:25 UTC+01:00"
     },
     "en/24-a-seed-for-every-random-choice": {
       "blocks": [
@@ -1185,8 +1186,8 @@
       ],
       "runs": 4,
       "kept": 4,
-      "ran": "10 December 2026",
-      "stamp": "2026-12-10 08:20 UTC+01:00"
+      "ran": "20 December 2026",
+      "stamp": "2026-12-20 13:25 UTC+01:00"
     },
     "en/25-interruptions-of-a-run": {
       "blocks": [
@@ -1232,8 +1233,8 @@
       ],
       "runs": 3,
       "kept": 3,
-      "ran": "10 December 2026",
-      "stamp": "2026-12-10 08:20 UTC+01:00"
+      "ran": "20 December 2026",
+      "stamp": "2026-12-20 13:25 UTC+01:00"
     },
     "en/26-a-tour-that-does-not-set-what-it-depends-on": {
       "blocks": [
@@ -1286,8 +1287,8 @@
       ],
       "runs": 4,
       "kept": 4,
-      "ran": "10 December 2026",
-      "stamp": "2026-12-10 08:20 UTC+01:00"
+      "ran": "20 December 2026",
+      "stamp": "2026-12-20 13:25 UTC+01:00"
     },
     "en/27-six-grades-of-evidence": {
       "blocks": [
@@ -1348,8 +1349,8 @@
       ],
       "runs": 6,
       "kept": 6,
-      "ran": "10 December 2026",
-      "stamp": "2026-12-10 08:20 UTC+01:00"
+      "ran": "20 December 2026",
+      "stamp": "2026-12-20 13:25 UTC+01:00"
     },
     "en/28-true-for-many-inputs": {
       "blocks": [
@@ -1407,8 +1408,8 @@
       ],
       "runs": 3,
       "kept": 3,
-      "ran": "10 December 2026",
-      "stamp": "2026-12-10 08:20 UTC+01:00"
+      "ran": "20 December 2026",
+      "stamp": "2026-12-20 13:25 UTC+01:00"
     },
     "en/29-true-for-every-input-inside-a-limit": {
       "blocks": [
@@ -1479,8 +1480,8 @@
       ],
       "runs": 4,
       "kept": 4,
-      "ran": "10 December 2026",
-      "stamp": "2026-12-10 08:20 UTC+01:00"
+      "ran": "20 December 2026",
+      "stamp": "2026-12-20 13:25 UTC+01:00"
     },
     "en/30-proved-by-a-checker": {
       "blocks": [
@@ -1491,11 +1492,11 @@
           "verdict": "kept"
         },
         {
-          "hash": "bb8976a5a2d7",
+          "hash": "9e06b0dfe86b",
           "kind": "run",
           "what": "haro check proof/label.haro",
           "verdict": "kept",
-          "exit": 0
+          "exit": 1
         },
         {
           "hash": "dce5f1586a41",
@@ -1527,8 +1528,8 @@
       ],
       "runs": 4,
       "kept": 4,
-      "ran": "10 December 2026",
-      "stamp": "2026-12-10 08:20 UTC+01:00"
+      "ran": "20 December 2026",
+      "stamp": "2026-12-20 13:28 UTC+01:00"
     },
     "en/31-would-the-tours-find-a-mistake": {
       "blocks": [
@@ -1609,8 +1610,8 @@
       ],
       "runs": 8,
       "kept": 8,
-      "ran": "10 December 2026",
-      "stamp": "2026-12-10 08:20 UTC+01:00"
+      "ran": "20 December 2026",
+      "stamp": "2026-12-20 13:25 UTC+01:00"
     },
     "en/32-a-check-that-needs-no-expected-result": {
       "blocks": [
@@ -1702,8 +1703,8 @@
       ],
       "runs": 7,
       "kept": 7,
-      "ran": "10 December 2026",
-      "stamp": "2026-12-10 08:20 UTC+01:00"
+      "ran": "20 December 2026",
+      "stamp": "2026-12-20 13:25 UTC+01:00"
     },
     "en/33-how-testoors-verdicts-are-checked": {
       "blocks": [
@@ -1748,8 +1749,8 @@
       ],
       "runs": 2,
       "kept": 2,
-      "ran": "10 December 2026",
-      "stamp": "2026-12-10 08:20 UTC+01:00"
+      "ran": "20 December 2026",
+      "stamp": "2026-12-20 13:25 UTC+01:00"
     },
     "en/34-this-book-run-by-testoor": {
       "blocks": [
@@ -1762,8 +1763,8 @@
       ],
       "runs": 0,
       "kept": 0,
-      "ran": "10 December 2026",
-      "stamp": "2026-12-10 08:20 UTC+01:00"
+      "ran": "20 December 2026",
+      "stamp": "2026-12-20 13:25 UTC+01:00"
     },
     "en/35-a-persons-verdict-recorded": {
       "blocks": [
@@ -1843,8 +1844,8 @@
       ],
       "runs": 7,
       "kept": 7,
-      "ran": "10 December 2026",
-      "stamp": "2026-12-10 08:20 UTC+01:00"
+      "ran": "20 December 2026",
+      "stamp": "2026-12-20 13:25 UTC+01:00"
     },
     "en/36-four-mistakes-found-by-listening": {
       "blocks": [
@@ -1877,8 +1878,8 @@
       ],
       "runs": 2,
       "kept": 2,
-      "ran": "10 December 2026",
-      "stamp": "2026-12-10 08:20 UTC+01:00"
+      "ran": "20 December 2026",
+      "stamp": "2026-12-20 13:25 UTC+01:00"
     },
     "en/37-a-language-declared-in-haro-and-its-court": {
       "blocks": [
@@ -1930,8 +1931,8 @@
       ],
       "runs": 3,
       "kept": 3,
-      "ran": "10 December 2026",
-      "stamp": "2026-12-10 08:20 UTC+01:00"
+      "ran": "20 December 2026",
+      "stamp": "2026-12-20 13:25 UTC+01:00"
     },
     "en/38-a-languages-cases-read-as-tours": {
       "blocks": [
@@ -1971,8 +1972,8 @@
       ],
       "runs": 3,
       "kept": 3,
-      "ran": "10 December 2026",
-      "stamp": "2026-12-10 08:20 UTC+01:00"
+      "ran": "20 December 2026",
+      "stamp": "2026-12-20 13:25 UTC+01:00"
     },
     "en/39-a-refusal-expected-by-its-name": {
       "blocks": [
@@ -1998,8 +1999,8 @@
       ],
       "runs": 1,
       "kept": 1,
-      "ran": "10 December 2026",
-      "stamp": "2026-12-10 08:20 UTC+01:00"
+      "ran": "20 December 2026",
+      "stamp": "2026-12-20 13:25 UTC+01:00"
     },
     "en/40-two-versions-of-haro-one-verdict": {
       "blocks": [
@@ -2020,8 +2021,8 @@
       ],
       "runs": 2,
       "kept": 2,
-      "ran": "10 December 2026",
-      "stamp": "2026-12-10 08:20 UTC+01:00"
+      "ran": "20 December 2026",
+      "stamp": "2026-12-20 13:25 UTC+01:00"
     },
     "en/41-a-refinement-checked-by-haro-run-as-a-tour": {
       "blocks": [
@@ -2073,8 +2074,8 @@
       ],
       "runs": 3,
       "kept": 3,
-      "ran": "10 December 2026",
-      "stamp": "2026-12-10 08:20 UTC+01:00"
+      "ran": "20 December 2026",
+      "stamp": "2026-12-20 13:25 UTC+01:00"
     },
     "en/42-the-tours-that-a-refinement-concerns": {
       "blocks": [
@@ -2144,8 +2145,8 @@
       ],
       "runs": 3,
       "kept": 3,
-      "ran": "10 December 2026",
-      "stamp": "2026-12-10 08:20 UTC+01:00"
+      "ran": "20 December 2026",
+      "stamp": "2026-12-20 13:25 UTC+01:00"
     },
     "en/43-a-refinement-kept-on-its-evidence": {
       "blocks": [
@@ -2219,8 +2220,8 @@
       ],
       "runs": 7,
       "kept": 7,
-      "ran": "10 December 2026",
-      "stamp": "2026-12-10 08:20 UTC+01:00"
+      "ran": "20 December 2026",
+      "stamp": "2026-12-20 13:25 UTC+01:00"
     },
     "en/44-stronger-evidence-for-an-agents-refinement": {
       "blocks": [
@@ -2336,8 +2337,8 @@
       ],
       "runs": 7,
       "kept": 7,
-      "ran": "10 December 2026",
-      "stamp": "2026-12-10 08:20 UTC+01:00"
+      "ran": "20 December 2026",
+      "stamp": "2026-12-20 13:25 UTC+01:00"
     },
     "en/45-several-options-for-one-task-checked-to-agree": {
       "blocks": [
@@ -2396,8 +2397,8 @@
       ],
       "runs": 4,
       "kept": 4,
-      "ran": "10 December 2026",
-      "stamp": "2026-12-10 08:20 UTC+01:00"
+      "ran": "20 December 2026",
+      "stamp": "2026-12-20 13:25 UTC+01:00"
     },
     "en/46-a-claim-that-an-agent-removed-or-rewrote": {
       "blocks": [
@@ -2458,8 +2459,8 @@
       ],
       "runs": 6,
       "kept": 6,
-      "ran": "10 December 2026",
-      "stamp": "2026-12-10 08:20 UTC+01:00"
+      "ran": "20 December 2026",
+      "stamp": "2026-12-20 13:25 UTC+01:00"
     },
     "en/47-what-testoor-proposes-and-a-person-decides": {
       "blocks": [
@@ -2533,8 +2534,442 @@
       ],
       "runs": 7,
       "kept": 7,
-      "ran": "10 December 2026",
-      "stamp": "2026-12-10 08:20 UTC+01:00"
+      "ran": "20 December 2026",
+      "stamp": "2026-12-20 13:25 UTC+01:00"
+    },
+    "en/48-a-program-in-python-tested-by-testoor": {
+      "blocks": [
+        {
+          "hash": "5f8d4e41f02e",
+          "kind": "file",
+          "what": "prices-python/prices.py",
+          "verdict": "kept"
+        },
+        {
+          "hash": "80c6438a7b78",
+          "kind": "file",
+          "what": "prices-python/prices_test.py",
+          "verdict": "kept"
+        },
+        {
+          "hash": "0adf66250b09",
+          "kind": "file",
+          "what": "prices-python/manifest.json",
+          "verdict": "kept"
+        },
+        {
+          "hash": "a2024168c00b",
+          "kind": "run",
+          "what": "testoor run prices-python/manifest.json --prose",
+          "verdict": "kept",
+          "exit": 1
+        },
+        {
+          "hash": "17568386996d",
+          "kind": "save",
+          "what": "my-prices/prices.py",
+          "verdict": "kept"
+        },
+        {
+          "hash": "03b12430e26c",
+          "kind": "save",
+          "what": "my-prices/prices_test.py",
+          "verdict": "kept"
+        },
+        {
+          "hash": "8d5654d82f7d",
+          "kind": "save",
+          "what": "my-prices/manifest.json",
+          "verdict": "kept"
+        },
+        {
+          "hash": "7235f0d203a9",
+          "kind": "run",
+          "what": "testoor run my-prices/manifest.json --prose",
+          "verdict": "kept",
+          "exit": 0
+        },
+        {
+          "hash": "938c9fbad57e",
+          "kind": "save",
+          "what": "my-prices/slow_test.py",
+          "verdict": "kept"
+        },
+        {
+          "hash": "b4c32c331bac",
+          "kind": "save",
+          "what": "my-prices/slow.json",
+          "verdict": "kept"
+        },
+        {
+          "hash": "5050f76666b7",
+          "kind": "run",
+          "what": "testoor run my-prices/slow.json --timeout 2000 --prose",
+          "verdict": "kept",
+          "exit": 1
+        }
+      ],
+      "runs": 3,
+      "kept": 3,
+      "ran": "20 December 2026",
+      "stamp": "2026-12-20 13:25 UTC+01:00"
+    },
+    "en/49-what-testoor-does-for-any-program": {
+      "blocks": [
+        {
+          "hash": "caa9cd4db28c",
+          "kind": "file",
+          "what": "shop-python/shop.py",
+          "verdict": "kept"
+        },
+        {
+          "hash": "3a5ac2b19fc4",
+          "kind": "file",
+          "what": "shop-python/graph_lines.py",
+          "verdict": "kept"
+        },
+        {
+          "hash": "26baeb4fc79b",
+          "kind": "run",
+          "what": "python shop-python/graph_lines.py shop-python/shop.py > shop-python.lines.txt",
+          "verdict": "kept",
+          "exit": 0
+        },
+        {
+          "hash": "4e7ef1502f88",
+          "kind": "file",
+          "what": "shop-python.lines.txt",
+          "verdict": "kept"
+        },
+        {
+          "hash": "16b4ef03d733",
+          "kind": "run",
+          "what": "testoor graph --lines shop-python.lines.txt --out shop-python.graph.json",
+          "verdict": "kept",
+          "exit": 0
+        },
+        {
+          "hash": "fc074d3e2c84",
+          "kind": "save",
+          "what": "shop-python.unsaid.txt",
+          "verdict": "kept"
+        },
+        {
+          "hash": "ebfbc30e59d7",
+          "kind": "run",
+          "what": "testoor graph --lines shop-python.unsaid.txt --out shop-python.unsaid.json",
+          "verdict": "kept",
+          "exit": 0
+        },
+        {
+          "hash": "08b46fb05869",
+          "kind": "file",
+          "what": "shop-python/testoor_lines.py",
+          "verdict": "kept"
+        },
+        {
+          "hash": "e24677482610",
+          "kind": "file",
+          "what": "shop-python/average_test.py",
+          "verdict": "kept"
+        },
+        {
+          "hash": "5e8a496e9950",
+          "kind": "run",
+          "what": "testoor run shop-python/manifest.json --graph shop-python.graph.json --ladder --prose",
+          "verdict": "kept",
+          "exit": 0
+        },
+        {
+          "hash": "9a86470c31e7",
+          "kind": "run",
+          "what": "testoor run shop-python/manifest.json --graph shop-python.graph.json --ladder --json > shop-python.run.json",
+          "verdict": "kept",
+          "exit": 0
+        },
+        {
+          "hash": "a0a0358dc03f",
+          "kind": "run",
+          "what": "testoor recall shop-python.run.json --graph shop-python.graph.json --out shop-python.recall.json",
+          "verdict": "kept",
+          "exit": 0
+        },
+        {
+          "hash": "64fe8dc7546f",
+          "kind": "run",
+          "what": "testoor impact shop-python.graph.json --changed largest --tours shop-python --suffix _test.py",
+          "verdict": "kept",
+          "exit": 0
+        },
+        {
+          "hash": "64fe6c81b223",
+          "kind": "run",
+          "what": "testoor impact shop-python.unsaid.json --changed largest --tours shop-python --suffix _test.py",
+          "verdict": "kept",
+          "exit": 0
+        }
+      ],
+      "runs": 8,
+      "kept": 8,
+      "ran": "20 December 2026",
+      "stamp": "2026-12-20 13:25 UTC+01:00"
+    },
+    "en/50-testoor-in-your-team": {
+      "blocks": [
+        {
+          "hash": "1ab62952a539",
+          "kind": "file",
+          "what": "shop-python/check_receipt.py",
+          "verdict": "kept"
+        },
+        {
+          "hash": "890cdfd349dc",
+          "kind": "file",
+          "what": "shop-python/day1.json",
+          "verdict": "kept"
+        },
+        {
+          "hash": "b13e5d9dddd1",
+          "kind": "run",
+          "what": "testoor run shop-python/day1.json --prose",
+          "verdict": "kept",
+          "exit": 1
+        },
+        {
+          "hash": "78f05aca7b8f",
+          "kind": "save",
+          "what": "shop-python/check_receipt.py",
+          "verdict": "kept"
+        },
+        {
+          "hash": "26baeb4fc79b",
+          "kind": "run",
+          "what": "python shop-python/graph_lines.py shop-python/shop.py > shop-python.lines.txt",
+          "verdict": "kept",
+          "exit": 0
+        },
+        {
+          "hash": "16b4ef03d733",
+          "kind": "run",
+          "what": "testoor graph --lines shop-python.lines.txt --out shop-python.graph.json",
+          "verdict": "kept",
+          "exit": 0
+        },
+        {
+          "hash": "5124e7febaa2",
+          "kind": "file",
+          "what": "shop-python/required.json",
+          "verdict": "kept"
+        },
+        {
+          "hash": "309aa3346a7f",
+          "kind": "file",
+          "what": "shop-python/total.diff",
+          "verdict": "kept"
+        },
+        {
+          "hash": "17a94c2e469f",
+          "kind": "run",
+          "what": "testoor impact shop-python.graph.json --diff shop-python/total.diff --tours shop-python --suffix _test.py > shop-python.impact.json",
+          "verdict": "kept",
+          "exit": 0
+        },
+        {
+          "hash": "703f5846405c",
+          "kind": "run",
+          "what": "testoor run shop-python/required.json --graph shop-python.graph.json --impact shop-python.impact.json --ladder --prose",
+          "verdict": "kept",
+          "exit": 0
+        },
+        {
+          "hash": "b6db632e2bda",
+          "kind": "file",
+          "what": "shop-python/money.json",
+          "verdict": "kept"
+        },
+        {
+          "hash": "80aca09fcc93",
+          "kind": "run",
+          "what": "testoor run shop-python/money.json --graph shop-python.graph.json --impact shop-python.impact.json --prose",
+          "verdict": "kept",
+          "exit": 1
+        },
+        {
+          "hash": "6a099a63ec5e",
+          "kind": "save",
+          "what": "shop-python/check_receipt.py",
+          "verdict": "kept"
+        },
+        {
+          "hash": "c96a9ffd9c2e",
+          "kind": "run",
+          "what": "testoor run shop-python/money.json --graph shop-python.graph.json --impact shop-python.impact.json --prose",
+          "verdict": "kept",
+          "exit": 0
+        }
+      ],
+      "runs": 7,
+      "kept": 7,
+      "ran": "20 December 2026",
+      "stamp": "2026-12-20 13:25 UTC+01:00"
+    },
+    "en/51-testoor-beside-other-testing-tools": {
+      "blocks": [
+        {
+          "hash": "2277a1182466",
+          "kind": "file",
+          "what": "shop-python/shop_test.py",
+          "verdict": "kept"
+        },
+        {
+          "hash": "d57e5f822ab6",
+          "kind": "run",
+          "what": "python -m unittest discover -s shop-python -p \"shop_test.py\"",
+          "verdict": "kept",
+          "exit": 1
+        },
+        {
+          "hash": "d618e4799029",
+          "kind": "file",
+          "what": "shop-python/testoor_unittest.py",
+          "verdict": "kept"
+        },
+        {
+          "hash": "fb34e9e3d23f",
+          "kind": "file",
+          "what": "shop-python/unittest.json",
+          "verdict": "kept"
+        },
+        {
+          "hash": "26baeb4fc79b",
+          "kind": "run",
+          "what": "python shop-python/graph_lines.py shop-python/shop.py > shop-python.lines.txt",
+          "verdict": "kept",
+          "exit": 0
+        },
+        {
+          "hash": "16b4ef03d733",
+          "kind": "run",
+          "what": "testoor graph --lines shop-python.lines.txt --out shop-python.graph.json",
+          "verdict": "kept",
+          "exit": 0
+        },
+        {
+          "hash": "0628106e13b9",
+          "kind": "run",
+          "what": "testoor run shop-python/unittest.json --graph shop-python.graph.json --ladder --prose",
+          "verdict": "kept",
+          "exit": 1
+        },
+        {
+          "hash": "abccab3d714f",
+          "kind": "file",
+          "what": "shop-python/both.json",
+          "verdict": "kept"
+        },
+        {
+          "hash": "e6348c8e55bb",
+          "kind": "run",
+          "what": "testoor run shop-python/both.json --graph shop-python.graph.json --ladder --prose",
+          "verdict": "kept",
+          "exit": 1
+        }
+      ],
+      "runs": 5,
+      "kept": 5,
+      "ran": "20 December 2026",
+      "stamp": "2026-12-20 13:25 UTC+01:00"
+    },
+    "en/52-a-report-for-those-who-decide": {
+      "blocks": [
+        {
+          "hash": "26baeb4fc79b",
+          "kind": "run",
+          "what": "python shop-python/graph_lines.py shop-python/shop.py > shop-python.lines.txt",
+          "verdict": "kept",
+          "exit": 0
+        },
+        {
+          "hash": "16b4ef03d733",
+          "kind": "run",
+          "what": "testoor graph --lines shop-python.lines.txt --out shop-python.graph.json",
+          "verdict": "kept",
+          "exit": 0
+        },
+        {
+          "hash": "d194b0a6b72a",
+          "kind": "run",
+          "what": "testoor run shop-python/both.json --graph shop-python.graph.json --ladder --json > shop-python.run.json",
+          "verdict": "kept",
+          "exit": 1
+        },
+        {
+          "hash": "17a94c2e469f",
+          "kind": "run",
+          "what": "testoor impact shop-python.graph.json --diff shop-python/total.diff --tours shop-python --suffix _test.py > shop-python.impact.json",
+          "verdict": "kept",
+          "exit": 0
+        },
+        {
+          "hash": "1016a377345a",
+          "kind": "run",
+          "what": "testoor report shop-python.run.json --graph shop-python.graph.json --impact shop-python.impact.json --title \"The shop\" --stamp \"program: shop-python/shop.py, as it was on 20 December 2026\" --stamp \"tests: shop-python/both.json, run by Testoor\" --out shop-python.report.md",
+          "verdict": "kept",
+          "exit": 0
+        },
+        {
+          "hash": "2010ddb134ce",
+          "kind": "file",
+          "what": "shop-python.report.md",
+          "verdict": "kept"
+        },
+        {
+          "hash": "8f88f5963d50",
+          "kind": "file",
+          "what": "shop-python.report.md",
+          "verdict": "kept"
+        },
+        {
+          "hash": "b85351a5b1eb",
+          "kind": "file",
+          "what": "shop-python.report.md",
+          "verdict": "kept"
+        },
+        {
+          "hash": "7208bc0742da",
+          "kind": "file",
+          "what": "shop-python.report.md",
+          "verdict": "kept"
+        },
+        {
+          "hash": "47bff0b4c355",
+          "kind": "file",
+          "what": "shop-python.report.md",
+          "verdict": "kept"
+        },
+        {
+          "hash": "66ccc6bdc4df",
+          "kind": "file",
+          "what": "shop-python.report.md",
+          "verdict": "kept"
+        },
+        {
+          "hash": "565f4e8341ce",
+          "kind": "file",
+          "what": "shop-python.report.md",
+          "verdict": "kept"
+        },
+        {
+          "hash": "582dca9d097b",
+          "kind": "file",
+          "what": "shop-python.report.md",
+          "verdict": "kept"
+        }
+      ],
+      "runs": 5,
+      "kept": 5,
+      "ran": "20 December 2026",
+      "stamp": "2026-12-20 13:25 UTC+01:00"
     }
   }
 }

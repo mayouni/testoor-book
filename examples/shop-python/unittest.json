@@ -1,0 +1,2 @@
+{"run":{"by":"a person","root":"shop-python","topic":"shop"},
+ "tours":[{"file":"shop-python/shop_test.py","cwd":"shop-python","argv":["python","testoor_unittest.py","shop_test"],"readable":1}]}

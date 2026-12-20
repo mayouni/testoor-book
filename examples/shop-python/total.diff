@@ -1,0 +1,6 @@
+--- a/shop-python/shop.py
++++ b/shop-python/shop.py
+@@ -3,2 +3,2 @@
+ def total(prices):
+-    return sum(prices)
++    return sum(price for price in prices)

@@ -484,6 +484,56 @@
         "en/47-what-testoor-proposes-and-a-person-decides"
       ],
       "readable": 1
+    },
+    {
+      "file": "src/en/48-a-program-in-python-tested-by-testoor.md",
+      "cwd": ".",
+      "argv": [
+        "python",
+        "tools/book_tour.py",
+        "en/48-a-program-in-python-tested-by-testoor"
+      ],
+      "readable": 1
+    },
+    {
+      "file": "src/en/49-what-testoor-does-for-any-program.md",
+      "cwd": ".",
+      "argv": [
+        "python",
+        "tools/book_tour.py",
+        "en/49-what-testoor-does-for-any-program"
+      ],
+      "readable": 1
+    },
+    {
+      "file": "src/en/50-testoor-in-your-team.md",
+      "cwd": ".",
+      "argv": [
+        "python",
+        "tools/book_tour.py",
+        "en/50-testoor-in-your-team"
+      ],
+      "readable": 1
+    },
+    {
+      "file": "src/en/51-testoor-beside-other-testing-tools.md",
+      "cwd": ".",
+      "argv": [
+        "python",
+        "tools/book_tour.py",
+        "en/51-testoor-beside-other-testing-tools"
+      ],
+      "readable": 1
+    },
+    {
+      "file": "src/en/52-a-report-for-those-who-decide.md",
+      "cwd": ".",
+      "argv": [
+        "python",
+        "tools/book_tour.py",
+        "en/52-a-report-for-those-who-decide"
+      ],
+      "readable": 1
     }
   ]
 }

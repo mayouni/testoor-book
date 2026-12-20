@@ -1,0 +1,5 @@
+{"run":{"by":"the team's server","root":"shop-python","topic":"shop",
+        "evidence":{"posture":"human","tier":"critical","floor":{"min_kept":2,"min_grade":"exemplified","over":"impact"}}},
+ "tours":[{"file":"shop-python/average_test.py","cwd":"shop-python","argv":["python","average_test.py"],"readable":1},
+          {"file":"shop-python/largest_test.py","cwd":"shop-python","argv":["python","largest_test.py"],"readable":1},
+          {"file":"shop-python/check_receipt.py","cwd":"shop-python","argv":["python","check_receipt.py"],"readable":1}]}

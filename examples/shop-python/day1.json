@@ -1,0 +1,4 @@
+{"run":{"by":"a person","root":"shop-python","topic":"shop"},
+ "tours":[{"file":"shop-python/check_total.py","cwd":"shop-python","argv":["python","check_total.py"],"readable":1},
+          {"file":"shop-python/check_receipt.py","cwd":"shop-python","argv":["python","check_receipt.py"],"readable":1},
+          {"file":"shop-python/check_empty.py","cwd":"shop-python","argv":["python","check_empty.py"],"readable":1}]}

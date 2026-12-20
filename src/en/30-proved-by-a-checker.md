@@ -50,7 +50,7 @@ proof/label.haro
 …
   1 error, 0 warn, 0 perf, 0 note   in 1 file(s)
 …
-exit: 0
+exit: 1
 ```
 
 | The line | What it says |
@@ -59,9 +59,9 @@ exit: 0
 | `text + number — Error (NO_COERCION) the moment this line runs` | the line adds a text to a number, and fails each time that it runs |
 | `Both sides of this expression show their type` | `"price "` is a literal, a text written in the program, and `nPrice` shows its type by its letter |
 | `the run's refusal is certain here` | so the failure does not depend on the number given |
-| `exit: 0` | `haro check` reports, and ends with the exit code 0 |
+| `exit: 1` | `haro check` ends with the exit code 1, the number that it gives back when it found an error |
 
-No test ran `Label()`, and none needs to: for every number given as `nPrice`, this line fails. The checker proved it from the text of the program. `haro check` names the error and leaves the decision to whoever reads it: a gate that must stop a change on such a mistake reads the count, `1 error`. The correction writes the number as a text first, with `String()`.
+No test ran `Label()`, and none needs to: for every number given as `nPrice`, this line fails. The checker proved it from the text of the program. `haro check` names the error and gives back 1: a gate that must stop a change on such a mistake reads that number. The correction writes the number as a text first, with `String()`.
 
 ```save proof/label_fixed.haro
 func Label(nPrice)

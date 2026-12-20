@@ -1,0 +1,3 @@
+{"run":{"by":"a person","root":"shop-python","topic":"shop"},
+ "tours":[{"file":"shop-python/average_test.py","cwd":"shop-python","argv":["python","average_test.py"],"readable":1},
+          {"file":"shop-python/largest_test.py","cwd":"shop-python","argv":["python","largest_test.py"],"readable":1}]}

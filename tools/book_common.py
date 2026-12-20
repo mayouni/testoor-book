@@ -34,7 +34,8 @@ EXAMPLES = ROOT / "examples"
 HARO_PIN = "854f02b25790fce771cbc65bf1da2a80b91c16c3"
 
 FENCE = re.compile(r"(?ms)^```([^\n]*)\n(.*?)^```[ \t]*$")
-PROGRAMS = ("haro", "testoor")
+# `python` since Part XI: the pages of a program in another language type two commands of it (DECISIONS RUN-07)
+PROGRAMS = ("haro", "testoor", "python")
 
 
 def now():
