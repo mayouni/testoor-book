@@ -116,12 +116,12 @@ def git(*args):
     return r.stdout.strip()
 
 
-def stzlib_commit():
-    """The commit of Softanza's library that chapter 9 tells the reader to build Testoor from: the book's own statement."""
+def testoor_version():
+    """The version of Testoor that chapter 9 tells the reader to download: the book's own statement."""
     ch9 = next(b for p, m, b in sources("en") if m["number"] == 9)
-    m = re.search(r"git -C stzlib checkout ([0-9a-f]{7,40})", ch9)
+    m = re.search(r"testoor-(\d+\.\d+\.\d+)-x86_64-windows\.zip", ch9)
     if not m:
-        raise SystemExit("chapter 9 names no commit of Softanza's library")
+        raise SystemExit("chapter 9 names no version of Testoor")
     return m.group(1)
 
 
@@ -172,8 +172,8 @@ def compose(st, pages, record, info, pgmap, pad_end=False):
                f'<p>{esc(COLOPHON)}</p>'
                f'<p>Proof copy of {esc(info["day"])}. Every page is a draft until its author has read it.</p>'
                f'<p>Every command in this book was run on {esc(info["day"])}: {info["kept"]} of {info["runs"]} printed what its page shows, '
-               f'on Haro {esc(info["haro"])}, with Haro\'s files at commit {esc(info["pin"])}, and with Testoor built from Softanza\'s library '
-               f'at commit {esc(info["stzlib"])}. This copy was made from the book at commit {esc(info["book"])}.</p>'
+               f'on Haro {esc(info["haro"])}, with Haro\'s files at commit {esc(info["pin"])}, and with Testoor '
+               f'{esc(info["testoor"])}. This copy was made from the book at commit {esc(info["book"])}.</p>'
                f'<p>Read it online: {esc(READER)}<br>Its sources, examples and tools: {esc(SOURCE)}</p></div>')
     # the contents
     rows = []
@@ -299,7 +299,7 @@ def main():
     chapters = record["chapters"].values()
     dirty = bool(git("status", "--porcelain", "--", "src", "examples", "tools", "assets"))
     info = {"day": record["run"]["date"], "runs": sum(c["runs"] for c in chapters), "kept": sum(c["kept"] for c in chapters),
-            "pin": record["run"]["pin"][:7], "haro": haro_version(), "stzlib": stzlib_commit(),
+            "pin": record["run"]["pin"][:7], "haro": haro_version(), "testoor": testoor_version(),
             "book": git("rev-parse", "--short", "HEAD") + (", with changes not committed" if dirty else "")}
     pages = pages_of(st, record)
     OUT.mkdir(exist_ok=True)
@@ -334,7 +334,7 @@ def main():
     n = len(PdfReader(str(PDF)).pages)
     rel = {"made": datetime.now().astimezone().strftime("%Y-%m-%d %H:%M UTC%z"), "kind": "proof copy", "pages": n,
            "chapters": len(pages), "runs": info["runs"], "runs_as_printed": info["kept"], "haro_pin": record["run"]["pin"],
-           "stzlib_commit": info["stzlib"], "book_commit": git("rev-parse", "HEAD"), "book_tree_has_uncommitted_changes": dirty,
+           "testoor_version": info["testoor"], "book_commit": git("rev-parse", "HEAD"), "book_tree_has_uncommitted_changes": dirty,
            "files": {PDF.name: {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}}}
     (OUT / "release.json").write_text(json.dumps(rel, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(f"{PDF.relative_to(ROOT)}: {n} pages, {len(data) >> 10} KB, {len(pages)} pages of text, contents numbered")

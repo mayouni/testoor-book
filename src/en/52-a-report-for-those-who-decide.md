@@ -69,7 +69,7 @@ testoor impact: selected 2 of 3 tours; the change reaches 3 node(s) by calls the
 Now the page. `testoor report` takes the record of the run, and `--graph` and `--impact` name the two others. `--title` gives the page its title. Each `--stamp` adds a line at its head, in the team's words. `--out` names the file to write. The whole command is typed on one line.
 
 ```run
-> testoor report shop-python.run.json --graph shop-python.graph.json --impact shop-python.impact.json --title "The shop" --stamp "program: shop-python/shop.py, as this book's examples hold it" --stamp "tests: shop-python/both.json, run on 20 December 2026" --stamp "runtime: Python 3.13" --stamp "judge: Testoor 3.5, commit cf63db163 of Softanza's library" --out shop-python.report.md
+> testoor report shop-python.run.json --graph shop-python.graph.json --impact shop-python.impact.json --title "The shop" --stamp "program: shop-python/shop.py, as this book's examples hold it" --stamp "tests: shop-python/both.json, run on 23 December 2026" --stamp "runtime: Python 3.13" --stamp "judge: Testoor 3.6, commit 35b39e7" --out shop-python.report.md
 ```
 
 The page is a text file of 66 lines, written in Markdown, a plain way of marking titles and tables that many programs show as a formatted page. The sections below show it part by part, as the file holds it.
@@ -187,7 +187,7 @@ Testoor does not write where the figures come from. The lines at the head are th
 
 ## The tests behind this chapter
 
-Testoor keeps earlier reports with the text that a person once checked as right, and must write that text again, exactly, each time its own tests run. Among them: a report with two functions owed a test, and one with a function owed a test and four capped. The 210 tests of Testoor's core, the main part of its program, passed on 20 December 2026, at commit cf63db163 of Softanza's library, the collection of ready-made code that holds Testoor's own code.
+Testoor keeps earlier reports with the text that a person once checked as right, and must write that text again, exactly, each time its own tests run. Among them: a report with two functions owed a test, and one with a function owed a test and four capped. The 214 tests of Testoor's core, the main part of its program, passed on 23 December 2026, on the code of Testoor 3.6, commit 35b39e7 of Testoor's repository, the place where its files are kept with their history, a commit being one saved state of them.
 
 ## Where the usual way is better
 

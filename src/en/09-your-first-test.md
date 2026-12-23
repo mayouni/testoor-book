@@ -6,8 +6,8 @@ title: Your first test, from start to finish
 subject: a first test
 says: "You copy Haro and the Testoor program to your computer, learn the few words of Haro that a test needs, and write a test of four lines for a small program, in the way that Softanza's library writes many of its tests: what is given, what is done, and what must follow; Testoor runs it as a tour, and you read, line by line, what it says of each claim."
 stage:
-  built: "Haro, one download for Windows or Linux; Testoor, one program built from the code of Softanza's library with Zig; a test of four lines, run and read, kept and then made different; every run of this chapter"
-  designed: "one download of Testoor, with its SHA-256, on the page of the Testoor site where a reader starts (the design of the book and its site, section 4.4)"
+  built: "Haro, one download for Windows or Linux; Testoor, one download for Windows, Linux or macOS, each with its SHA-256; a test of four lines, run and read, kept and then made different; every run of this chapter"
+  designed: "a site of Testoor's own, whose first page takes a reader from the download to a first test (the design of the book and its site, section 4.4)"
   next: "Part III: what each verdict of the record means, and what to do for each"
 status: draft
 ---
@@ -30,7 +30,7 @@ A tour is Testoor's word for a test as Testoor reads it and runs it.
 The four functions that write a test, Scenario, Given, When and Then; testoor walk runs the test and judges each claim.
 :::
 
-## Six steps before your first test
+## Five steps before your first test
 
 Each step gives the command to type in a command window: the window in which a program is started by typing its name, called PowerShell on Windows and Terminal on Linux. The sign `>` is not typed.
 
@@ -58,27 +58,16 @@ The second command takes the version of Haro's files that this book was run with
 
 The folder `spike` is then the working folder of every chapter. Git is one download, from `https://git-scm.com`.
 
-**3. Get Zig.** Testoor is built with Zig, the programming language in which Softanza's engine, the fast part of its programs, is written. From `https://ziglang.org/download/`, download Zig in its version 0.15.2, unpack it, and add its folder to your path, as step 5 explains, so that typing `zig` starts it.
+**3. Get Testoor.** From Testoor's page of releases, `https://github.com/mayouni/testoor/releases`, download the file for your system, `testoor-3.6.0-x86_64-windows.zip` for most computers with Windows, `testoor-3.6.0-x86_64-linux.tar.gz` for most with Linux, and unpack it in a folder of your choice. The page also gives files for macOS, the system of Apple's computers. Testoor is one program and needs nothing else. The file `SHA256SUMS`, beside the downloads, holds the SHA-256 of each one: compute yours and compare the two, as in step 1.
 
-**4. Get Softanza's library, and build Testoor.** In the folder where you keep your work, copy the library's repository and take the version of it that this book was run with, the commit cf63db163. Then move into its folder `libraries/stzlib/engine` with `cd`, the command that changes the folder a command window is in, and build Testoor:
-
-```text
-> git clone https://github.com/mayouni/stzlib
-> git -C stzlib checkout cf63db163
-> cd stzlib/libraries/stzlib/engine
-> zig build testoor-exe
-```
-
-The last command makes the program `testoor` in the folder `zig-out/bin`.
-
-**5. Put the three programs on your path.** The path is the list of folders in which your command window looks for a program. On Windows, type "environment variables" in the search of the Start menu, open "Edit the system environment variables", and in it add the folders of `haro`, `zig` and `testoor` to the variable `Path`. On Linux, add a line `export PATH=$PATH:` followed by those folders, separated by `:`, to the file `.bashrc` in your home folder, which your command window reads when it opens. Then open a new command window in Haro's folder `spike`, and check that it finds Testoor:
+**4. Put the two programs on your path.** The path is the list of folders in which your command window looks for a program. On Windows, type "environment variables" in the search of the Start menu, open "Edit the system environment variables", and in it add the folders of `haro` and `testoor` to the variable `Path`. On Linux, add a line `export PATH=$PATH:` followed by those folders, separated by `:`, to the file `.bashrc` in your home folder, which your command window reads when it opens. Then open a new command window in Haro's folder `spike`, and check that it finds Testoor:
 
 ```run
 > testoor version
-testoor 3.5 (protocol 2; the Zig core)
+testoor 3.6 (protocol 2; the Zig core)
 ```
 
-**6. Open the folder of the first example.** In the folder `spike`, the folder `first-test`, copied in step 2, holds three files that this book prints whole: the program, `prices.haro`, and its test, `prices_narrated.haro`, here; and `narrated.haro`, in the next section. The program holds two functions: `Total()` adds a list of prices, and `Largest()` finds the largest of them.
+**5. Open the folder of the first example.** In the folder `spike`, the folder `first-test`, copied in step 2, holds three files that this book prints whole: the program, `prices.haro`, and its test, `prices_narrated.haro`, here; and `narrated.haro`, in the next section. The program holds two functions: `Total()` adds a list of prices, and `Largest()` finds the largest of them.
 
 ```file first-test/prices.haro
 ```
@@ -181,19 +170,19 @@ The first test of this chapter is not only seen passing. A first test should als
 
 ## The tests behind this chapter
 
-Testoor's judgement of a test written with `Scenario` and `Then`, the `[PASS]` and `[FAIL]` lines read under their step, is held by the tests of its core, the main part of its program, and by its stored verdicts: the records of runs whose right verdicts a person decided once, which each new build of Testoor must write again, byte for byte. On 2 December 2026, at commit 336b660ce of Softanza's library, all 187 tests of the core passed.
+Testoor's judgement of a test written with `Scenario` and `Then`, the `[PASS]` and `[FAIL]` lines read under their step, is held by the tests of its core, the main part of its program, and by its stored verdicts: the records of runs whose right verdicts a person decided once, which each new build of Testoor must write again, byte for byte. On 23 December 2026, all 214 tests of the core passed on the code of the version 3.6 that you downloaded.
 
 ## Where the usual way is better
 
-Installing pytest is one command, with a tool that Python programmers already have. Testoor, today, is built from the library's code, with a compiler, the program that turns code into a program, installed first: that asks more of a reader on the first day.
+Installing pytest is one command, with a tool that Python programmers already have. Testoor is a file that you download, unpack and add to your path yourself: three steps where pip takes one.
 
 And a tool used by many teams has a guide written for beginners, answers to the common questions, and people to ask.
 
 ## What is built, what is designed
 
-Haro is one download for Windows or Linux, with its SHA-256. Testoor is one program, built from the code of Softanza's library with Zig. A test of four lines, written in the library's way, is run by Testoor and read line by line. Every run of this chapter shows it.
+Haro is one download for Windows or Linux, and Testoor is one download for Windows, Linux or macOS, each with its SHA-256. A test of four lines, written in the library's way, is run by Testoor and read line by line. Every run of this chapter shows it.
 
-One download of Testoor, with its SHA-256, on the page of the Testoor site where a reader starts, is designed.
+A site of Testoor's own is designed: its first page takes a reader from the download to a first test.
 
 ## Try it yourself
 

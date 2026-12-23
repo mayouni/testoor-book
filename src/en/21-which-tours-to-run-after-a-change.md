@@ -6,7 +6,7 @@ title: Which tours to run after a change
 subject: the tests that a change concerns
 says: "When a programmer or an AI agent changes a function, the graph gives the tours whose paths pass through that function; those are the tours to run again, so a team does not run every tour after every change."
 stage:
-  built: "Testoor lists the tours that a change to a function concerns: each tour whose code names that function or a function that calls it, directly or through others, and every tour when the graph is not complete (testoor impact), from the functions named or from a change as Git prints it; every run of this chapter"
+  built: "Testoor lists the tours that a change to a function concerns: each tour whose code names that function or a function that calls it, directly or through others, and every tour when the graph is not complete (testoor impact), from the functions named or from a change as Git prints it; or, from the record of a run, the tours that ran the function (testoor impact --logbook; Testoor's protocol, version 3, section 6.25); every run of this chapter, which chooses by the graph"
   designed: "in Haro, one gate over every change of a program (Haro's tenth principle)"
   next: "a walk that runs only the tours of Testoor's list, given the record of a change; in Haro, the gate's stage of evidence fed by Testoor's record (chapter 2; the plan for Testoor on Haro, phase 6)"
 status: draft
@@ -142,6 +142,8 @@ Running every test after every change is simple to set up and never leaves a tes
 ## What is built, what is designed
 
 Testoor lists the tours that a change to a function concerns, with `testoor impact`: each tour whose code names that function or a function that calls it, directly or through others, and every tour when the graph is not complete. It reads the change from the functions named or from a change as Git prints it. The runs of this chapter show it.
+
+Testoor can also choose from the record of a run, which names the functions that each tour ran: `testoor impact` with the option `--logbook`, followed by the record's file. A tour that ran none of the functions changed does after the change what it did before it, so it need not run again. Testoor leaves a tour out in this way only when the tour's record says that every function it ran was noted; it chooses every other tour by its code as well. On click, a library written in Python with 20 files of tests, 158 changes were made one at a time and every test was run after each, on 23 December 2026: each file of tests whose results changed was among those that Testoor chose. That is a choice by what each test ran, as pytest-testmon makes it for Python, on a record that a tool of any language can write.
 
 A gate is the check that a change to a program must pass before the change is kept (chapter 2). Designed means that a document describes a thing before its code is written. In Haro, one gate over every change is designed: it is Haro's tenth principle (chapter 2), and its stages check the change against the rules that the program's authors wrote for the value it changes. One more stage, which would read Testoor's record and refuse a change that its tests do not support, is the next thing to build: the plan for Testoor on Haro, a document of Softanza's library on what Testoor takes from Haro, gives it as its sixth step.
 

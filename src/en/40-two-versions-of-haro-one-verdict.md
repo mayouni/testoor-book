@@ -28,7 +28,7 @@ Each case runs on Haro's two builds, and one more claim says that the two printe
 
 ## Before the first command
 
-Every command of this chapter goes in a command window, after the sign `>`, which is not typed. The program `haro` is written in Zig, a programming language made for building programs of this kind, with the Zig that chapter 9 installs. Its source is in the folder `vm` of Haro's folder, the copy of Haro's repository that chapter 9 makes, at the commit, the saved state of Haro's files, that chapter 9 checks out. Build both builds from that one commit, so that they differ only in their checks. From `spike`:
+Every command of this chapter goes in a command window, after the sign `>`, which is not typed. The program `haro` is written in Zig, a programming language made for building programs of this kind. From `https://ziglang.org/download/`, download Zig in its version 0.15.2, unpack it, and add its folder to your path, as chapter 9 shows for Haro. Its source is in the folder `vm` of Haro's folder, the copy of Haro's repository that chapter 9 makes, at the commit, the saved state of Haro's files, that chapter 9 checks out. Build both builds from that one commit, so that they differ only in their checks. From `spike`:
 
 ```text
 > cd ..

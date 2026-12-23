@@ -281,11 +281,11 @@ A graph is not counted as complete when nothing says so. Lines that do not say `
 
 ## The tests behind this chapter
 
-Four tests of Testoor's core, the main part of its program, check what this chapter says. One gives the core the three statements that a tool can make: it names its language and says nothing more; it looked and found no place that it cannot follow; it looked and found one such place. One gives it a Python file with a call by a name built at run time, and the folder to read, and checks that the record is not complete. One checks that Python's `Total` and `total` are two functions. One reads the words of a Python test, among them a name after two slashes and a name with an accented letter. The core's 210 tests passed on 20 December 2026, at commit cf63db163 of Softanza's library, the collection of ready-made code that holds Testoor's own code; a commit is one saved state of those files.
+Four tests of Testoor's core, the main part of its program, check what this chapter says. One gives the core the three statements that a tool can make: it names its language and says nothing more; it looked and found no place that it cannot follow; it looked and found one such place. One gives it a Python file with a call by a name built at run time, and the folder to read, and checks that the record is not complete. One checks that Python's `Total` and `total` are two functions. One reads the words of a Python test, among them a name after two slashes and a name with an accented letter. The core's 214 tests passed on 23 December 2026, on the code of Testoor 3.6, commit 35b39e7 of Testoor's repository, the place where its files are kept with their history; a commit is one saved state of those files.
 
 ## Where the usual way is better
 
-A tool made for Python alone knows what this chapter's 90 lines do not: classes and their functions, decorators, calls through values. This chapter's tool refuses the first two, and counts the third as a place that it cannot follow. A team with a large Python program needs a larger tool, and may find one already written for another purpose, since many tools read Python's calls. What Testoor asks of it does not grow: the same few kinds of line.
+A tool made for Python alone knows what this chapter's 90 lines do not: classes and their functions, decorators, calls through values. This chapter's tool refuses the first two, and counts the third as a place that it cannot follow. For a larger Python program, Testoor's repository gives a tool that reads all three, and several files at once: `testoor_graph`, in its folder `python`. What Testoor asks of either is the same few kinds of line.
 
 ## What is built, what is designed
 

@@ -83,7 +83,7 @@ What Haro adds is help in applying the principles: the graph without a tool, the
 
 ## The book, tested the same way
 
-Every example in this book is a claim of a tour that Testoor ran (chapter 34). On 20 December 2026, the book's 203 commands printed what its pages show, on Haro v0.86 with Haro's files at commit 854f02b, and with Testoor built from Softanza's library at commit cf63db163. The record `data/book-run.json` keeps the SHA-256 of both programs. The book applies the sixth principle, test the tests, to itself: its pages are tested, as its programs are.
+Every example in this book is a claim of a tour that Testoor ran (chapter 34). On 23 December 2026, the book's 203 commands printed what its pages show, on Haro v0.90 with Haro's files at commit 854f02b, and on Testoor 3.6 as its readers download it. The record `data/book-run.json` keeps the SHA-256 of both programs. The book applies the sixth principle, test the tests, to itself: its pages are tested, as its programs are.
 
 ## Three sentences for three readers
 

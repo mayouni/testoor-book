@@ -6,8 +6,8 @@ title: Testoor beside other testing tools
 subject: what Testoor does for each part of a usual testing tool, and how it works beside a tool that a team keeps
 says: "Testing tools that programmers use every day, such as JUnit for programs written in Java and pytest for programs written in Python, Java and Python being two programming languages, have the same few parts: one runs the tests, one compares results, one measures how much of the code ran; this chapter says what Testoor does for each part, and shows Testoor working beside a tool that a team keeps."
 stage:
-  built: "testoor run starts a team's own testing tool as one test of a manifest, and judges the lines that a file of the team prints from that tool's results: each test of the tool that passed or failed becomes a claim, true or not, in the same record as tests written for Testoor; under a claim that is false, the record keeps what was expected and what the tool found (--values); a function run only by tours that hold a false claim gets the grade observed, not exemplified (Testoor's protocol, version 1, sections 2 to 6, version 2, section 3, and version 3, sections 2, 6.20 and 6.23); every run of this chapter, on unittest, the testing tool that comes with Python"
-  designed: "the same lines printed from the results of pytest and of JUnit, in the place that each tool gives for code of the team that receives each test's result (Testoor's protocol, version 3, section 6.23)"
+  built: "testoor run starts a team's own testing tool as one test of a manifest, and judges the lines that a file of the team prints from that tool's results: each test of the tool that passed or failed becomes a claim, true or not, in the same record as tests written for Testoor; under a claim that is false, the record keeps what was expected and what the tool found (--values); a function run only by tours that hold a false claim gets the grade observed, not exemplified (Testoor's protocol, version 1, sections 2 to 6, version 2, section 3, and version 3, sections 2, 6.20 and 6.23); for pytest, pytest-testoor, an addition that Testoor's repository gives, prints these lines from a team's tests and notes each function that they run; every run of this chapter, on unittest, the testing tool that comes with Python"
+  designed: "the same lines printed from the results of JUnit, in the place that it gives for code of the team that receives each test's result (Testoor's protocol, version 3, section 6.23)"
   next: "a line by which a test says that its tool skipped one of its planned claims, so that the record names it, where Testoor counts today a claim that it could not judge (Testoor's protocol, version 3, section 6.23)"
 status: draft
 ---
@@ -203,7 +203,7 @@ Testoor does not measure lines. A line that ran is not a line that a test checke
 
 ## The tests behind this chapter
 
-Among the tests of Testoor's core, the main part of its program, several give it a tour that prints its own lines, as the team's file makes unittest do, and check each verdict. Testoor's stored cases are earlier runs kept with the output that a person checked (chapter 33). They hold a tour written in Python that prints its own lines, and a function run only by a tour whose claim is false, which gets the grade `observed`. The core's 210 tests passed on 20 December 2026, at commit cf63db163 of Softanza's library, the collection of ready-made code that holds Testoor's own code; a commit is one saved state of those files.
+Among the tests of Testoor's core, the main part of its program, several give it a tour that prints its own lines, as the team's file makes unittest do, and check each verdict. Testoor's stored cases are earlier runs kept with the output that a person checked (chapter 33). They hold a tour written in Python that prints its own lines, and a function run only by a tour whose claim is false, which gets the grade `observed`. The core's 214 tests passed on 23 December 2026, on the code of Testoor 3.6, commit 35b39e7 of Testoor's repository, the place where its files are kept with their history; a commit is one saved state of those files.
 
 ## Where the usual way is better
 
@@ -217,7 +217,9 @@ And the team's file makes each test of unittest one claim: a test with three com
 
 Everything that this chapter runs is built, on unittest. The team's tool is started from a manifest. Each of its tests is a claim in Testoor's record, with what was expected and what was found under a false claim. The functions that its tests run are graded. And one record holds tests written two ways.
 
-One thing is designed, which means that Testoor's documents describe it and that it is not built. pytest and JUnit each give a place for code of the team that receives each test's result, as unittest does. pytest calls a function of the team named `pytest_runtest_logreport`, three times for each test: before the test, for the test, and after it. JUnit calls a class of the team that it names a `TestExecutionListener`. The lines of this chapter, printed from those two places, are the designed thing: this book runs them on unittest only.
+For pytest, a team writes no file of its own. pytest-testoor, in the folder `python` of Testoor's repository, `https://github.com/mayouni/testoor`, is an addition to pytest that prints the lines of this chapter from a team's tests as they are, and notes each function of the program that they run. The page of that folder shows how to install it and how to run a team's tests with it.
+
+One thing is designed, which means that Testoor's documents describe it and that it is not built. JUnit gives a place for code of the team that receives each test's result, as unittest does: it calls a class of the team that it names a `TestExecutionListener`. The lines of this chapter, printed from that place, are the designed thing.
 
 Built next: a line by which a test says that its tool skipped a claim, so that Testoor's record names the test that was skipped, where it counts today a claim that it could not judge.
 

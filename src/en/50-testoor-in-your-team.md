@@ -247,7 +247,7 @@ A floor is not met when nothing was looked at. A floor that asks for a grade, gi
 
 Testoor keeps earlier runs with the output that a person once checked as right, and must print that output again each time its own tests run (chapter 33). Among them are four runs with a floor. One is met. One is not met because too few claims are kept. Two ask for a grade over what a change reaches, one of them with a function below the grade.
 
-Tests of Testoor's core, the main part of its program, check the rest: a false claim refuses every floor, and a floor that asks for a grade is not met when the run carries no record of the change. The core's 210 tests passed on 20 December 2026, at commit cf63db163 of Softanza's library, the collection of ready-made code that holds Testoor's own code; a commit is one saved state of those files.
+Tests of Testoor's core, the main part of its program, check the rest: a false claim refuses every floor, and a floor that asks for a grade is not met when the run carries no record of the change. The core's 214 tests passed on 23 December 2026, on the code of Testoor 3.6, commit 35b39e7 of Testoor's repository, the place where its files are kept with their history; a commit is one saved state of those files.
 
 ## Where the usual way is better
 
