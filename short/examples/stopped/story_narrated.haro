@@ -1,0 +1,6 @@
+load "../shop/shop.haro"
+load "../shop/narrated.haro"
+
+Scenario("No price at all")
+Then("its total is 0", Total([]), 0)
+Then("its largest is 0", Largest([]), 0)

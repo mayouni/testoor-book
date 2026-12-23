@@ -1,0 +1,6 @@
+load "../shop/shop.haro"
+
+? Total([4, 10, 6])
+#--> 20
+? Receipt([4, 10, 6])
+#--> total 20, largest 10

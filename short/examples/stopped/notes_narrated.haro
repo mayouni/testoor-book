@@ -1,0 +1,6 @@
+load "../shop/shop.haro"
+
+? Total([])
+#--> 0
+? Largest([])
+#--> 0

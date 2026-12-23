@@ -1,0 +1,12 @@
+load "../shop/shop.haro"
+
+check("the total of no price is 0", Total([]) = 0)
+check("the largest of no price is 0", Largest([]) = 0)
+
+func check(tClaim, bTrue)
+    if bTrue
+        ? "[OK] " + tClaim
+    else
+        ? "[FAIL] " + tClaim
+    end
+end

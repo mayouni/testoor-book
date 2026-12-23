@@ -1,0 +1,15 @@
+title: Testoor
+subtitle: "Testing for Refinement-Oriented Programming"
+subtitle_main: "Testing for Refinement-Oriented Programming"
+subtitle_secondary: ["The short book"]
+tagline: "Read the tests. Name the paths. Grade the evidence."
+author: Mansour Ayouni
+series: "Fifth of the AYOUNI books"
+parts:
+  - number: 1
+    title: A first test
+    says: "Why tests matter when agents write the code, how to write and run your first one, and how Testoor reads the tests that you have."
+    chapters:
+      - [1, "When an AI agent writes the code"]
+      - [2, "Your first test, in Haro"]
+      - [3, "The tests you already have"]
