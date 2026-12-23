@@ -1098,11 +1098,11 @@ pre.numbered .cl.cited{background:var(--code-cited);border-left-color:var(--code
 .the-invite .invite-more,.the-invite .colophon-line{font-family:var(--sans);color:var(--soft);line-height:1.5;}
 .sidebar-link.is-absent .sl-text{font-style:italic;}
 .sidebar-link.is-absent:hover .sl-text{font-weight:400;}
-.spine-switch,.cover-sides{display:inline-flex;border:1px solid var(--rule-strong);border-radius:20px;overflow:hidden;margin:0 0 8px;}
-.spine-opt,.cover-side{font-family:var(--sans);font-size:15px;font-weight:600;border:0;background:var(--paper);color:var(--ink);padding:9px 16px;cursor:pointer;line-height:1.2;}
-.spine-opt + .spine-opt,.cover-side + .cover-side{border-left:1px solid var(--rule-strong);}
-.spine-opt:hover,.cover-side:hover{background:var(--hover-bg);}
-.spine-opt[aria-pressed="true"],.cover-side[aria-pressed="true"]{background:var(--ink);color:var(--paper);cursor:default;}
+.spine-switch,.cover-sides,.says-switch{display:inline-flex;border:1px solid var(--rule-strong);border-radius:20px;overflow:hidden;margin:0 0 8px;}
+.spine-opt,.cover-side,.says-opt{font-family:var(--sans);font-size:15px;font-weight:600;border:0;background:var(--paper);color:var(--ink);padding:9px 16px;cursor:pointer;line-height:1.2;}
+.spine-opt + .spine-opt,.cover-side + .cover-side,.says-opt + .says-opt{border-left:1px solid var(--rule-strong);}
+.spine-opt:hover,.cover-side:hover,.says-opt:hover{background:var(--hover-bg);}
+.spine-opt[aria-pressed="true"],.cover-side[aria-pressed="true"],.says-opt[aria-pressed="true"]{background:var(--ink);color:var(--paper);cursor:default;}
 .cover-sides{margin:18px auto 0;}
 .lb-sides{margin:0;box-shadow:0 2px 10px var(--shadow-soft);}
 body.spine-only .sidebar-link:not(.is-spine),body.spine-only .chapter-card:not(.is-spine),body.spine-only .ce-row:not(.is-spine){display:none;}
@@ -1116,6 +1116,11 @@ body:not(.vm-list) .overview-contents{display:none;}
 body.vm-list .chapter-grid{display:none;}
 body.vm-list .overview-contents{margin-top:24px;}
 .overview-contents h2{font-family:var(--sans);font-weight:800;letter-spacing:-0.3px;margin-bottom:6px;color:var(--ink);}
+/* the contents show titles, as the Softanza book's do; the reader may ask for the sentences of the parts and chapters too (READER-02) */
+.contents-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;margin-bottom:6px;}
+.contents-head h2,.contents-head .says-switch{margin:0;}
+body:not(.with-says) .contents-listing .ce-says,body:not(.with-says) .contents-listing .ce-say{display:none;}
+body.with-says .contents-listing .ce-row{border-bottom:0;}
 .contents-listing .ce-row.is-absent .ce-title{color:var(--soft-2);}
 .contents-listing .ce-says{font-family:var(--serif);font-style:italic;line-height:1.45;color:var(--ink);margin:0 0 14px;max-width:44em;}
 .contents-listing .ce-say{font-family:var(--serif);line-height:1.45;color:var(--ink);margin:-4px 0 10px 46px;max-width:40em;}
@@ -1531,7 +1536,8 @@ figure.fig-svg svg{display:block;width:100%;height:auto;box-sizing:border-box;pa
 </section>
 
 <section class="overview-contents">
-<h2>Contents</h2>
+<div class="contents-head"><h2>Contents</h2>
+<div class="says-switch" role="group" aria-label="How much the contents show"><button type="button" class="says-opt" data-says="0" aria-pressed="true">Titles</button><button type="button" class="says-opt" data-says="1" aria-pressed="false">With summaries</button></div></div>
 <div class="contents-listing">
 <a class="ce-part ce-intro" href="#introduction">Introduction · Testing in the agentic era</a><p class="ce-says">This book is about testing programs at a time when AI agents write much of them; its introduction explains the words, shows one test run from start to finish, says what Refinement-Oriented Programming, Haro and Testoor are, whom the book is for, and gives the list of its eleven parts.</p>
 <div class="ce-part">Part I · Refinement-Oriented Programming, Haro, and the evidence a gate needs</div>
@@ -9741,6 +9747,15 @@ testoor impact: selected 2 of 3 tours; the change reaches 3 node(s) by calls the
   }
   spineOpts.forEach(b => b.addEventListener('click', () => applySpine(b.dataset.spine === '1')));
   try { if (localStorage.getItem('testoor-spine') === '1') applySpine(true); } catch (e) {}
+  // SUMMARIES (book): the contents show titles; the reader's choice to see what each part and chapter says is kept
+  const saysOpts = Array.from(document.querySelectorAll('.says-opt'));
+  function applySays(on) {
+    document.body.classList.toggle('with-says', on);
+    saysOpts.forEach(b => b.setAttribute('aria-pressed', (b.dataset.says === '1') === on ? 'true' : 'false'));
+    try { localStorage.setItem('testoor-says', on ? '1' : '0'); } catch (e) {}
+  }
+  saysOpts.forEach(b => b.addEventListener('click', () => applySays(b.dataset.says === '1')));
+  try { if (localStorage.getItem('testoor-says') === '1') applySays(true); } catch (e) {}
 
   // Initial route
   handleHash();

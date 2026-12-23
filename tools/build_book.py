@@ -49,7 +49,7 @@ UI = {
     "proof_data": "Printed at build on {d} from the files of Aicha at commit {sha}.",
     "proof_how": "Each command on this page was given by the build to Haro or to Testoor, in a fresh copy of the working folder: Haro's spike folder at the commit named above, with this book's examples copied into it. Every line printed under a command is a line that the program printed, in that order; \u2026 stands for a part that changes from one run to the next, or that the page leaves out.",
     "stale": "This page's commands changed after their last run; what they print appears with the next run.",
-    "contents": "Contents", "not_drafted": "in writing", "words": "words",
+    "contents": "Contents", "says_group": "How much the contents show", "says_off": "Titles", "says_on": "With summaries", "not_drafted": "in writing", "words": "words",
     "decision": "Decisions on the record", "conclusion": "Conclusion",
     "stage": {"built": "built", "designed": "designed", "next": "next"},
     "stage_legend": "Built means that it runs today. Designed means that its plan is written and the work is to come. Next is what follows.",
@@ -201,7 +201,7 @@ def shell_edits(ui):
          '  <div class="hdr-section hdr-right">\n'
          f'    <button class="circle-btn" id="btnTheme" aria-label="{ui["theme"]}" title="{ui["theme"]}">'
          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>\n'),
-        ("script: theme, spine",
+        ("script: theme, spine, summaries",
          "  // Initial route\n  handleHash();",
          "  // THEME (book): light and dark as first-class themes; the reader's choice is kept\n"
          "  const btnTheme = document.getElementById('btnTheme');\n"
@@ -223,7 +223,16 @@ def shell_edits(ui):
          "    try { localStorage.setItem('testoor-spine', on ? '1' : '0'); } catch (e) {}\n"
          "  }\n"
          "  spineOpts.forEach(b => b.addEventListener('click', () => applySpine(b.dataset.spine === '1')));\n"
-         "  try { if (localStorage.getItem('testoor-spine') === '1') applySpine(true); } catch (e) {}\n\n"
+         "  try { if (localStorage.getItem('testoor-spine') === '1') applySpine(true); } catch (e) {}\n"
+         "  // SUMMARIES (book): the contents show titles; the reader's choice to see what each part and chapter says is kept\n"
+         "  const saysOpts = Array.from(document.querySelectorAll('.says-opt'));\n"
+         "  function applySays(on) {\n"
+         "    document.body.classList.toggle('with-says', on);\n"
+         "    saysOpts.forEach(b => b.setAttribute('aria-pressed', (b.dataset.says === '1') === on ? 'true' : 'false'));\n"
+         "    try { localStorage.setItem('testoor-says', on ? '1' : '0'); } catch (e) {}\n"
+         "  }\n"
+         "  saysOpts.forEach(b => b.addEventListener('click', () => applySays(b.dataset.says === '1')));\n"
+         "  try { if (localStorage.getItem('testoor-says') === '1') applySays(true); } catch (e) {}\n\n"
          "  // Initial route\n  handleHash();"),
     ]
 
@@ -451,11 +460,11 @@ pre.numbered .cl.cited{background:var(--code-cited);border-left-color:var(--code
 .the-invite .invite-more,.the-invite .colophon-line{font-family:var(--sans);color:var(--soft);line-height:1.5;}
 .sidebar-link.is-absent .sl-text{font-style:italic;}
 .sidebar-link.is-absent:hover .sl-text{font-weight:400;}
-.spine-switch,.cover-sides{display:inline-flex;border:1px solid var(--rule-strong);border-radius:20px;overflow:hidden;margin:0 0 8px;}
-.spine-opt,.cover-side{font-family:var(--sans);font-size:15px;font-weight:600;border:0;background:var(--paper);color:var(--ink);padding:9px 16px;cursor:pointer;line-height:1.2;}
-.spine-opt + .spine-opt,.cover-side + .cover-side{border-left:1px solid var(--rule-strong);}
-.spine-opt:hover,.cover-side:hover{background:var(--hover-bg);}
-.spine-opt[aria-pressed="true"],.cover-side[aria-pressed="true"]{background:var(--ink);color:var(--paper);cursor:default;}
+.spine-switch,.cover-sides,.says-switch{display:inline-flex;border:1px solid var(--rule-strong);border-radius:20px;overflow:hidden;margin:0 0 8px;}
+.spine-opt,.cover-side,.says-opt{font-family:var(--sans);font-size:15px;font-weight:600;border:0;background:var(--paper);color:var(--ink);padding:9px 16px;cursor:pointer;line-height:1.2;}
+.spine-opt + .spine-opt,.cover-side + .cover-side,.says-opt + .says-opt{border-left:1px solid var(--rule-strong);}
+.spine-opt:hover,.cover-side:hover,.says-opt:hover{background:var(--hover-bg);}
+.spine-opt[aria-pressed="true"],.cover-side[aria-pressed="true"],.says-opt[aria-pressed="true"]{background:var(--ink);color:var(--paper);cursor:default;}
 .cover-sides{margin:18px auto 0;}
 .lb-sides{margin:0;box-shadow:0 2px 10px var(--shadow-soft);}
 body.spine-only .sidebar-link:not(.is-spine),body.spine-only .chapter-card:not(.is-spine),body.spine-only .ce-row:not(.is-spine){display:none;}
@@ -469,6 +478,11 @@ body:not(.vm-list) .overview-contents{display:none;}
 body.vm-list .chapter-grid{display:none;}
 body.vm-list .overview-contents{margin-top:24px;}
 .overview-contents h2{font-family:var(--sans);font-weight:800;letter-spacing:-0.3px;margin-bottom:6px;color:var(--ink);}
+/* the contents show titles, as the Softanza book's do; the reader may ask for the sentences of the parts and chapters too (READER-02) */
+.contents-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;margin-bottom:6px;}
+.contents-head h2,.contents-head .says-switch{margin:0;}
+body:not(.with-says) .contents-listing .ce-says,body:not(.with-says) .contents-listing .ce-say{display:none;}
+body.with-says .contents-listing .ce-row{border-bottom:0;}
 .contents-listing .ce-row.is-absent .ce-title{color:var(--soft-2);}
 .contents-listing .ce-says{font-family:var(--serif);font-style:italic;line-height:1.45;color:var(--ink);margin:0 0 14px;max-width:44em;}
 .contents-listing .ce-say{font-family:var(--serif);line-height:1.45;color:var(--ink);margin:-4px 0 10px 46px;max-width:40em;}
@@ -1279,7 +1293,8 @@ def render_reader(st, pages, runs, stale_keys):
 </section>
 
 <section class="overview-contents">
-<h2>{ui["contents"]}</h2>
+<div class="contents-head"><h2>{ui["contents"]}</h2>
+<div class="says-switch" role="group" aria-label="{ui["says_group"]}"><button type="button" class="says-opt" data-says="0" aria-pressed="true">{ui["says_off"]}</button><button type="button" class="says-opt" data-says="1" aria-pressed="false">{ui["says_on"]}</button></div></div>
 <div class="contents-listing">
 {chr(10).join(rows)}
 </div>
