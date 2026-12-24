@@ -1,0 +1,12 @@
+load "shop.haro"
+load "../shop/narrated.haro"
+
+Scenario("Three prices")
+Then("their total is 21", Total([4, 10, 6]), 21)
+Then("their largest is 10", Largest([4, 10, 6]), 10)
+
+Scenario("Three price cuts")
+Then("the largest of -4, -10 and -6 is -4", Largest([-4, -10, -6]), -4)
+
+Scenario("No price at all")
+Then("its largest is 0", Largest([]), 0)

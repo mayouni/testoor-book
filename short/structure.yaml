@@ -13,3 +13,12 @@ parts:
       - [1, "When an AI agent writes the code"]
       - [2, "Your first test, in Haro"]
       - [3, "The tests you already have"]
+  - number: 2
+    title: What happened, and where
+    says: "What became of each claim, which side to correct, the drawing of your program, the path of each test, and the tests to run after a change."
+    chapters:
+      - [4, "Five verdicts, not two"]
+      - [5, "When a result is different"]
+      - [6, "Your program, drawn as a graph"]
+      - [7, "What each test runs"]
+      - [8, "Which tests to run after a change"]

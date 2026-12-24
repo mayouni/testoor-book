@@ -1,0 +1,34 @@
+# A small shop: the total of some prices, the largest of them, and the receipt.
+
+func Total(vPrices)
+    nTotal = 0
+    for nPrice in vPrices
+        nTotal = nTotal + nPrice
+    end
+    return nTotal
+end
+
+func Largest(vPrices)
+    if Len(vPrices) = 0
+        return 0
+    end
+    nLargest = vPrices[1]
+    for nPrice in vPrices
+        if nPrice > nLargest
+            nLargest = nPrice
+        end
+    end
+    return nLargest
+end
+
+func Receipt(vPrices)
+    return "total " + String(Total(vPrices)) + ", largest " + String(Largest(vPrices))
+end
+
+func Average(vPrices)
+    return Total(vPrices) / Len(vPrices)
+end
+
+func Ask(tQuestion, vPrices)
+    return call tQuestion(vPrices)
+end

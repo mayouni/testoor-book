@@ -6,7 +6,7 @@ says: "You download Haro and Testoor, write a test of four lines, run it, then m
 status: draft
 ---
 
-In this chapter you write a test, and Testoor runs it on your own computer. You need about half an hour, most of it for the downloads.
+How do you say to a computer: "this must be true, check it"? In this chapter you do it with four lines. I help you install two programs, then you write a test, you run it, and you make it wrong on purpose to see what Testoor says. Take half an hour, most of it for the downloads.
 
 If your programs are in Python, you may go to chapter 14 instead, where Testoor runs the pytest tests that you already have. Come back here when you want to see Haro at work.
 
@@ -96,7 +96,7 @@ owned 1 tours, run 1 …
 exit 0
 ```
 
-Your first test is kept: it ran to its end, and its one claim is true.
+Your first test is kept! It ran to its end, and its one claim is true.
 
 This time the page shows two more lines. `owned 1 tours, run 1` says that the folder holds one test, and that one test ran. Remember that a tour is a test as Testoor runs it. The two numbers stand side by side on purpose: if a folder held ten tests and only nine ran, you would want to know it. The line under them counts your claims by what happened to each one. Chapter 4 explains all of these words.
 
@@ -132,9 +132,9 @@ Testoor does not know it. It sees two numbers that differ, and it says so. It ne
 
 Put 15 back, and save.
 
-## The claim that you wrote on paper
+## Your claim from chapter 1
 
-In chapter 1, you wrote a claim about the receipt. Add yours to the file, or use this one.
+Take your paper. If your claim says the same thing as this one, your line was exact: a comma or a word that differs is enough to make a claim false.
 
 ```save my-test/my_narrated.haro
 load "../shop/shop.haro"
@@ -167,4 +167,4 @@ This claim checks the words of the receipt too. The day you choose other words, 
 
 Change the first line of your test so that it brings in the third change of the agent, `../change-3/shop.haro`, and run it again with `--prose --values`.
 
-Before you run it, write down what you expect to read: how many claims are kept, how many diverge, and which two results Testoor prints. Then compare. You should find one claim kept, the total, and one diverged, the receipt. When you have finished, put `../shop/shop.haro` back.
+Before you run it, write down what you expect to read: how many claims are kept, how many diverge, and which two results Testoor prints. Then compare. You should find one claim kept, the total, and one diverged, the receipt. Read its two results: the words have changed, and that was asked for, but the two numbers are exchanged, and that was not. If both are kept, your file still brings in the old shop: look at its first line, and check that you saved it. When you have finished, put `../shop/shop.haro` back.

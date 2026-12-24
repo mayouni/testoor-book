@@ -1,0 +1,5 @@
+load "shop.haro"
+load "../shop/narrated.haro"
+
+Scenario("A question asked by its name")
+Then("asked for Largest, it gives 10", Ask("Largest", [4, 10, 6]), 10)

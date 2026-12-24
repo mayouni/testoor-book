@@ -8,7 +8,7 @@ status: draft
 
 Most programs have tests before they meet Testoor. Must you write them again?
 
-No. Testoor reads the tests that exist, in the way they were written. This chapter shows the shop tested in three ways, and one run that reads all three.
+No. Testoor reads the tests that exist, in the way they were written. In this chapter I show you the shop tested in three ways, then one run that reads all three. At the end we run a shop that stops too early, and you see what each way can still tell you.
 
 ::: figure s03-three-ways
 Three ways of writing a test. Testoor reads each one as it is, and gives one answer for all of them.
@@ -108,8 +108,8 @@ In each case you add Testoor beside your tests, and you can take it away again w
 
 ## Try it yourself
 
-In the file `three-ways/notes_narrated.haro`, change the note `#--> 20` to `#--> 21`, and run the folder again.
+The shop of this book has carried a mistake since the introduction: with no price, `Largest` stops the program. I leave the repair to you.
 
-By what name does Testoor call the claim that is now false? Compare it with the name that the same claim has in the story, and decide which of the two you would rather read when something is wrong.
+Open `shop/shop.haro` and correct `Largest`, without looking at chapter 1 if you can. Then run `testoor walk stopped --prose` again. All three lines must begin with `KEPT`, each with two claims kept. If one still begins with `BROKE`, the program stops before your correction: ask yourself which line of `Largest` runs first.
 
-You now know how a test is written and run. Part II looks closely at the answer: the five things that can happen to a claim, one of which only a person can judge, and the path that each test takes through your program.
+You now know how a test is written and run. Part II looks closely at what the run shows you: the five things that can happen to a claim, one of which only a person can judge, and the path that each test takes through your program.

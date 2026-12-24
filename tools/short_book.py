@@ -18,13 +18,18 @@ import sys
 
 import markdown
 import yaml
+from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import book_run
 import print_book as P
 from book_common import CACHE, ROOT, blocks, day, env_path, file_lines, now, read_source
 from build_reader import conv_inline
+import figures
 from figures import figure_html
+
+figures.GY = 24
+figures.W = 500      # narrower than the reference's 640: the same words, a quarter larger in print
 
 SHORT = ROOT / "short"
 sys.path.insert(0, str(SHORT))
@@ -38,33 +43,48 @@ haros = {"the book's Haro": env_path("HARO", "the runtime that runs Haro program
 if os.environ.get("HARO_PUBLISHED"):
     haros["the Haro that a reader downloads"] = env_path("HARO_PUBLISHED", "the published Haro")
 runs = kept = 0
-copies = {}
-for path, meta, body in pages:
-    for k, (who, haro) in enumerate(haros.items()):
-        copy = CACHE / "short" / f"{path.stem}-{k}"
-        shutil.rmtree(copy, ignore_errors=True)
-        shutil.copytree(SHORT / "examples", copy)
-        copies.setdefault(path.stem, copy)
-        for b in blocks(body):
-            r = book_run.act(b, copy, {**exe, "haro": haro})
-            ok = r["verdict"] == "kept"
-            if b["kind"] == "run":
-                runs += 1
-                kept += ok
-            if not ok:
-                print(f"BROKEN {path.stem}, on {who}: {b.get('command') or b.get('path')}\n   {r.get('why', '')}\n{r.get('printed', '')}")
+files = {}
+
+def one(job):
+    """One chapter on one Haro, in its own copy: the jobs share nothing, so they run side by side."""
+    path, body, k, who, haro = job
+    said, shown, n, good = [], [], 0, 0      # shown: each file as it is when its page shows it, before a later save changes it
+    copy = CACHE / "short" / f"{path.stem}-{k}"
+    shutil.rmtree(copy, ignore_errors=True)
+    shutil.copytree(SHORT / "examples", copy)
+    for b in blocks(body):
+        if b["kind"] == "file":
+            shown.append(file_lines(copy, b["path"], b["first"], b["last"]))
+        r = book_run.act(b, copy, {**exe, "haro": haro})
+        ok = r["verdict"] == "kept"
+        if b["kind"] == "run":
+            n += 1
+            good += ok
+        if not ok:
+            said.append(f"BROKEN {path.stem}, on {who}: {b.get('command') or b.get('path')}\n   {r.get('why', '')}\n{r.get('printed', '')}")
+    return path.stem, k, shown, n, good, said
+
+
+jobs = [(path, body, k, who, haro) for path, meta, body in pages for k, (who, haro) in enumerate(haros.items())]
+broken = 0
+with ThreadPoolExecutor(3) as pool:
+    for stem, k, shown, n, good, said in pool.map(one, jobs):
+        runs, kept, broken = runs + n, kept + good, broken + len(said)
+        if k == 0:
+            files[stem] = shown
+        print("\n".join(said), end="\n" if said else "")
 print(f"short book: {kept} of {runs} runs answered as printed, on {len(haros)} version(s) of Haro")
-if kept != runs or "--run" in sys.argv:
-    sys.exit(kept != runs)
+if broken or "--run" in sys.argv:
+    sys.exit(bool(broken))
 
 
 def filled(stem, number, body):
-    out, at = [], 0
+    out, at, shown = [], 0, iter(files[stem])
     for b in blocks(body):
         out.append(body[at:b["start"]])
         at = b["end"]
         if b["kind"] == "file":
-            first, last, lines = file_lines(copies[stem], b["path"], b["first"], b["last"])
+            first, last, lines = next(shown)
             name = f"*The file* `{b['path']}`" + (f"*, lines {first} to {last}*" if b["first"] else "")
             out.append(name + "\n\n```text\n" + "\n".join(lines) + "\n```")
         elif b["kind"] == "save":
@@ -91,7 +111,7 @@ for path, meta, body in pages:
                  "eyebrow": "Introduction" if meta["number"] == 0 else f"Chapter {meta['number']}", "html": conv.convert(filled(path.stem, meta["number"], body))})
 version = subprocess.run([str(exe["testoor"]), "version"], capture_output=True, text=True).stdout.split()[1]
 info = {"day": day(now()), "runs": runs, "kept": kept, "pin": "", "haro": "", "testoor": version, "book": P.git("rev-parse", "--short", "HEAD")}
-P.CSS = P.CSS + ".pch{font-size:10.6pt;line-height:1.56;}.pch pre{font-size:8pt;break-inside:avoid;}.pch p:has(+ pre){break-after:avoid;}.pch :not(pre)>code.nw{white-space:nowrap;}.pch figure,.pch table{break-inside:avoid;}.pch h2{font-size:12pt;}.pch table{font-size:9pt;}.pch blockquote{margin:0.12in 0;padding-left:0.16in;border-left:2pt solid #1f4e8c;font-style:italic;}"
+P.CSS = P.CSS + ".pch{font-size:10.6pt;line-height:1.56;}.pch pre{font-size:8.6pt;padding-left:0.09in;padding-right:0.05in;break-inside:avoid;}.pch p:has(+ pre){break-after:avoid;}.pch :not(pre)>code.nw{white-space:nowrap;}.pch figure,.pch table{break-inside:avoid;}.pch h2{font-size:12pt;}.pch table{font-size:9.8pt;}.pch th{font-size:8.6pt;}.pch table code{font-size:8.6pt;}.pch figcaption{font-size:8.8pt;}.pch blockquote{margin:0.12in 0;padding-left:0.16in;border-left:2pt solid #1f4e8c;font-style:italic;}"
 out = ROOT / "build" / "short"
 out.mkdir(parents=True, exist_ok=True)
 page, pdf = out / "short.html", out / "testoor-short.pdf"

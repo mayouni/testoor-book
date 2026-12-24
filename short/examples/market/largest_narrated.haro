@@ -1,0 +1,5 @@
+load "shop.haro"
+load "../shop/narrated.haro"
+
+Scenario("Three prices")
+Then("their largest is 10", Largest([4, 10, 6]), 10)

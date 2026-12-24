@@ -1,0 +1,5 @@
+load "../market/shop.haro"
+load "../shop/narrated.haro"
+
+Scenario("No price at all")
+Then("its average is 0", Average([]), 0)

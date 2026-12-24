@@ -1,0 +1,15 @@
+// short.proz : the declaration of the short book. Prosa's court judges every chapter of short/src against it:
+//     node <prosa>/tools/prosa/cli.js check short/short.proz
+
+USE "../../prosa/styles/ayouni/ayouni.proz"
+
+DEFINE FORM short_chapter (
+  EXTENDS chapter,
+  EVIDENCE "testoor-book/CLAUDE.md: a chapter's title is the author's call, and he agreed the short book's contents on 2026-12-23"
+)
+
+DEFINE PIECE short_book (
+  FILES "src/*.md",
+  FOLLOWS ayouni_public,
+  FORM short_chapter
+)

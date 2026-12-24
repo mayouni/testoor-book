@@ -1,0 +1,5 @@
+load "shop.haro"
+load "../shop/narrated.haro"
+
+Scenario("Two prices")
+Then("the average of 4 and 6 is 5", Average([4, 6]), 5)

@@ -1,0 +1,12 @@
+load "shop.haro"
+load "../shop/narrated.haro"
+
+Scenario("Three prices")
+Then("their total is 20", Total([4, 10, 6]), 20)
+Then("their largest is 6", Largest([4, 10, 6]), 6)
+ThenPerceived("the receipt is easy to read", "receipt-easy-to-read")
+
+Scenario("Prices above 100")
+if Total([4, 10, 6]) > 100
+    Then("the receipt says so", Receipt([4, 10, 6]), "a big sale")
+end
