@@ -29,6 +29,21 @@ COLOPHON = "Copyright © 2026 Mansour Ayouni. Free to read and share under CC BY
 STAGE = {"draft": ("Draft", "Written, its commands run and judged by Testoor, read by fresh readers; awaiting the author's review")}
 
 
+def shown_lines(copy, bl, i):
+    """The lines of a shown file as they are where the page shows it: the working copy holds the chapter's last version, so
+    a file that a later block saves again is read from the last save before this block, or from the folder as it began."""
+    b = bl[i]
+    saves = [k for k, c in enumerate(bl) if c["kind"] == "save" and c["path"] == b["path"]]
+    if not any(k > i for k in saves):
+        return file_lines(copy, b["path"], b["first"], b["last"])
+    before = [k for k in saves if k < i]
+    if not before:
+        return file_lines(CACHE / f"spike-{HARO_PIN[:12]}", b["path"], b["first"], b["last"])
+    lines = bl[before[-1]]["text"].rstrip("\n").split("\n")
+    first, last = b["first"] or 1, b["last"] or len(lines)
+    return first, last, lines[first - 1:last]
+
+
 def filled(stem, body, record, as_html=False, keep_plates=False):
     """The page's Markdown with every block replaced by what a reader sees. A graph block is a drawing in the HTML page,
     and its words in both."""
@@ -39,7 +54,7 @@ def filled(stem, body, record, as_html=False, keep_plates=False):
         raise SystemExit(f"{stem}: the record of the last run does not match the page; run tools/book_run.py first")
     run_day = record["run"]["date"]
     out, at = [], 0
-    for b, r in zip(bl, recs):
+    for i, (b, r) in enumerate(zip(bl, recs)):
         out.append(body[at:b["start"]])
         at = b["end"]
         if b["kind"] == "run":
@@ -60,7 +75,7 @@ def filled(stem, body, record, as_html=False, keep_plates=False):
         elif b["kind"] == "save":
             out.append(f"*Save this as* `{b['path']}`*:*\n\n```text\n" + b["text"] + "\n```")
         elif b["kind"] == "file":
-            got = file_lines(copy, b["path"], b["first"], b["last"])
+            got = shown_lines(copy, bl, i)
             if not got:
                 raise SystemExit(f"{stem}: {b['path']} is not in the chapter's working copy")
             first, last, lines = got

@@ -8568,12 +8568,10 @@ testoor impact: selected 3 of 3 tours; …; the record is not complete, so every
 <p>The team has three tests, written long before it heard of Testoor. Each is a small Python program. <code>assert</code> is Python's word for a check: when the check is false, Python halts the program with an error.</p>
 <div class="code-cell aux-cell">
 <div class="cell-label">File<span class="cl-file"><code>shop-python/check_receipt.py</code></span></div>
-<pre><code>1  from testoor_lines import plan, stop, check
-2  from shop import receipt
-3
-4  plan(1)
-5  stop("Three prices")
-6  check("their receipt is total 20, largest 10", receipt([4, 10, 6]) == "total 20, largest 10")</code></pre>
+<pre><code>1  from shop import receipt
+2
+3  assert receipt([4, 10, 6]) == "total 20, largest 10"
+4  print("receipt: fine")</code></pre>
 </div>
 <p>The two others are written in the same way: <code>check_total.py</code> checks the total of three prices, and <code>check_empty.py</code> checks that the largest price of an empty list is 0. None prints a line for Testoor.</p>
 <p>On the first day, the team changes none of them. It writes a manifest, a list of tests in JSON, a format of text for data: for each test, its file, the command that starts it, <span class="nb"><code>argv</code>,</span> and the folder in which to start it, <code>cwd</code> (chapter 48).</p>
