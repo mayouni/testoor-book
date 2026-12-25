@@ -1,0 +1,5 @@
+load "shop.haro"
+load "../shop/narrated.haro"
+
+Scenario("A customer pays")
+Then("there is a gift", Gift(), "a gift")

@@ -1,0 +1,6 @@
+{"run": {"by": "the shop", "root": "graded-probed",
+         "evidence": {"floor": {"min_grade": "exemplified", "over": "impact"}}},
+ "tours": [
+   {"file": "graded-probed/total_narrated.haro", "cwd": "graded-probed", "argv": ["haro", "total_narrated.haro"]},
+   {"file": "graded-probed/largest_narrated.haro", "cwd": "graded-probed", "argv": ["haro", "largest_narrated.haro"]}
+ ]}

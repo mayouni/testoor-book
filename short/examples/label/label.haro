@@ -1,0 +1,3 @@
+func Label(nTotal)
+    return "total " + 20
+end

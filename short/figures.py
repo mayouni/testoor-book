@@ -70,3 +70,32 @@ fig("s08-impact", 4, [
     B("tv", 0, 2, 1, "its test", ["run"], "t"), B("tt", 1, 2, 1, "test of Total", ["run"], "t"), B("tr", 2, 2, 1, "its test", ["run"], "t"), B("tl", 3, 2, 1, "test of Largest", ["can wait"], "g"),
 ], [A("t", "v"), A("t", "r"), A("t", "tt"), A("v", "tv"), A("r", "tr")],
     alt="Total changed: Average and Receipt depend on it, so the tests of Average, Total and Receipt run, and the test of Largest can wait.")
+
+# ---- Part III
+fig("s09-twice", 2, [
+    B("h1", 0, 0, 1, "The test sets nothing", (), "head"), B("h2", 1, 0, 1, "The test sets the seed and the clock", (), "head"),
+    B("a", 0, 1, 1, "Chance and time", ["free at each run"], "b"), B("b", 1, 1, 1, "Chance and time", ["Seed(7), clock at 1500 ms"], "g"),
+    B("a1", 0, 2, 1, "kept, or diverged", ["which one, nobody knows"], "p"), B("b1", 1, 2, 1, "kept, each time", ["today and tomorrow"], "g"),
+], [A("a", "a1"), A("b", "b1")],
+    alt="When the test sets nothing, chance and time are free and the answer changes; when it sets the seed and the clock, the answer is the same at each run.")
+
+fig("s10-ladder", 3, [
+    B("a0", 0, 0, 1, "proved", (), "h"), B("b0", 1, 0, 2, "A checker read the code: true for every input", (), "p"),
+    B("a1", 0, 1, 1, "exhausted", (), "g"), B("b1", 1, 1, 2, "Testoor tried every input inside a limit", (), "p"),
+    B("a2", 0, 2, 1, "generalised", (), "g"), B("b2", 1, 2, 2, "Testoor tried many inputs", (), "p"),
+    B("a3", 0, 3, 1, "exemplified", (), "t"), B("b3", 1, 3, 2, "A test ran it, and was kept", (), "p"),
+    B("a4", 0, 4, 1, "observed", (), "b"), B("b4", 1, 4, 2, "It ran only in a test that was not kept", (), "p"),
+    B("a5", 0, 5, 1, "named", (), "b"), B("b5", 1, 5, 2, "It exists, and no test ran it", (), "p"),
+], alt="Six grades from top to bottom: proved, exhausted, generalised, exemplified, observed, named, each with how a function gets it.")
+
+fig("s11-many", 3, [
+    B("r", 0, 0, 1, "You", ["a rule, and the inputs that are possible"], "p"), B("t", 1, 0, 1, "Testoor", ["tries list after list"], "t"), B("o", 2, 0, 1, "The rule holds", ["for all the lists tried"], "g"),
+    B("x", 1, 1, 1, "13, 48, 84", ["the rule breaks"], "b"), B("s", 2, 1, 1, "1, 1, 2", ["the smallest list that breaks it"], "b"),
+], [A("r", "t"), A("t", "o"), A("t", "x"), A("x", "s")],
+    alt="You write a rule and the possible inputs; Testoor tries lists. Either the rule holds for all, or one breaks it, 13, 48, 84, and Testoor makes it smaller: 1, 1, 2.")
+
+fig("s12-mutants", 3, [
+    B("p", 0, 0, 3, "A copy of the program, with one mistake put on purpose", ["and your tests run on it"], "t"),
+    B("a", 0, 1, 1, "killed", ["a test noticed: good"], "g"), B("b", 1, 1, 1, "survived", ["the line ran, the claim asks too little"], "b"), B("c", 2, 1, 1, "unreached", ["a situation is missing"], "b"),
+], [A("p", "a"), A("p", "b"), A("p", "c")],
+    alt="One mistake is put into a copy of the program and the tests run on it. Killed: a test noticed. Survived: the line ran but the claim asks too little. Unreached: a situation is missing.")

@@ -1,0 +1,5 @@
+load "shop.haro"
+load "../shop/narrated.haro"
+
+Scenario("The receipt of three prices")
+Then("it gives the total only", Receipt([4, 10, 6]), "total 20")

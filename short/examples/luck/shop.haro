@@ -1,0 +1,14 @@
+# One customer in two gets a gift, and the receipt says when the sale was made.
+
+load "../testoor/testoor_clock.haro"
+
+func Gift
+    if Random(1) = 1
+        return "a gift"
+    end
+    return "no gift"
+end
+
+func SaleTime
+    return "sold " + String(ClockNow()) + " ms after the opening"
+end

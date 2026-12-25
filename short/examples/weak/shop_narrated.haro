@@ -1,0 +1,7 @@
+load "shop.haro"
+load "../shop/narrated.haro"
+
+Scenario("Three prices")
+Then("their total is 20", Total([4, 10, 6]), 20)
+Then("their largest is a number", IsNumber(Largest([4, 10, 6])), true)
+Then("their average is a number", IsNumber(Average([4, 10, 6])), true)

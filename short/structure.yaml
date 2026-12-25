@@ -22,3 +22,11 @@ parts:
       - [6, "Your program, drawn as a graph"]
       - [7, "What each test runs"]
       - [8, "Which tests to run after a change"]
+  - number: 3
+    title: How far to trust a test
+    says: "The same answer at each run, a grade for the evidence, a rule in place of an example, and mistakes put on purpose to see whether the tests notice."
+    chapters:
+      - [9, "The same run, twice"]
+      - [10, "Six grades of evidence"]
+      - [11, "True for many inputs"]
+      - [12, "Would your tests notice a mistake?"]

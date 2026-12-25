@@ -1,0 +1,8 @@
+load "shop.haro"
+load "../shop/narrated.haro"
+load "../testoor/testoor_input.haro"
+
+vPrices = TestoorInput("prices")
+
+Scenario("Any list of prices")
+Then("the average is not above the largest", Average(vPrices) <= Largest(vPrices), true)
