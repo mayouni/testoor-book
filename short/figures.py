@@ -128,3 +128,30 @@ fig("s16-questions", 2, [
     B("d", 0, 4, 1, "What does the change touch?"), B("d2", 1, 4, 1, "Section 5", (), "t"),
 ], [A("a", "a2"), A("b", "b2"), A("c", "c2"), A("d", "d2")],
     alt="Four questions and the section of the report that answers each: how much ran, section 1; what did not, section 2; is anything wrong, section 4; what the change touches, section 5.")
+
+# ---- Part V
+fig("s17-gate", 3, [
+    B("p", 0, 0, 1, "A refinement", ["which value, from what to what, who, and why"], "p"), B("c", 1, 0, 1, "The gate", ["may this author change this value?"], "t"), B("y", 2, 0, 1, "admitted", ["the new rules, and the way back"], "g"),
+    B("n", 1, 1, 1, "refused", ["the reason, and what to do next"], "b"),
+], [A("p", "c"), A("c", "y"), A("c", "n")],
+    alt="A refinement names a value, its old and new amounts, its author and a reason. The gate asks whether this author may change this value. Admitted: the new rules and the way back are written. Refused: the reason, and what to do next.")
+
+fig("s18-stages", 3, [
+    B("r", 0, 0, 1, "The rules", ["may this author do it?"], "t"), B("t", 1, 0, 1, "The tests", ["what would the change do?"], "t"), B("y", 2, 0, 1, "KEPT", ["15 per cent: the shop gains 2"], "g"),
+    B("a", 0, 1, 1, "refused", ["the agent, on the discount"], "b"), B("b", 1, 1, 1, "refused", ["30 per cent: the shop loses 1"], "b"),
+], [A("r", "t"), A("t", "y"), A("r", "a"), A("t", "b")],
+    alt="The gate asks the rules whether this author may do it; an agent on the discount is refused there. Then it asks the tests what the change would do: 30 per cent is refused, since the shop loses 1, and 15 per cent is kept, since the shop gains 2.")
+
+fig("s19-same-words", 2, [
+    B("w", 0, 0, 2, "Your order is on its way to you", ["1 claim kept, 1 claim unjudged"], "t"),
+    B("a", 0, 1, 1, "Proposed by an agent", ["who will answer for it?"], "p"), B("o", 1, 1, 1, "Proposed by the owner", ["who has read it, and signs"], "p"),
+    B("n", 0, 2, 1, "REFUSED", ["every claim must be true"], "b"), B("y", 1, 2, 1, "KEPT", ["the open claim stays written"], "g"),
+], [A("w", "a"), A("w", "o"), A("a", "n"), A("o", "y")],
+    alt="The same new words, with one claim kept and one unjudged. Proposed by an agent, the change is refused, since every claim must be true. Proposed by the owner, it is kept, and the open claim stays written.")
+
+fig("s20-share", 2, [
+    B("h1", 0, 0, 1, "Testoor prepares", (), "head"), B("h2", 1, 0, 1, "A person decides", (), "head"),
+    B("a", 0, 1, 1, "The functions to read first", ["after a claim that is false"], "t"), B("a2", 1, 1, 1, "What to correct", ["the change, the program, or the claim"], "p"),
+    B("b", 0, 2, 1, "A draft of the missing test", ["for a function that no test ran"], "t"), B("b2", 1, 2, 1, "What the result must be", ["from the promise"], "p"),
+], [A("a", "a2"), A("b", "b2")],
+    alt="After a false claim, Testoor prepares the list of functions to read first, and a person decides what to correct: the change, the program or the claim. For a function that no test ran, Testoor prepares a draft, and a person decides what the result must be.")

@@ -1,0 +1,10 @@
+{
+  "language": "rules",
+  "court": "rules_court.haro",
+  "cases": [
+    {"id": "R1", "name": "the shop's rules are read: one discount, one delivery", "verb": "check", "args": ["../shop.rules"],
+     "first": "ok", "counts": {"DISCOUNT": 1, "DELIVERY": 1}},
+    {"id": "R2", "name": "an AI model that changes the discount is refused", "verb": "refine", "args": ["../shop.rules", "../changes/discount-15-agent.rfn"],
+     "first": "trust: posture :llm below the required floor :trusted for 'good_customer.PERCENT'", "refused": true}
+  ]
+}

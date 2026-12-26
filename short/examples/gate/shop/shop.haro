@@ -1,0 +1,46 @@
+# The shop, with the values that it reads from its rules.
+load "reader.haro"
+
+func Percent
+    return NumberAfter("PERCENT ")
+end
+
+func Delivery
+    return NumberAfter("PRICE ")
+end
+
+func Days
+    return NumberAfter("DAYS ")
+end
+
+func Words
+    return TextAfter("MESSAGE ")
+end
+
+func Total(vPrices)
+    nTotal = 0
+    for nPrice in vPrices
+        nTotal = nTotal + nPrice
+    end
+    return nTotal
+end
+
+# What a good customer pays: the total, less the discount.
+func ToPay(vPrices)
+    return Total(vPrices) * (100 - Percent()) / 100
+end
+
+# What the shop gains: it bought these goods for 75 per cent of their price.
+func Gain(vPrices)
+    return ToPay(vPrices) - Total(vPrices) * 75 / 100
+end
+
+# The same order, brought to the door.
+func AtHome(vPrices)
+    return ToPay(vPrices) + Delivery()
+end
+
+# The points that a customer collects: one for each unit of money paid.
+func Points(vPrices)
+    return Total(vPrices)
+end

@@ -1,0 +1,8 @@
+load "shop.haro"
+load "../../shop/narrated.haro"
+
+Scenario("The words about the delivery")
+Then("they are short enough for the receipt", Len(Words()) <= 40, true)
+if SubStr(Words(), "days") > 0
+    Then("the number of days is the right one", SubStr(Words(), String(Days()) + " days") > 0, true)
+end

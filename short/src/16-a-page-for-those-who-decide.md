@@ -106,4 +106,4 @@ def test_three_prices():
 
 The page says `5 exemplified`, and that every function was run. If it still says 4, look at the name of the new file: it must begin with `test_`.
 
-In this part the program was yours, with its language, its tests and its team. In all of it, somebody ran the tests after the change was written. Part V goes one step further: the change must bring its tests with it, and a gate opens only when they are good.
+In this part the program was yours, with its language, its tests and its team. In all of it, somebody ran the tests after the change was written. Part V goes one step further: the change arrives with its author and its reason, and a gate keeps it only when the tests are true.

@@ -1,0 +1,6 @@
+load "shop.haro"
+load "../../shop/narrated.haro"
+
+Scenario("A good customer buys for 20")
+Then("the customer pays less than 20", ToPay([4, 10, 6]) < 20, true)
+Then("the shop does not lose money", Gain([4, 10, 6]) >= 0, true)

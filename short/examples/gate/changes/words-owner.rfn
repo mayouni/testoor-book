@@ -1,0 +1,6 @@
+DEFINE REFINE warmer_words AS (
+  TARGET "home.MESSAGE", KIND field,
+  FROM "Your order arrives in 2 days", TO "Your order is on its way to you",
+  AUTHOR "owner", POSTURE trusted,
+  REASON "the present words are cold"
+) RATIONALE "The owner answers for the words"

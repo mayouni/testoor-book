@@ -1,0 +1,9 @@
+DEFINE DISCOUNT good_customer AS (
+  PERCENT 10
+) RATIONALE "Those who come back pay a little less"
+
+DEFINE DELIVERY home AS (
+  PRICE 3,
+  DAYS 2,
+  MESSAGE "Your order arrives in 2 days"
+) RATIONALE "What we ask to bring an order to the door"

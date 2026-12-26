@@ -1,0 +1,33 @@
+# How the shop's program reads its rules: the number, or the text, that is written after a word.
+
+# The rules to read: those that a gate is judging, or the shop's own rules when no gate runs. Testoor gives the place of the
+# first in the variable TESTOOR_SUBJECT.
+func Rules
+    tPath = SysGet("TESTOOR_SUBJECT")
+    if tPath = ""
+        tPath = "../shop.rules"
+    end
+    return Read(tPath)
+end
+
+func NumberAfter(tWord)
+    tText = Rules()
+    tDigits = ""
+    nI = SubStr(tText, tWord) + Len(tWord)
+    while nI <= Len(tText) and IsDigit(tText[nI])
+        tDigits = tDigits + tText[nI]
+        nI++
+    end
+    return Number(tDigits)
+end
+
+func TextAfter(tWord)
+    tText = Rules()
+    tFound = ""
+    nI = SubStr(tText, tWord) + Len(tWord) + 1
+    while nI <= Len(tText) and tText[nI] != '"'
+        tFound = tFound + tText[nI]
+        nI++
+    end
+    return tFound
+end

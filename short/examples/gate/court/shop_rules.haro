@@ -1,0 +1,51 @@
+-- shop_rules.haro -- the small language in which the shop writes its rules, declared in Haro.
+-- Haro's forge makes shop_court.haro from this file: the program that checks the rules, and each change to them.
+
+DEFINE LANGUAGE rules AS (
+  VERSION "0.1",
+  GRAMMAR "0.23",
+  COURT "rules_cases.json",
+  EXTENSION ".rules"
+) RATIONALE "What the shop decides without touching its program: a discount, a delivery, and the words said to the customer"
+
+DEFINE DECLARATION discount AS (
+  VERB "DISCOUNT",
+  SEATS [percent: number]
+) RATIONALE "A discount: how much less, in per cent"
+
+DEFINE DECLARATION delivery AS (
+  VERB "DELIVERY",
+  SEATS [price: number, days: number, message: text]
+) RATIONALE "A delivery: its price, the days that it takes, and the words that the customer reads"
+
+DEFINE REFUSAL unknown_verb AS (
+  MESSAGE "The shop's rules hold DISCOUNT and DELIVERY, nothing else.",
+  CODE "UNKNOWN_VERB"
+) RATIONALE "A word that the shop's rules do not know cannot be read"
+
+DEFINE REFINE rules AS (
+  POINTS [
+    discount.percent: knob,
+    delivery.price: knob,
+    delivery.message: field
+  ],
+  FLOOR [
+    discount.percent: trusted,
+    delivery.price: trusted,
+    delivery.message: llm
+  ]
+) RATIONALE "The numbers move money; an AI model may propose the words"
+
+DEFINE NARRATE rules_voice AS (
+  OPENS "{file} holds {count} rules of the shop.",
+  SAYS [
+    discount: "{name}: {percent} per cent less. {rationale}",
+    delivery: "{name}: {price} for the delivery, in {days} days; the customer reads: {message}. {rationale}"
+  ],
+  ENDS "These are all the rules.",
+  REFUSES "Stopped at line {line}: {message} ({code}; {cites})"
+) RATIONALE "The rules read back in plain words; a refusal names its line and its reason"
+
+DEFINE CONSTITUTION shop_charter AS (
+  ARTICLES [explainability, reversibility, predictable_authority, trust_hierarchy]
+) RATIONALE "Every refusal says why, every change can be undone, no AI model rewrites a rule, and every value says who may change it"

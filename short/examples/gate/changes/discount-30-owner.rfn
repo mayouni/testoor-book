@@ -1,0 +1,6 @@
+DEFINE REFINE big_discount AS (
+  TARGET "good_customer.PERCENT", KIND knob,
+  FROM "10", TO "30",
+  AUTHOR "owner", POSTURE trusted,
+  REASON "one big week for our good customers"
+) RATIONALE "The owner decides the discount"

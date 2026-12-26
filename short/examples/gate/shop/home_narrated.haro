@@ -1,0 +1,5 @@
+load "shop.haro"
+load "../../shop/narrated.haro"
+
+Scenario("The same order, brought to the door")
+Then("the delivery is added to the price", AtHome([4, 10, 6]) - ToPay([4, 10, 6]), Delivery())

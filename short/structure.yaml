@@ -38,3 +38,11 @@ parts:
       - [14, "Your pytest tests, as they are"]
       - [15, "Testoor in your team"]
       - [16, "A page for those who decide"]
+  - number: 5
+    title: No change without its tests
+    says: "A change written down with its author and its reason, a gate that asks the rules and then the tests, more evidence from an agent than from a person, and the decisions that stay with you."
+    chapters:
+      - [17, "A change must pass a gate"]
+      - [18, "A change kept, a change refused"]
+      - [19, "When the change comes from an agent"]
+      - [20, "Testoor proposes, a person decides"]

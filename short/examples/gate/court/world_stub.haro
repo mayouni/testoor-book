@@ -1,0 +1,24 @@
+# world_stub.haro: a part of Haro, Softanza's programming language, used by rules_court.haro. Copied from Haro's own files
+# (github.com/mayouni/haro, folder spike, version 0.94), without their notes. You do not need to open it.
+
+func CtSymbolByName(tName)
+	return ""
+end
+func CtSymbolSites(xDecls)
+	return []
+end
+func CtResolveWorld(xDecls)
+	return
+end
+func CtSymbolCode(xSy)
+	return ["UNRESOLVED", []]
+end
+func CtWorldStem(tPath)
+	return tPath
+end
+func CtWorldLoad(tPath)
+	CtFail(1, "this language declares no SYMBOL and no PUBLISH, so it has no world to read")
+end
+func CtWorldRows(xDecls, tFile)
+	CtFail(1, "this language declares no SYMBOL and no PUBLISH, so it publishes no world")
+end

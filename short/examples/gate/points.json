@@ -1,0 +1,5 @@
+{"points": [
+  {"seat": "PERCENT", "read_by": ["Percent"],  "tier": 3},
+  {"seat": "PRICE",   "read_by": ["Delivery"], "tier": 3},
+  {"seat": "MESSAGE", "read_by": ["Words"],    "tier": 2}
+]}
