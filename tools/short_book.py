@@ -3,10 +3,13 @@
 
     python tools/short_book.py            # run, then write build/short/testoor-short.pdf
     python tools/short_book.py --run      # run only
+    python tools/short_book.py --run 14   # run chapter 14 only
 
 HARO and TESTOOR name the two programs. HARO_PUBLISHED, when set, names the haro.exe that a reader downloads: every command
 is then run on it as well, and must answer as printed, because a page that works only on this machine helps no reader.
 The commands run in a fresh copy of short/examples for each chapter: a reader needs that folder and the two programs.
+Part IV also types git, cargo and Python with pytest: BOOK_PYTHON names a Python that has pytest and pytest-testoor, and cargo
+with cargo-testoor is taken from the PATH. `> cd FOLDER` changes the folder of the chapter's commands that follow it.
 """
 import html
 import os
@@ -38,24 +41,43 @@ _spec = importlib.util.spec_from_file_location("short_figures", SHORT / "figures
 _spec.loader.exec_module(importlib.util.module_from_spec(_spec))
 
 pages = sorted(((p, *read_source(p)) for p in (SHORT / "src").glob("*.md")), key=lambda r: r[1]["number"])
-exe = {"testoor": env_path("TESTOOR", "the Testoor program"), "python": pathlib.Path(sys.executable)}
+book_run.PROGRAMS = (*book_run.PROGRAMS, "git", "cargo")
+exe = {"testoor": env_path("TESTOOR", "the Testoor program"),
+       "python": env_path("BOOK_PYTHON", "a Python that has pytest and pytest-testoor"),
+       "git": pathlib.Path(shutil.which("git") or sys.exit("git is not on the PATH")),
+       "cargo": pathlib.Path(shutil.which("cargo") or sys.exit("cargo is not on the PATH"))}
+# a reader's computer: `testoor` is on the PATH, Git knows who types, and no setting of this machine speaks in the pages
+os.environ.update({"PATH": str(exe["testoor"].parent) + os.pathsep + os.environ["PATH"], "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1",
+                   "GIT_AUTHOR_NAME": "reader", "GIT_AUTHOR_EMAIL": "reader@example.com", "GIT_COMMITTER_NAME": "reader",
+                   "GIT_COMMITTER_EMAIL": "reader@example.com", "PYTHONDONTWRITEBYTECODE": "1", "CARGO_BUILD_JOBS": "2", "CARGO_TERM_COLOR": "never"})
 haros = {"the book's Haro": env_path("HARO", "the runtime that runs Haro programs")}
 if os.environ.get("HARO_PUBLISHED"):
     haros["the Haro that a reader downloads"] = env_path("HARO_PUBLISHED", "the published Haro")
 runs = kept = 0
 files = {}
 
+def writable(remove, name, error):
+    """Git marks its files read-only, and Windows then refuses to delete them. A folder that is not there is no error."""
+    if not isinstance(error, FileNotFoundError):
+        os.chmod(name, 0o700)
+        remove(name)
+
+
 def one(job):
     """One chapter on one Haro, in its own copy: the jobs share nothing, so they run side by side."""
     path, body, k, who, haro = job
     said, shown, n, good = [], [], 0, 0      # shown: each file as it is when its page shows it, before a later save changes it
-    copy = CACHE / "short" / f"{path.stem}-{k}"
-    shutil.rmtree(copy, ignore_errors=True)
+    copy = here = CACHE / "short" / f"{path.stem}-{k}"
+    shutil.rmtree(copy, onexc=writable)
     shutil.copytree(SHORT / "examples", copy)
     for b in blocks(body):
         if b["kind"] == "file":
             shown.append(file_lines(copy, b["path"], b["first"], b["last"]))
-        r = book_run.act(b, copy, {**exe, "haro": haro})
+        if b["kind"] == "run" and (b["command"] or "").startswith("cd "):
+            here = here / b["command"][3:].strip()
+            r = {"verdict": "kept"} if here.is_dir() else {"verdict": "differs", "why": "no such folder"}
+        else:
+            r = book_run.act(b, here if b["kind"] == "run" else copy, {**exe, "haro": haro})
         ok = r["verdict"] == "kept"
         if b["kind"] == "run":
             n += 1
@@ -65,7 +87,18 @@ def one(job):
     return path.stem, k, shown, n, good, said
 
 
-jobs = [(path, body, k, who, haro) for path, meta, body in pages for k, (who, haro) in enumerate(haros.items())]
+def starts_haro(body):
+    """False for a chapter whose commands never start Haro: a second Haro would repeat the same run, so it runs once."""
+    said = [b["command"] or "" for b in blocks(body) if b["kind"] == "run"]
+    return any(c.startswith("haro ") or c.startswith("testoor ") and ".haro" in c or c.split()[:2] in
+               [["testoor", w] for w in ("walk", "probe", "property", "mutate", "varies")] for c in said) or not any(c.startswith("cd ") for c in said)
+
+
+only = [int(a) for a in sys.argv[1:] if a.isdigit()]      # `--run 14 15` runs these chapters, and says so
+if only:
+    print("only the chapters", *only, "are run; no page is made")
+jobs = [(path, body, k, who, haro) for path, meta, body in pages for k, (who, haro) in enumerate(haros.items())
+        if (k == 0 or starts_haro(body)) and (not only or meta["number"] in only)]
 broken = 0
 with ThreadPoolExecutor(3) as pool:
     for stem, k, shown, n, good, said in pool.map(one, jobs):
@@ -74,7 +107,7 @@ with ThreadPoolExecutor(3) as pool:
             files[stem] = shown
         print("\n".join(said), end="\n" if said else "")
 print(f"short book: {kept} of {runs} runs answered as printed, on {len(haros)} version(s) of Haro")
-if broken or "--run" in sys.argv:
+if broken or only or "--run" in sys.argv:
     sys.exit(bool(broken))
 
 
@@ -85,6 +118,9 @@ def filled(stem, number, body):
         at = b["end"]
         if b["kind"] == "file":
             first, last, lines = next(shown)
+            if b["path"].endswith(".md"):       # a page made for a person is shown as a person sees it, not as its source
+                out.append('<div class="sheet">' + markdown.markdown("\n".join(lines), extensions=["tables"]).replace("\n", " ") + "</div>")
+                continue
             name = f"*The file* `{b['path']}`" + (f"*, lines {first} to {last}*" if b["first"] else "")
             out.append(name + "\n\n```text\n" + "\n".join(lines) + "\n```")
         elif b["kind"] == "save":
@@ -111,7 +147,7 @@ for path, meta, body in pages:
                  "eyebrow": "Introduction" if meta["number"] == 0 else f"Chapter {meta['number']}", "html": conv.convert(filled(path.stem, meta["number"], body))})
 version = subprocess.run([str(exe["testoor"]), "version"], capture_output=True, text=True).stdout.split()[1]
 info = {"day": day(now()), "runs": runs, "kept": kept, "pin": "", "haro": "", "testoor": version, "book": P.git("rev-parse", "--short", "HEAD")}
-P.CSS = P.CSS + ".pch{font-size:10.6pt;line-height:1.56;}.pch pre{font-size:8.6pt;padding-left:0.09in;padding-right:0.05in;break-inside:avoid;}.pch p:has(+ pre){break-after:avoid;}.pch :not(pre)>code.nw{white-space:nowrap;}.pch figure,.pch table{break-inside:avoid;}.pch h2{font-size:12pt;}.pch table{font-size:9.8pt;}.pch th{font-size:8.6pt;}.pch table code{font-size:8.6pt;}.pch figcaption{font-size:8.8pt;}.pch blockquote{margin:0.12in 0;padding-left:0.16in;border-left:2pt solid #1f4e8c;font-style:italic;}"
+P.CSS = P.CSS + ".pch{font-size:10.6pt;line-height:1.56;}.pch pre{font-size:8.6pt;padding-left:0.09in;padding-right:0.05in;break-inside:avoid;}.pch p:has(+ pre){break-after:avoid;}.pch :not(pre)>code.nw{white-space:nowrap;}.pch figure,.pch table,.pch .sheet{break-inside:avoid;}.pch .sheet{border:.6pt solid #b9b4a6;box-shadow:1.5pt 1.5pt 0 #e8e4d8;padding:0.06in 0.16in;margin:0.12in 0;font-family:Arial,sans-serif;font-size:8.8pt;}.pch .sheet table{font-size:8.2pt;}.pch .sheet th{font-size:7.8pt;}.pch .sheet h2{font-size:10.5pt;margin:0.06in 0;}.pch .sheet p,.pch .sheet li{font-size:8.8pt;line-height:1.45;}.pch h2{font-size:12pt;}.pch table{font-size:9.8pt;}.pch th{font-size:8.6pt;}.pch table code{font-size:8.6pt;}.pch figcaption{font-size:8.8pt;}.pch blockquote{margin:0.12in 0;padding-left:0.16in;border-left:2pt solid #1f4e8c;font-style:italic;}"
 out = ROOT / "build" / "short"
 out.mkdir(parents=True, exist_ok=True)
 page, pdf = out / "short.html", out / "testoor-short.pdf"

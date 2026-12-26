@@ -99,3 +99,32 @@ fig("s12-mutants", 3, [
     B("a", 0, 1, 1, "killed", ["a test noticed: good"], "g"), B("b", 1, 1, 1, "survived", ["the line ran, the claim asks too little"], "b"), B("c", 2, 1, 1, "unreached", ["a situation is missing"], "b"),
 ], [A("p", "a"), A("p", "b"), A("p", "c")],
     alt="One mistake is put into a copy of the program and the tests run on it. Killed: a test noticed. Survived: the line ran but the claim asks too little. Unreached: a situation is missing.")
+
+# ---- Part IV
+fig("s13-lines", 3, [
+    B("a", 0, 0, 1, "A test in Haro", ["Then prints the lines"]), B("b", 1, 0, 1, "A test in Rust or Python", ["a small tool prints them for you"]), B("c", 2, 0, 1, "Any other test", ["you print them yourself"], "p"),
+    B("t", 0, 1, 3, "Testoor reads the lines", ["how many claims were promised, and what became of each one"], "t"),
+    B("r", 0, 2, 3, "The same verdicts, and the same record", (), "g"),
+], [A("a", "t"), A("b", "t"), A("c", "t"), A("t", "r")],
+    alt="Tests in Haro, in Rust or Python, and in any other language print the same short lines; Testoor reads them and gives the same verdicts.")
+
+fig("s14-ran", 3, [
+    B("l", 0, 0, 3, "largest has changed", ["which files of tests ran it, the last time?"], "b"),
+    B("a", 0, 1, 1, "test_average", ["ran average and total: it can wait"], "g"), B("d", 1, 1, 1, "test_desk", ["ran ask and total: it can wait"], "g"), B("t", 2, 1, 1, "test_largest", ["ran largest: run it again"], "t"),
+], [A("l", "t")],
+    alt="The function largest changed. test_average and test_desk did not run it in the last run, so they can wait; test_largest ran it, so it runs again.")
+
+fig("s15-check", 3, [
+    B("p", 0, 0, 1, "Somebody proposes a change", ["a person, or an agent"], "p"), B("c", 1, 0, 1, "One command", ["what does it reach? what do the tests show?"], "t"), B("y", 2, 0, 1, "exit 0", ["the change may join the program"], "g"),
+    B("n", 1, 1, 1, "exit 1", ["it waits, and the reason is printed"], "b"),
+], [A("p", "c"), A("c", "y"), A("c", "n")],
+    alt="A change is proposed; one command looks at what it reaches and what the tests show. Exit 0: the change may join. Exit 1: it waits, with the reason.")
+
+fig("s16-questions", 2, [
+    B("h1", 0, 0, 1, "Your question", (), "head"), B("h2", 1, 0, 1, "Where the page answers", (), "head"),
+    B("a", 0, 1, 1, "How much did the tests run?"), B("a2", 1, 1, 1, "Section 1", (), "t"),
+    B("b", 0, 2, 1, "What did no test run?"), B("b2", 1, 2, 1, "Section 2", (), "t"),
+    B("c", 0, 3, 1, "Is anything wrong?"), B("c2", 1, 3, 1, "Section 4", (), "t"),
+    B("d", 0, 4, 1, "What does the change touch?"), B("d2", 1, 4, 1, "Section 5", (), "t"),
+], [A("a", "a2"), A("b", "b2"), A("c", "c2"), A("d", "d2")],
+    alt="Four questions and the section of the report that answers each: how much ran, section 1; what did not, section 2; is anything wrong, section 4; what the change touches, section 5.")

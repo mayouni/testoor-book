@@ -48,8 +48,8 @@ Python reader is told which pages to begin with. *From 0.*
 
 ## Part IV. In your own project
 
-13. **A program in Python** (9). The same verdicts and the same graph on a program written in Python, and what Testoor
-    does more when the program is in Haro. *From 48, 49.*
+13. **A program in Rust, or in another language** (8). A test speaks to Testoor with short lines that it prints; for Rust, a
+    small tool prints them; and what Testoor does more when the program is in Haro. *From 48, 49.*
 14. **Your pytest tests, as they are** (9). You add one plug-in to pytest and change no test: Testoor records what each
     test file runs, then picks the ones to run after each change. *New; and from 51.*
 15. **Testoor in your team** (9). What to do on the first day, in the first weeks, and at each change. *From 50.*

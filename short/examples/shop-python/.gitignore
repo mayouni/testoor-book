@@ -1,0 +1,6 @@
+__pycache__/
+.pytest_cache/
+*.json
+lines.txt
+change.diff
+report.md

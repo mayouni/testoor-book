@@ -30,3 +30,11 @@ parts:
       - [10, "Six grades of evidence"]
       - [11, "True for many inputs"]
       - [12, "Would your tests notice a mistake?"]
+  - number: 4
+    title: In your own project
+    says: "Your program in Rust, in Python or in another language, the tests to run after a change, a check at each change, and a page for the person who decides."
+    chapters:
+      - [13, "A program in Rust, or in another language"]
+      - [14, "Your pytest tests, as they are"]
+      - [15, "Testoor in your team"]
+      - [16, "A page for those who decide"]
