@@ -18,8 +18,8 @@ Every page is a **draft** until its author has read it; the reader says so on ea
 ## The short book
 
 *Testoor, the short book: from a first test to a change that you can trust* is in this repository too, in `short/`. It teaches the
-same seven principles in 21 chapters and 168 printed pages, on small programs in Python, Haro and Rust. Each chapter names the
-chapters of the full book that go further.
+same seven principles in 21 chapters and 168 printed pages, on small programs in Python, Haro and Rust. Each chapter ends
+with what to remember and an exercise.
 
 - [Read it online](https://mayouni.github.io/ayouni/books/testoor-short/en/), in the AYOUNI reader.
 - [The PDF to print](https://github.com/mayouni/testoor-book/releases/tag/short-proof-copy-2026-12-27), with its covers.
