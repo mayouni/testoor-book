@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The short book (short/): run its commands, then set it as a PDF, with the reference's own page setting.
 
-    python tools/short_book.py            # run, then write build/short/testoor-short.pdf
+    python tools/short_book.py            # run, then write build/short/testoor-short.pdf and short/en/index.html, the web reader
     python tools/short_book.py --run      # run only
     python tools/short_book.py --run 14   # run chapter 14 only
 
@@ -31,6 +31,8 @@ from build_reader import conv_inline
 import figures
 from figures import figure_html
 
+import build_book as B
+
 figures.GY = 24
 figures.W = 500      # narrower than the reference's 640: the same words, a quarter larger in print
 
@@ -54,7 +56,7 @@ haros = {"the book's Haro": env_path("HARO", "the runtime that runs Haro program
 if os.environ.get("HARO_PUBLISHED"):
     haros["the Haro that a reader downloads"] = env_path("HARO_PUBLISHED", "the published Haro")
 runs = kept = 0
-files = {}
+files, count = {}, {}
 
 def writable(remove, name, error):
     """Git marks its files read-only, and Windows then refuses to delete them. A folder that is not there is no error."""
@@ -104,7 +106,7 @@ with ThreadPoolExecutor(3) as pool:
     for stem, k, shown, n, good, said in pool.map(one, jobs):
         runs, kept, broken = runs + n, kept + good, broken + len(said)
         if k == 0:
-            files[stem] = shown
+            files[stem], count[stem] = shown, (n, good)
         print("\n".join(said), end="\n" if said else "")
 print(f"short book: {kept} of {runs} runs answered as printed, on {len(haros)} version(s) of Haro")
 if broken or only or "--run" in sys.argv:
@@ -155,6 +157,9 @@ page, pdf = out / "short.html", out / "testoor-short.pdf"
 
 def compose(pgmap, pad_end=False):
     s = P.compose(st, made, None, info, pgmap, pad_end)
+    for face in ("cover", "back"):       # the short book's own covers and address
+        s = s.replace((ROOT / "assets" / "cover" / f"{face}.png").as_uri(), (SHORT / "assets" / "cover" / f"{face}.png").as_uri())
+    s = s.replace(P.READER, st["back_url"])
     s = re.sub(r"(?<!<pre>)<code>([^<]{1,30})</code>", r'<code class="nw">\1</code>', s)
     s, n = re.subn(r"<p>Every command in this book was run on [^<]*? printed what its page shows.*?</p>", f"<p>Every command in these pages was run on {html.escape(info['day'])}, with Testoor {version}, and printed what its page shows.</p>", s, flags=re.S)
     if n != 1:
@@ -175,3 +180,56 @@ if total % 2:           # a bound book has its back cover on an even page
     if again != found or total % 2:
         sys.exit("the blank page before the back cover did not settle")
 print(f"{pdf.relative_to(ROOT)}: {total} pages; {found}")
+
+
+# ---- the web reader, on the house's shell, with the full book's builder: short/en/index.html
+def cells(stem, body):
+    """The page with every block set in the house's cells; its figures stay for the builder to draw."""
+    out, at, shown = [], 0, iter(files[stem])
+    for b in blocks(body):
+        out.append(body[at:b["start"]])
+        at = b["end"]
+        if b["kind"] == "file":
+            first, last, lines = next(shown)
+            if b["path"].endswith(".md"):
+                out.append(B.stash('<div class="sheet">' + markdown.markdown("\n".join(lines), extensions=["tables"]) + "</div>"))
+                continue
+            name = f"`{b['path']}`" + (f", lines {first} to {last}" if b["first"] else "")
+            out.append(B.stash(B.cell(ui, ui["file_label"], "\n".join(lines), file=name)))
+        elif b["kind"] == "save":
+            out.append(B.stash(B.cell(ui, ui["save_label"], b["text"].rstrip("\n"), file=f"`{b['path']}`")))
+        else:
+            out.append(B.stash(B.cell(ui, ui["run_label"], b["text"].rstrip("\n"), shell=True)))
+    return "".join(out) + body[at:]
+
+
+ui = B.UI["en"]
+B.title_words(st)
+ui.update({"name": "Testoor, the short book", "store": "testoor-short", "proof_none": "", "pdf_local": "../../build/short/testoor-short.pdf",
+           "proof": "Run on {d}, with Testoor " + version + ": {k} of {n} commands printed what this page shows.",
+           "proof_how": "The commands of this page were typed one after the other in a fresh copy of the book's examples. The sign … marks what the page leaves out."})
+B.COVER_PNG, B.BACK_PNG = SHORT / "assets" / "cover" / "cover.png", SHORT / "assets" / "cover" / "back.png"
+B.BOOK_CSS += ("\n.chapter-page p code, .chapter-page li code { overflow-wrap: anywhere; } @media (max-width: 640px) { .chapter-page p .nb { white-space: normal; } }"
+               "\n.sheet { border: 1px solid var(--rule); background: var(--paper); padding: 0.4em 1.2em; margin: 1.2em 0; overflow-x: auto; }"
+               "\n.sheet table { border-collapse: collapse; width: 100%; } .sheet th, .sheet td { border-bottom: 1px solid var(--rule); padding: 0.3em 0.6em; text-align: left; }\n")
+errors, web = B.check_type_scale() or [], []
+for path, meta, body in pages:
+    number, part = meta["number"], B.chapter_part(st, meta["number"])
+    own = next(p["eyebrow"] for p in made if p["id"] == meta["id"])
+    B.CELLS.clear()
+    md = B.as_cells(cells(path.stem, body), ui, clear=False)
+    n, good = count[path.stem]
+    web.append(dict(key=path.stem, slug=f"ch{number}-{meta['id']}" if own.startswith("Chapter") else meta["id"], meta=meta, number=number,
+                    title=meta["title"], eyebrow=(f"Part {B.ROMAN[part['number']]} · " if part else "") + own, spine=False, says=meta["says"],
+                    body_html=B.convert_body(md, meta, ui, None, None, errors, path.stem), run={"runs": n, "kept": good, "ran": info["day"]},
+                    words=B.words_of(body), preview=B.preview_of(re.sub(r"(?ms)^::: figure.*?^:::$|^@@CELL \d+@@$", "", md)), appendix=None))
+for k, p in enumerate(web):
+    p["prev"] = web[k - 1]["slug"] if k else ""
+    p["next"] = web[k + 1]["slug"] if k + 1 < len(web) else ""
+text = B.render_reader(st, web, {}, set())
+left = B.check_colours(text)
+if left or errors:
+    sys.exit(f"the web reader: {errors} {left}")
+(SHORT / "en").mkdir(exist_ok=True)
+(SHORT / "en" / "index.html").write_text(text, encoding="utf-8", newline="\n")
+print(f"short/en/index.html: {len(web)} pages, {len(text):,} characters")

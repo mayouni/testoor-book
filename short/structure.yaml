@@ -1,10 +1,28 @@
 title: Testoor
-subtitle: "Testing for Refinement-Oriented Programming"
+subtitle: "Testing for Refinement-Oriented Programming, the short book: from a first test to a change that you can trust"
+subtitle_sense: ["Testing for Refinement-Oriented Programming,", "the short book: from a first test", "to a change that you can trust"]
 subtitle_main: "Testing for Refinement-Oriented Programming"
-subtitle_secondary: ["The short book"]
+subtitle_secondary: ["The short book: from a first test", "to a change that you can trust"]
+subtitle_style: a
 tagline: "Read the tests. Name the paths. Grade the evidence."
 author: Mansour Ayouni
 series: "Fifth of the AYOUNI books"
+cover_ground: white
+# The back cover: the sentences of the contents and of the pages, never new claims.
+back_blurb:
+  - "**Agents now write a large part of the code. How do you know that a program is right when you did not write it?** This book answers with a small shop, one test at a time: you type a command, you read what it says, and you see what to do next."
+  - "## What you will learn"
+  - "**To write a first test, and to read the tests that you have. To see your program as a graph. To know how far to trust a test. To let no change in without its tests.** Each chapter ends with one exercise of a few minutes."
+  - "## For your own language"
+  - "The examples are in Haro, a language that reads almost like English. Two chapters bring the same work to Rust and to the pytest tests of Python."
+  - "## Who it is for"
+  - "A person who writes programs, who checks them, or who decides whether they are ready. No experience of testing is needed."
+back_runs: "Every command printed after the sign > was run on the day the book was made."
+back_author_note: "He wrote his first program at ten, with pen and paper, in Regueb, a village in the centre of Tunisia that had no electricity. Programming then took him from Tunisia to Niger and to Canada, building software for law offices, banks and nuclear waste management, and leading teams of three cultures. He designed Softanza, and Testoor is its testing framework."
+back_category: "Software testing · Refinement-Oriented Programming"
+back_licence: "Proof copy · CC BY-NC-ND 4.0"
+back_free: "Free to read, in every form"
+back_url: "https://mayouni.github.io/ayouni/books/testoor-short/en/"
 parts:
   - number: 1
     title: A first test

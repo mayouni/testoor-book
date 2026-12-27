@@ -56,6 +56,6 @@ Do not begin with a plan. Take one test that you already have, and run it with T
 
 You may well find something. This small shop has fewer than fifty lines, and it was hiding three mistakes: a day without a sale, an average that stopped on the prices 4, 10 and 6, and points for money that nobody paid.
 
-When you want to go further, the book online, *Testoor*, has 52 chapters: how each part works, what was measured, and the larger example of a bank. It is free to read at `mayouni.github.io/ayouni/books/testoor/en/`.
+When you want to go further, the full book, *Testoor*, has 52 chapters: how each part works, what was measured, and the larger example of a bank. It is free to read at `mayouni.github.io/ayouni/books/testoor/en/`.
 
 The clock of Testour turns backwards, and it tells the right time. After each run, turn back too, and look at what was really true. Then go forward.

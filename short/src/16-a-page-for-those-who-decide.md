@@ -63,7 +63,7 @@ The words `by calls the compiler bound` tell you that Testoor read this in the p
 
 Now put two answers side by side. The change reaches `receipt`, and `receipt` is the function that no test ran. So this change can alter what the customer reads, and nothing would tell you. No number would have shown it.
 
-> A change that reaches a function without a test is a change that nobody has checked there.
+> A change that reaches a function without a test is a change that you accept without a check.
 
 ## What you can say
 

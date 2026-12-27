@@ -36,7 +36,7 @@ SHAPE = ["What is usually done", "The principle of this chapter", "The choices o
 # ============================================================================ UI words
 UI = {
   "en": {
-    "lang": "en", "part": "Part", "chapter": "Chapter", "preface": "Introduction",
+    "lang": "en", "name": "Testoor", "store": "testoor", "part": "Part", "chapter": "Chapter", "preface": "Introduction",
     "spine": "Spine", "spine_title": "One of the spine chapters: they carry the whole argument and can be read alone",
     "spine_group": "Which chapters to show", "opt_all": "Every chapter", "opt_spine": "The spine: {n} chapters",
     "draft": "Draft", "review": "In review", "published": "Published",
@@ -149,11 +149,11 @@ FONT_FACES = """@font-face { font-family: 'EB Garamond'; font-style: normal; fon
 def shell_edits(ui):
     return [
         ("html lang", '<html lang="en">', f'<html lang="{ui["lang"]}">'),
-        ("title", "<title>Refinement-Oriented Programming — AYOUNI</title>", "<title>Testoor — AYOUNI</title>"),
+        ("title", "<title>Refinement-Oriented Programming — AYOUNI</title>", "<title>" + ui["name"] + " — AYOUNI</title>"),
         ("description",
          '<meta name="description" content="A discipline for software in the agentic era. By Mansour Ayouni. First book from the AYOUNI imprint.">',
          f'<meta name="description" content="{html.escape(ui["description"])}">\n'
-         '<script>try{var t=localStorage.getItem("testoor-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>'),
+         '<script>try{var t=localStorage.getItem("__STORE__-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>'),
         ("no CDN: the fonts are local files, with the same families and the same fallbacks",
          '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
          '<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">\n',
@@ -195,7 +195,7 @@ def shell_edits(ui):
          "0%   { background: var(--flash); box-shadow: 0 0 0 6px var(--flash); }\n  100% { background: transparent; box-shadow: 0 0 0 6px var(--flash-0); }"),
         ("colours: print", "body { background: white; font-size: 11pt; }", "body { background: var(--print-bg); font-size: 11pt; }"),
         ("breadcrumb: the book's name", '<a href="#" class="bc-book" id="bcBook">Refinement-Oriented Programming</a>',
-         '<a href="#" class="bc-book" id="bcBook">Testoor</a>'),
+         '<a href="#" class="bc-book" id="bcBook">' + ui["name"] + '</a>'),
         ("header: theme",
          '  <div class="hdr-section hdr-right">\n',
          '  <div class="hdr-section hdr-right">\n'
@@ -213,26 +213,26 @@ def shell_edits(ui):
          "  btnTheme.addEventListener('click', () => {\n"
          "    const next = currentTheme() === 'dark' ? 'light' : 'dark';\n"
          "    root.setAttribute('data-theme', next);\n"
-         "    try { localStorage.setItem('testoor-theme', next); } catch (e) {}\n"
+         "    try { localStorage.setItem('__STORE__-theme', next); } catch (e) {}\n"
          "  });\n"
          "  // SPINE (book): the chapters that carry the argument alone\n"
          "  const spineOpts = Array.from(document.querySelectorAll('.spine-opt'));\n"
          "  function applySpine(on) {\n"
          "    document.body.classList.toggle('spine-only', on);\n"
          "    spineOpts.forEach(b => b.setAttribute('aria-pressed', (b.dataset.spine === '1') === on ? 'true' : 'false'));\n"
-         "    try { localStorage.setItem('testoor-spine', on ? '1' : '0'); } catch (e) {}\n"
+         "    try { localStorage.setItem('__STORE__-spine', on ? '1' : '0'); } catch (e) {}\n"
          "  }\n"
          "  spineOpts.forEach(b => b.addEventListener('click', () => applySpine(b.dataset.spine === '1')));\n"
-         "  try { if (localStorage.getItem('testoor-spine') === '1') applySpine(true); } catch (e) {}\n"
+         "  try { if (localStorage.getItem('__STORE__-spine') === '1') applySpine(true); } catch (e) {}\n"
          "  // SUMMARIES (book): the contents show titles; the reader's choice to see what each part and chapter says is kept\n"
          "  const saysOpts = Array.from(document.querySelectorAll('.says-opt'));\n"
          "  function applySays(on) {\n"
          "    document.body.classList.toggle('with-says', on);\n"
          "    saysOpts.forEach(b => b.setAttribute('aria-pressed', (b.dataset.says === '1') === on ? 'true' : 'false'));\n"
-         "    try { localStorage.setItem('testoor-says', on ? '1' : '0'); } catch (e) {}\n"
+         "    try { localStorage.setItem('__STORE__-says', on ? '1' : '0'); } catch (e) {}\n"
          "  }\n"
          "  saysOpts.forEach(b => b.addEventListener('click', () => applySays(b.dataset.says === '1')));\n"
-         "  try { if (localStorage.getItem('testoor-says') === '1') applySays(true); } catch (e) {}\n\n"
+         "  try { if (localStorage.getItem('__STORE__-says') === '1') applySays(true); } catch (e) {}\n\n"
          "  // Initial route\n  handleHash();"),
     ]
 
@@ -240,6 +240,7 @@ def shell_edits(ui):
 def apply_shell(ui):
     shell = (ROOT / "reader" / "shell.refine.html").read_text(encoding="utf-8").replace("\r", "")
     for name, old, new in shell_edits(ui):
+        new = new.replace("__STORE__", ui["store"])      # each book keeps its own reader's choices
         n = shell.count(old)
         if n != 1:
             raise SystemExit(f"shell edit '{name}' matched {n} times; the Refine shell changed, re-read it")
@@ -961,10 +962,11 @@ def stash(html_text):
     return f"\n@@CELL {len(CELLS) - 1}@@\n"
 
 
-def as_cells(md, ui):
+def as_cells(md, ui, clear=True):
     """The blocks of a page, as the Testoor book's reading wrote them (build_reader.filled), set in the house's cells: a run
     with its verdict, a file with its name and its lines, a file to save, a drawing of a graph, any other text."""
-    CELLS.clear()
+    if clear:
+        CELLS.clear()
     md = re.sub(r"(?s)<figure class=\"graph\">.*?</figure>", lambda m: stash(m.group(0)), md)
     # a run: a fence, its lines (none of them a fence), then the build's verdict on it
     md = re.sub(r"(?m)^```text\n((?:(?!```)[^\n]*\n)*?)```\n\n\*(Run on [^\n]*?)\*[ \t]*$",
@@ -1031,12 +1033,13 @@ def cover_face(path, alt):
             f'alt="{html.escape(alt)}">')
 
 
+COVER_PNG = ROOT / "assets" / "cover" / "cover.png"
 BACK_PNG = ROOT / "assets" / "cover" / "back.png"
 
 
 def cover_html(ui):
     """The cover, front and back (BACK-01): a click turns it over, as in the series' readers."""
-    img = ROOT / "assets" / "cover" / "cover.png"
+    img = COVER_PNG
     if not img.exists():
         raise SystemExit("assets/cover/cover.png does not exist: run python tools/make_cover.py")
     front = f'<div class="cover-face cover-front" aria-hidden="false">{cover_face(img, ui["cover_alt"])}</div>'
@@ -1135,7 +1138,7 @@ def proof_html(p, runs, ui, stale):
     if stale:
         return f'<p class="proof fails"><strong>{html.escape(ui["stale"])}</strong></p>'
     if not run or not run.get("runs"):
-        return f'<p class="proof">{ui["proof_none"]}</p>' if p["number"] and p["meta"]["id"] != "conclusion" else ""
+        return f'<p class="proof">{ui["proof_none"]}</p>' if ui["proof_none"] and p["number"] and p["meta"]["id"] != "conclusion" else ""
     line = ui["proof"].format(d=run.get("ran", ""), sha=runs.get("run", {}).get("pin", "")[:7], k=run["kept"], n=run["runs"])
     fails = run["kept"] < run["runs"]
     out = f'<p class="proof{" fails" if fails else ""}"><strong>{html.escape(line)}</strong></p>'
@@ -1235,13 +1238,16 @@ def render_reader(st, pages, runs, stale_keys):
                 side.append(f'<span class="sidebar-link is-absent{cls}" title="{ui["not_drafted"]}"><span class="sl-text" data-t="{label}">'
                             f'<span class="sl-spine"></span>{label}</span></span>')
                 rows.append(f'<div class="ce-row is-absent{cls}"><span class="ce-num">{num}</span><span class="ce-title">{html.escape(ctitle)}</span>{spine_mark}<span class="ce-pg">{ui["not_drafted"]}</span></div>')
-    concl = next((q for q in pages if q["slug"] == "conclusion"), None)
-    if concl:
-        clabel = f'{ui["conclusion"]} · {html.escape(concl["title"], quote=False)}'
-        side.append(f'<a class="sidebar-link is-spine" href="#{concl["slug"]}"><span class="sl-text" data-t="{clabel}">'
+    # after the parts: the pages that are in none, the conclusion, and in the short book its last chapter and its words
+    for q in pages:
+        if q["number"] == 0 or q["appendix"] or chapter_part(st, q["number"]):
+            continue
+        lead = f'{ui["conclusion"]} · ' if q["slug"] == "conclusion" else f'{q["number"]} · ' if q["slug"].startswith("ch") else ""
+        clabel = f'{lead}{html.escape(q["title"], quote=False)}'
+        side.append(f'<a class="sidebar-link is-spine" href="#{q["slug"]}"><span class="sl-text" data-t="{clabel}">'
                     f'<span class="sl-spine"></span>{clabel}</span><span class="sl-leader"></span></a>')
-        rows.append(f'<a class="ce-part ce-intro" href="#{concl["slug"]}">{clabel}</a>'
-                    f'<p class="ce-says">{inline(concl["says"])}</p>')
+        rows.append(f'<a class="ce-part ce-intro" href="#{q["slug"]}">{clabel}</a>'
+                    f'<p class="ce-says">{inline(q["says"])}</p>')
     by_letter = {str(p["appendix"]): p for p in pages if p.get("appendix")}
     if st.get("appendices"):
         side.append(f'<div class="sb-part">{html.escape(ui["appendices"])}</div>')

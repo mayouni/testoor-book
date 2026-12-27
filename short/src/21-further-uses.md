@@ -6,7 +6,7 @@ says: "Four short visits: a sound that only an ear can judge, a small language w
 status: draft
 ---
 
-A claim, a run, a verdict, a record: you know how it works on a shop. In this last chapter we take the same four things to places where people seldom write tests. Each visit is short and has its own example. Choose the ones that you like, in any order.
+A claim, a run, a verdict, a record: you know how it works on a shop. In this last chapter we take the same four things to places where people seldom write tests. Each visit is short and has its own example. Choose the ones that you like, in any order. The full book, which is free to read online, goes further into each one.
 
 ::: figure s21-visits
 Four visits, and who gives the verdict in each one.
@@ -73,7 +73,7 @@ To repair the bell, open `make_bell.haro`, find `44100`, and write `22050`. Go i
 
 > A machine can count what was delivered. Only a person can say how it sounds.
 
-It is the same for a colour, a page, or a sentence. *Online: chapters 35 and 36.*
+It is the same for a colour, a page, or a sentence. *In the full book: chapters 35 and 36.*
 
 ## A small language
 
@@ -111,7 +111,7 @@ Look at the cases R2 and R3 again. They are tests that succeed when the program 
 
 > Test what must be refused with as much care as what must be accepted.
 
-*Online: chapters 37 to 40.*
+*In the full book: chapters 37 to 40.*
 
 ```run
 > cd ../..
@@ -158,7 +158,7 @@ Be careful with one thing. This comparison says that nothing has changed, and no
 
 > When you replace a function, the old one can tell you what has changed.
 
-*Online: chapter 45 compares several ways of writing a rule, in the gate.*
+*In the full book, chapter 45 compares several ways of writing a rule, in the gate.*
 
 ## A guide, and this book
 
@@ -189,7 +189,7 @@ exit 1
 
 The first command still tells the truth. The second does not: the delivery costs 3 today, and it cost 2 when somebody wrote the guide. The program changed, and the page stayed behind.
 
-The book that you are reading is made in this way. Each time that I make its pages, a program types the commands that are printed after the sign `>`, more than a hundred, and compares what they print with what the page shows. If one line is different, no book is made. When you read under a command that Testoor answers `KEPT`, it is not my memory. It is a run. *Online: chapter 34.*
+The book that you are reading is made in this way. Each time that I make its pages, a program types the commands that are printed after the sign `>`, more than a hundred, and compares what they print with what the page shows. If one line is different, no book is made. When you read under a command that Testoor answers `KEPT`, it is not my memory. It is a run. *In the full book: chapter 34.*
 
 > A page that says "type this, and you will see that" is a test. It only waits for somebody to run it.
 

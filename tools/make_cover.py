@@ -32,6 +32,7 @@ subtitle or a line of small capitals whose last line is one word alone.
     python tools/make_cover.py --try "first line|second line" "..."
                                           the chosen front with each subtitle given, a line break at each bar, and
                                           subtitle-candidates.png, side by side: for the author to choose a subtitle from
+    python tools/make_cover.py --short    the covers of the short book, from short/structure.yaml into short/assets/cover
     python tools/make_cover.py --pin      print the SHA-256 of the picture, to set PICTURE_SHA256 when the author changes it
 """
 import hashlib
@@ -48,6 +49,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "assets" / "cover" / "source"
 FONTS = ROOT / "assets" / "fonts"
 OUT = ROOT / "assets" / "cover"
+TITLE_BLOCK = ROOT / "src" / "structure.yaml"
 PICTURE_SHA256 = "5278e1e598f1ec42475691713211e42a9b09143bc19eeb7f9e638a294a35df54"   # the file the author supplied
 K = 2                                   # drawn at twice the logical 1097 x 1434
 LW, LH = 1097, 1434
@@ -448,16 +450,20 @@ def side_by_side(paths, name):
 
 
 def main():
+    global OUT, TITLE_BLOCK
+    if "--short" in sys.argv:           # the short book: its own title block and folder, the same picture and setting
+        OUT, TITLE_BLOCK = ROOT / "short" / "assets" / "cover", ROOT / "short" / "structure.yaml"
+        OUT.mkdir(parents=True, exist_ok=True)
     if "--pin" in sys.argv:
         print(hashlib.sha256((SRC / "testour.webp").read_bytes()).hexdigest())
         return
-    st = yaml.safe_load((ROOT / "src" / "structure.yaml").read_text(encoding="utf-8"))
+    st = yaml.safe_load(TITLE_BLOCK.read_text(encoding="utf-8"))
     chosen = st.get("cover_ground", "white")
     if chosen not in VARIATIONS:
         raise SystemExit(f"src/structure.yaml: cover_ground is one of {', '.join(VARIATIONS)}")
-    if " ".join(st["subtitle_sense"]) != st["subtitle"]:
+    if " ".join(st["subtitle_sense"]).lower() != st["subtitle"].lower():
         raise SystemExit("src/structure.yaml: subtitle_sense, joined, is not the subtitle")
-    if st["subtitle_main"] + ", " + " ".join(st["subtitle_secondary"]) != st["subtitle"]:
+    if (st["subtitle_main"] + ", " + " ".join(st["subtitle_secondary"])).lower() != st["subtitle"].lower():
         raise SystemExit("src/structure.yaml: subtitle_main and subtitle_secondary, joined by a comma, are not the subtitle")
     if st.get("subtitle_style", "a") not in SUBTITLE_STYLES:
         raise SystemExit(f"src/structure.yaml: subtitle_style is one of {', '.join(SUBTITLE_STYLES)}")
@@ -478,7 +484,10 @@ def main():
                  for i, t in enumerate(tries)]
         side_by_side(paths, "subtitle-candidates.png")
         return
-    side_by_side([make_front(st, n) for n in VARIATIONS], "three-fronts.png")
+    if "--short" in sys.argv:           # the author chose the front for the first book: one is drawn
+        make_front(st, chosen)
+    else:
+        side_by_side([make_front(st, n) for n in VARIATIONS], "three-fronts.png")
     shutil.copyfile(OUT / f"cover-{chosen}.png", OUT / "cover.png")
     if chosen != "white":
         raise SystemExit("the back cover is drawn on the white ground only: the author chose the white front")
