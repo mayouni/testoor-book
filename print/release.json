@@ -1,18 +1,18 @@
 {
-  "made": "2026-12-23 12:08 UTC+0100",
+  "made": "2026-12-27 12:45 UTC+0100",
   "kind": "proof copy",
   "pages": 488,
   "chapters": 54,
   "runs": 203,
   "runs_as_printed": 203,
   "haro_pin": "854f02b25790fce771cbc65bf1da2a80b91c16c3",
-  "testoor_version": "3.6.0",
-  "book_commit": "ff1292cc42dd1ab8ad0bcf039b55e70af7b39322",
+  "testoor_version": "3.7.1",
+  "book_commit": "6358bba1af2cc6fdeca086b0c849860fea677dca",
   "book_tree_has_uncommitted_changes": false,
   "files": {
     "testoor-en.pdf": {
-      "bytes": 13055475,
-      "sha256": "975764a1626968875cb016086ba63ed3032f26a1a3ce461796949d5494a648d9"
+      "bytes": 13059773,
+      "sha256": "25d1ac560c60eb5a9a6a9a3289a9004f207540954340262e573756b5860227e1"
     }
   }
 }
