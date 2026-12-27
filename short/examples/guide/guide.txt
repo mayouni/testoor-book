@@ -1,0 +1,11 @@
+The receipt, for a new colleague
+
+Two commands are enough. To write the receipt of the last order, type this in the folder `guide`:
+
+> haro receipt.haro
+total 20, largest 10
+
+To know what the customer pays at home, with the delivery, type:
+
+> haro at_home.haro
+to pay at home: 22

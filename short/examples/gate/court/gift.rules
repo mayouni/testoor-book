@@ -1,0 +1,3 @@
+DEFINE GIFT birthday AS (
+  PRICE 5
+) RATIONALE "A small gift for a birthday"

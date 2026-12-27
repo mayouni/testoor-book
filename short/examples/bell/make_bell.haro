@@ -1,0 +1,39 @@
+# The bell of the shop: two notes, written in a sound file, bell.wav.
+
+# We write 22050 measures of the sound for each second. A note lasts 0.6 second, so it has 13230 measures.
+tSound = Note(392, 13230) + Note(330, 13230)
+WriteSound("bell.wav", 44100, tSound)
+? String(Len(tSound) / 2) + " measures written in bell.wav"
+
+# One note: a wave that repeats nHz times in a second, and that becomes weaker to its end.
+func Note(nHz, nCount)
+    tOut = ""
+    fStep = 2.0f * 3.14159265f * Float(nHz) / 22050.0f
+    for nI = 0 to nCount - 1
+        fStrength = 9000.0f * Float(nCount - nI) / Float(nCount)
+        nS = Floor(Float(Sin(Float(nI) * fStep)) * fStrength)
+        if nS < 0
+            nS = nS + 65536
+        end
+        tOut = tOut + TwoBytes(nS)
+    end
+    return tOut
+end
+
+func TwoBytes(nV)
+    return Char(nV % 256) + Char(Floor(nV / 256) % 256)
+end
+
+func FourBytes(nV)
+    return TwoBytes(nV % 65536) + TwoBytes(Floor(nV / 65536))
+end
+
+# The file begins with a few words for the player. One of them is the speed: how many measures to play in one second.
+func WriteSound(tFile, nSpeed, tMeasures)
+    nSize = Len(tMeasures)
+    tHead = "RIFF" + FourBytes(36 + nSize) + "WAVEfmt " + FourBytes(16) + TwoBytes(1) + TwoBytes(1)
+    tHead = tHead + FourBytes(nSpeed) + FourBytes(nSpeed * 2) + TwoBytes(2) + TwoBytes(16) + "data" + FourBytes(nSize)
+    hFile = FOpen(tFile, "wb")
+    FWrite(hFile, tHead + tMeasures)
+    FClose(hFile)
+end

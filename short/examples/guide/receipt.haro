@@ -1,0 +1,3 @@
+load "../shop/shop.haro"
+
+? Receipt([4, 10, 6])

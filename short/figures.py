@@ -155,3 +155,20 @@ fig("s20-share", 2, [
     B("b", 0, 2, 1, "A draft of the missing test", ["for a function that no test ran"], "t"), B("b2", 1, 2, 1, "What the result must be", ["from the promise"], "p"),
 ], [A("a", "a2"), A("b", "b2")],
     alt="After a false claim, Testoor prepares the list of functions to read first, and a person decides what to correct: the change, the program or the claim. For a function that no test ran, Testoor prepares a draft, and a person decides what the result must be.")
+
+# ---- The last chapter and the conclusion
+fig("s21-visits", 3, [
+    B("h1", 0, 0, 1, "The visit", (), "head"), B("h2", 1, 0, 1, "The claim", (), "head"), B("h3", 2, 0, 1, "Who judges it", (), "head"),
+    B("a", 0, 1, 1, "A sound"), B("a2", 1, 1, 1, "The bell is calm"), B("a3", 2, 1, 1, "An ear", (), "p"),
+    B("b", 0, 2, 1, "A small language"), B("b2", 1, 2, 1, "This rule is refused"), B("b3", 2, 2, 1, "Examples that must be refused", (), "t"),
+    B("c", 0, 3, 1, "Three versions"), B("c2", 1, 3, 1, "The new one is right"), B("c3", 2, 3, 1, "The old function", (), "t"),
+    B("d", 0, 4, 1, "A guide"), B("d2", 1, 4, 1, "Type this, and see that"), B("d3", 2, 4, 1, "The program itself", (), "t"),
+], [A("a", "a2"), A("a2", "a3"), A("b", "b2"), A("b2", "b3"), A("c", "c2"), A("c2", "c3"), A("d", "d2"), A("d2", "d3")],
+    alt="Four visits. A sound: the bell is calm, judged by an ear. A small language: this rule is refused, judged by examples. Three versions of a function: the new one is right, judged by the old one. A guide: type this and see that, judged by running the program.")
+
+fig("s22-principles", 3, [
+    B("a", 0, 0, 1, "1. Read the tests", ["do not rewrite them"], "t"), B("b", 1, 0, 1, "2. Say exactly what happened", ["five verdicts"], "t"), B("c", 2, 0, 1, "3. See the graph", ["what a change reaches"], "t"),
+    B("d", 0, 1, 1, "4. Write down what changes", ["the clock, and chance"], "t"), B("e", 1, 1, 1, "5. Grade the evidence", ["six grades"], "t"), B("f", 2, 1, 1, "6. Test the tests", ["do they notice?"], "t"),
+    B("g", 0, 2, 3, "7. Keep a person's verdict", ["the agent proposes, the tests answer, and a person decides"], "p"),
+], [A("d", "g"), A("e", "g"), A("f", "g")],
+    alt="Seven principles: read the tests, say exactly what happened, see the graph, write down what changes, grade the evidence, test the tests, and keep a person's verdict: the agent proposes, the tests answer, and a person decides.")

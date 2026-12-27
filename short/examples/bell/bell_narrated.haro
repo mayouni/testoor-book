@@ -1,0 +1,5 @@
+load "../shop/narrated.haro"
+
+Scenario("The bell that rings when a customer comes in")
+Then("the file holds the two notes, 26460 measures", (Len(Read("bell.wav")) - 44) / 2, 26460)
+ThenPerceived("the two notes are calm, like the bell of a door", "bell-is-calm")

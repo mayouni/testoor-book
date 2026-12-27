@@ -144,7 +144,7 @@ made = []
 for path, meta, body in pages:
     conv.reset()
     made.append({"id": meta["id"], "number": meta["number"], "title": meta["title"], "status": meta["status"], "part": part_of.get(meta["number"]),
-                 "eyebrow": "Introduction" if meta["number"] == 0 else f"Chapter {meta['number']}", "html": conv.convert(filled(path.stem, meta["number"], body))})
+                 "eyebrow": meta.get("eyebrow") or {"introduction": "Introduction", "conclusion": "Conclusion"}.get(meta["id"], f"Chapter {meta['number']}"), "html": conv.convert(filled(path.stem, meta["number"], body))})
 version = subprocess.run([str(exe["testoor"]), "version"], capture_output=True, text=True).stdout.split()[1]
 info = {"day": day(now()), "runs": runs, "kept": kept, "pin": "", "haro": "", "testoor": version, "book": P.git("rev-parse", "--short", "HEAD")}
 P.CSS = P.CSS + ".pch{font-size:10.6pt;line-height:1.56;}.pch pre{font-size:8.6pt;padding-left:0.09in;padding-right:0.05in;break-inside:avoid;}.pch p:has(+ pre){break-after:avoid;}.pch :not(pre)>code.nw{white-space:nowrap;}.pch figure,.pch table,.pch .sheet{break-inside:avoid;}.pch .sheet{border:.6pt solid #b9b4a6;box-shadow:1.5pt 1.5pt 0 #e8e4d8;padding:0.06in 0.16in;margin:0.12in 0;font-family:Arial,sans-serif;font-size:8.8pt;}.pch .sheet table{font-size:8.2pt;}.pch .sheet th{font-size:7.8pt;}.pch .sheet h2{font-size:10.5pt;margin:0.06in 0;}.pch .sheet p,.pch .sheet li{font-size:8.8pt;line-height:1.45;}.pch h2{font-size:12pt;}.pch table{font-size:9.8pt;}.pch th{font-size:8.6pt;}.pch table code{font-size:8.6pt;}.pch figcaption{font-size:8.8pt;}.pch blockquote{margin:0.12in 0;padding-left:0.16in;border-left:2pt solid #1f4e8c;font-style:italic;}"
@@ -153,8 +153,8 @@ out.mkdir(parents=True, exist_ok=True)
 page, pdf = out / "short.html", out / "testoor-short.pdf"
 
 
-def compose(pgmap):
-    s = P.compose(st, made, None, info, pgmap)
+def compose(pgmap, pad_end=False):
+    s = P.compose(st, made, None, info, pgmap, pad_end)
     s = re.sub(r"(?<!<pre>)<code>([^<]{1,30})</code>", r'<code class="nw">\1</code>', s)
     s, n = re.subn(r"<p>Every command in this book was run on [^<]*? printed what its page shows.*?</p>", f"<p>Every command in these pages was run on {html.escape(info['day'])}, with Testoor {version}, and printed what its page shows.</p>", s, flags=re.S)
     if n != 1:
@@ -169,4 +169,9 @@ compose(found)
 again, total = P.find_pages(pdf, st, made)
 if again != found:
     sys.exit("the contents' page numbers did not settle")
+if total % 2:           # a bound book has its back cover on an even page
+    compose(found, pad_end=True)
+    again, total = P.find_pages(pdf, st, made)
+    if again != found or total % 2:
+        sys.exit("the blank page before the back cover did not settle")
 print(f"{pdf.relative_to(ROOT)}: {total} pages; {found}")

@@ -1,0 +1,3 @@
+{"tours": [
+  {"file": "guide.txt", "cwd": "guide", "argv": ["python", "check_guide.py"]}
+]}

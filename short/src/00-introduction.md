@@ -95,6 +95,6 @@ Testoor works with the tests that you already have, in Haro and in other languag
 | A programmer in Rust or another language | Chapter 1, then chapter 13, then chapters 4 to 8 |
 | The person who decides whether a program is ready | Chapters 1, 4, 10 and 16 |
 
-Every command in this book was run on the day the book was made, and what you read under it is what the program printed. At the end of each chapter you will find three lines to remember and one exercise. Do the exercise before you go on. It takes a few minutes, and nothing is better than practice.
+Every command that is printed after the sign `>` was run on the day the book was made, and what you read under it is what the program printed. At the end of each chapter you will find three lines to remember and one exercise. Do the exercise before you go on. It takes a few minutes, and nothing is better than practice.
 
 The first chapter asks why tests matter more today than ever: much of the code is now written by programs.

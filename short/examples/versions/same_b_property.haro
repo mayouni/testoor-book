@@ -1,0 +1,8 @@
+load "shop.haro"
+load "../shop/narrated.haro"
+load "../testoor/testoor_input.haro"
+
+vPrices = TestoorInput("prices")
+
+Scenario("Any list of prices")
+Then("version B gives the same largest price", LargestB(vPrices), Largest(vPrices))

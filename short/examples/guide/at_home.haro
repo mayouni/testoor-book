@@ -1,0 +1,4 @@
+load "../shop/shop.haro"
+
+nDelivery = 3
+? "to pay at home: " + String(Total([4, 10, 6]) + nDelivery)

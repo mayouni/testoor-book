@@ -1,0 +1,28 @@
+# The largest price, written three times.
+
+func Largest(vPrices)
+    nLargest = vPrices[1]
+    for nPrice in vPrices
+        if nPrice > nLargest
+            nLargest = nPrice
+        end
+    end
+    return nLargest
+end
+
+# The agent's first version: put the prices in order, and take the last one.
+func LargestA(vPrices)
+    vInOrder = Sort(vPrices)
+    return vInOrder[Len(vInOrder)]
+end
+
+# The agent's second version: each time that a price goes up, keep it.
+func LargestB(vPrices)
+    nLargest = vPrices[1]
+    for nI = 2 to Len(vPrices)
+        if vPrices[nI] > vPrices[nI - 1]
+            nLargest = vPrices[nI]
+        end
+    end
+    return nLargest
+end

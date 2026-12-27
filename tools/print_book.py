@@ -193,8 +193,9 @@ def compose(st, pages, record, info, pgmap, pad_end=False):
         for q in members:
             row(f'{q["number"]}. {esc(q["title"])}', q["id"], "ch")
     for q in pages:
-        if q["id"] == "conclusion":
-            row(f'Conclusion. {esc(q["title"])}', q["id"], "part")
+        if q["part"] is None and q["number"] != 0:      # after the parts: the conclusion, and in the short book its last chapter and its words
+            lead = "Conclusion. " if q["id"] == "conclusion" else f'{q["number"]}. ' if q["eyebrow"].startswith("Chapter") else ""
+            row(f'{lead}{esc(q["title"])}', q["id"], "part")
     out.append('<div class="pfront contents"><h1>Contents</h1><div class="toc">' + "".join(rows) + "</div></div>")
     # the pages
     first_of_part = {}
