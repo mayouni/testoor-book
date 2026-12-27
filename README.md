@@ -15,6 +15,15 @@ from a run, with its day.
 
 Every page is a **draft** until its author has read it; the reader says so on each page.
 
+## The short book
+
+*Testoor, the short book: from a first test to a change that you can trust* is in this repository too, in `short/`. It teaches the
+same seven principles in 21 chapters and 168 printed pages, on small programs in Python, Haro and Rust. Each chapter names the
+chapters of the full book that go further.
+
+- [Read it online](https://mayouni.github.io/ayouni/books/testoor-short/en/), in the AYOUNI reader.
+- [The PDF to print](https://github.com/mayouni/testoor-book/releases/tag/short-proof-copy-2026-12-27), with its covers.
+
 ## Layout
 
 | path | what it is |
@@ -24,6 +33,7 @@ Every page is a **draft** until its author has read it; the reader says so on ea
 | `en/index.html` | the reader, built and committed on the AYOUNI house's reader shell: one self-contained page |
 | `reader/` | the house's reader shell, as the house carries it (the Aicha book's copy) |
 | `print/release.json` | the press edition, a PDF to print with its covers: its size and its SHA-256; the PDF itself is attached to the repository's releases |
+| `short/` | the short book: its pages in `src/`, its examples, its covers, and its reader, `en/index.html` |
 | `examples/` | the programs and the tests that the chapters run; chapter 9 says how to copy them into the working folder |
 | `assets/cover/` | the front and the back cover, and the illustration of Testour that they are drawn from |
 | `data/` | what the last build ran: each command's verdict, and Testoor's record of its run of the book |
@@ -43,6 +53,7 @@ python tools/book_testoor.py       # the book run by Testoor, one tour for each 
 python tools/build_reader.py       # each page as text for a fresh reader, build/en/
 python tools/build_book.py         # the reader, en/index.html, on the house's reader shell
 python tools/print_book.py        # the PDF to print, print/testoor-en.pdf, laid out by Chrome (headless)
+python tools/short_book.py        # the short book: its runs, its reader and its PDF, build/short/testoor-short.pdf
 ```
 
 ## Licence
