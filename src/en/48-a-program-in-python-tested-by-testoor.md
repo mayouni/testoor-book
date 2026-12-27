@@ -179,7 +179,7 @@ A test whose plan is not complete is never called passed. A test that announces 
 
 ## The tests behind this chapter
 
-Among the tests of Testoor's core, the main part of its program, several give it a tour that prints its own lines, as this Python test does, and check each verdict. Testoor's stored cases are earlier runs kept with the output that a person checked (chapter 33). They hold such a tour: a test written in Python (chapter 17). The core's 214 tests passed on 23 December 2026, on the code of Testoor 3.6, commit 35b39e7 of Testoor's repository, the place where its files are kept with their history. Chapter 34 prints Testoor's record of its run of this whole book, in which each chapter is a tour started from a manifest, as this test is.
+Among the tests of Testoor's core, the main part of its program, several give it a tour that prints its own lines, as this Python test does, and check each verdict. Testoor's stored cases are earlier runs kept with the output that a person checked (chapter 33). They hold such a tour: a test written in Python (chapter 17). The core's 215 tests passed on 23 December 2026, on the code of Testoor 3.7.1, commit 664c800 of Testoor's repository, the place where its files are kept with their history. Chapter 34 prints Testoor's record of its run of this whole book, in which each chapter is a tour started from a manifest, as this test is.
 
 ## Where the usual way is better
 

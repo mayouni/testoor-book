@@ -203,7 +203,7 @@ Testoor does not measure lines. A line that ran is not a line that a test checke
 
 ## The tests behind this chapter
 
-Among the tests of Testoor's core, the main part of its program, several give it a tour that prints its own lines, as the team's file makes unittest do, and check each verdict. Testoor's stored cases are earlier runs kept with the output that a person checked (chapter 33). They hold a tour written in Python that prints its own lines, and a function run only by a tour whose claim is false, which gets the grade `observed`. The core's 214 tests passed on 23 December 2026, on the code of Testoor 3.6, commit 35b39e7 of Testoor's repository, the place where its files are kept with their history; a commit is one saved state of those files.
+Among the tests of Testoor's core, the main part of its program, several give it a tour that prints its own lines, as the team's file makes unittest do, and check each verdict. Testoor's stored cases are earlier runs kept with the output that a person checked (chapter 33). They hold a tour written in Python that prints its own lines, and a function run only by a tour whose claim is false, which gets the grade `observed`. The core's 215 tests passed on 23 December 2026, on the code of Testoor 3.7.1, commit 664c800 of Testoor's repository, the place where its files are kept with their history; a commit is one saved state of those files.
 
 ## Where the usual way is better
 
